@@ -1,0 +1,1 @@
+{"request_sha256":"a5d47653def122087addb2d6e2851e6864e570e440abcf3b08611a4fb7fa8566","prediction":{"instance_id":"ZC01_format","verdict":"warranted","confidence":0.99,"predicted_eids":["b014","b016"],"issue_tags":[],"rationale_short":"The A-TLN construction reports this oracle rate, and the individual second-order table row assigns it to the stated component assumptions."}}

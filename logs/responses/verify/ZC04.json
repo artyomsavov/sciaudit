@@ -1,0 +1,13 @@
+{
+  "request_sha256": "4842646add16f1b539345b4fc047d88abc451616b5fc3fc73bd74f4de131f356",
+  "prediction": {
+    "instance_id": "ZC04",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b060"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Equation (7) bounds the squared Taylor residual by 4L times the displacement norm and the Bregman divergence in the indicated order."
+  }
+}

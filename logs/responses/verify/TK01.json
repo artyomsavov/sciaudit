@@ -1,0 +1,14 @@
+{
+  "request_sha256": "ab49da021aa3900c452ea5980a4e1ff020a0c42612f84b64f042247253a31561",
+  "prediction": {
+    "instance_id": "TK01",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b045",
+      "b017"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Corollary 1 bounds the expected derivative count for expected objective gap at most epsilon. The n log(n+1) term is absorbed by soft-O, and the contribution statement specifies convexity and A1."
+  }
+}

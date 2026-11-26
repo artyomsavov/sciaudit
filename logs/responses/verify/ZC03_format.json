@@ -1,0 +1,13 @@
+{
+  "request_sha256": "7db14b0286d786613ae3c14d125af35049f9a8567be7ee74db809c7ccffe09e4",
+  "prediction": {
+    "instance_id": "ZC03_format",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b075"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The sub-solver computes both full derivatives at a snapshot, keeps them in the Newton update, and refreshes the snapshot after n iterations."
+  }
+}

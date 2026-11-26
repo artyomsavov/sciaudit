@@ -1,0 +1,86 @@
+{
+  "instance_id": "TK01_format",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 129,
+  "candidates": [
+    {
+      "bid": "b017",
+      "score": 32.021092186011295
+    },
+    {
+      "bid": "b003",
+      "score": 28.586288683999967
+    },
+    {
+      "bid": "b052",
+      "score": 19.089668163046827
+    },
+    {
+      "bid": "b007",
+      "score": 16.532415875407313
+    },
+    {
+      "bid": "b045",
+      "score": 16.454216616371273
+    },
+    {
+      "bid": "b042",
+      "score": 14.01434119622699
+    },
+    {
+      "bid": "b048",
+      "score": 13.79953703491135
+    },
+    {
+      "bid": "b029",
+      "score": 13.420199281092545
+    },
+    {
+      "bid": "b058",
+      "score": 13.043205180602518
+    },
+    {
+      "bid": "b010",
+      "score": 12.61506672002286
+    },
+    {
+      "bid": "b014",
+      "score": 11.338433283589778
+    },
+    {
+      "bid": "b019",
+      "score": 11.316827989856769
+    }
+  ],
+  "draft": {
+    "instance_id": "TK01_format",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b017",
+      "b045"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The stated convex A1 setting gives the upper bound, and Corollary 1 specifies an expected function gap of epsilon with an expected n log(n+1) plus accuracy-dependent derivative count."
+  },
+  "checked": {
+    "instance_id": "TK01_format",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b045",
+      "b017"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Corollary 1 bounds the expected component derivative count for expected error at most epsilon. Its n log(n+1) additive term becomes soft-O(n) in the stated convex A1 setting."
+  },
+  "changed_fields": [
+    "predicted_eids",
+    "rationale_short"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "request_sha256": "59a75890ee3f55950d161e823df24da4ad80758c06465f064060dc24466680fd",
+  "prediction": {
+    "instance_id": "ZC01",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b014",
+      "b016"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The described A-TLN algorithm has the claimed accuracy exponent. Table 1 assigns its 5/7 power of n to the individual second-order setting."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "prediction": {
+    "instance_id": "ZC04",
+    "predicted_eids": [
+      "b060"
+    ],
+    "confidence": 0.99,
+    "rationale_short": "Lemma 5.1 bounds the squared Taylor residual by 4L times the displacement norm and the Bregman divergence in the stated argument order.",
+    "verdict": "warranted",
+    "issue_tags": []
+  },
+  "request_sha256": "f4aaaa50688aa841d46b788030f014c93551e2332f52d0be0d4dfeceeaafccaa"
+}

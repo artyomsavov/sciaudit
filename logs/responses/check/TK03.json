@@ -1,0 +1,1 @@
+{"request_sha256":"7fbc68385868e78217d186d0fd32e6bb3bb54e99ab43c4ec11a0700f3e07b1a1","prediction":{"instance_id":"TK03","verdict":"warranted","confidence":0.99,"predicted_eids":["b017"],"issue_tags":[],"rationale_short":"The accuracy term is identical in both bounds, and the additive terms differ by a logarithm."}}

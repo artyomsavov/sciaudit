@@ -1,0 +1,85 @@
+{
+  "instance_id": "ZC01",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 190,
+  "candidates": [
+    {
+      "bid": "b016",
+      "score": 28.038044472478997
+    },
+    {
+      "bid": "b014",
+      "score": 26.465098413252665
+    },
+    {
+      "bid": "b022",
+      "score": 22.2676264272537
+    },
+    {
+      "bid": "b085",
+      "score": 21.56454506719666
+    },
+    {
+      "bid": "b004",
+      "score": 21.5624443293919
+    },
+    {
+      "bid": "b007",
+      "score": 20.29370980708978
+    },
+    {
+      "bid": "b003",
+      "score": 19.39819821655752
+    },
+    {
+      "bid": "b074",
+      "score": 19.2211481496238
+    },
+    {
+      "bid": "b011",
+      "score": 18.461204460264632
+    },
+    {
+      "bid": "b055",
+      "score": 17.594379933905646
+    },
+    {
+      "bid": "b025",
+      "score": 17.480282404114114
+    },
+    {
+      "bid": "b024",
+      "score": 17.384450328992106
+    }
+  ],
+  "draft": {
+    "instance_id": "ZC01",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b014",
+      "b016"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The described A-TLN algorithm has the claimed accuracy exponent. Table 1 assigns its 5/7 power of n to the individual second-order setting."
+  },
+  "checked": {
+    "instance_id": "ZC01",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b014",
+      "b016"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The method description gives the named algorithm and rate, and the table identifies the individual smoothness and convexity assumptions."
+  },
+  "changed_fields": [
+    "rationale_short"
+  ]
+}

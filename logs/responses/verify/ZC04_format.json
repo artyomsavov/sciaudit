@@ -1,0 +1,13 @@
+{
+  "request_sha256": "908781ba273572414654c1d2b8118f23560ea1e8e7772160437d5a6499d7a07d",
+  "prediction": {
+    "instance_id": "ZC04_format",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b060"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Taking the convex function in Lemma 5.1 to be the component gives the stated bound, including the factor 4L and the divergence evaluated from the expansion point."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "request_sha256": "da22a41b9af3dff971e93cae87b64de15db4a83100fe866d7f6e8ab14d7e4d0c",
+  "prediction": {
+    "instance_id": "TK03_para",
+    "verdict": "warranted",
+    "confidence": 0.98,
+    "predicted_eids": [
+      "b058"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The discussion compares Corollary 1 and Theorem 2 directly. They agree at high accuracy and differ by at most a logarithm elsewhere."
+  }
+}

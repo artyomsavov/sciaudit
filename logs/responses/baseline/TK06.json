@@ -1,0 +1,13 @@
+{
+  "prediction": {
+    "instance_id": "TK06",
+    "predicted_eids": [
+      "b050"
+    ],
+    "confidence": 0.99,
+    "rationale_short": "Lemma 7 gives the stated minimizer for every positive rho.",
+    "verdict": "warranted",
+    "issue_tags": []
+  },
+  "request_sha256": "c9c359b7fd69806627661fe2b4ea4a33f8d23ab56d3e57d1fa389a6739c0282a"
+}

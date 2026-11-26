@@ -1,0 +1,14 @@
+{
+  "request_sha256": "94a85d27eb5201045b07b1d6a480e9de75892c1985d31a01766a1964d282df18",
+  "prediction": {
+    "instance_id": "TK01_format",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b017",
+      "b045"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The stated convex A1 setting gives the upper bound, and Corollary 1 specifies an expected function gap of epsilon with an expected n log(n+1) plus accuracy-dependent derivative count."
+  }
+}

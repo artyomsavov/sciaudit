@@ -1,0 +1,84 @@
+{
+  "instance_id": "TK06",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 129,
+  "candidates": [
+    {
+      "bid": "b050",
+      "score": 15.922862234264464
+    },
+    {
+      "bid": "b122",
+      "score": 11.398162069392608
+    },
+    {
+      "bid": "b126",
+      "score": 11.19978064071982
+    },
+    {
+      "bid": "b118",
+      "score": 10.618586152317013
+    },
+    {
+      "bid": "b049",
+      "score": 9.725531790838398
+    },
+    {
+      "bid": "b044",
+      "score": 9.49871783203682
+    },
+    {
+      "bid": "b018",
+      "score": 9.215040576704569
+    },
+    {
+      "bid": "b048",
+      "score": 9.181362231357003
+    },
+    {
+      "bid": "b099",
+      "score": 8.581121113886784
+    },
+    {
+      "bid": "b040",
+      "score": 7.848596594164134
+    },
+    {
+      "bid": "b107",
+      "score": 7.665168156222509
+    },
+    {
+      "bid": "b105",
+      "score": 7.621548732279675
+    }
+  ],
+  "draft": {
+    "instance_id": "TK06",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b050"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Lemma 7 gives that exact descending coordinate vector multiplied by the square root of positive rho."
+  },
+  "checked": {
+    "instance_id": "TK06",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b050"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Lemma 7 states the displayed minimizer for each positive rho, with coordinates descending from d to 1 before scaling."
+  },
+  "changed_fields": [
+    "confidence",
+    "rationale_short"
+  ]
+}

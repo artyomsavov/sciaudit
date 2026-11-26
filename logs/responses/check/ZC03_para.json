@@ -1,0 +1,1 @@
+{"request_sha256":"6cb0fbda28f2ae41ce9d84e647c6d5331260b2c2075d67f505e9267a1daf656b","prediction":{"instance_id":"ZC03_para","verdict":"warranted","confidence":0.99,"predicted_eids":["b075"],"issue_tags":[],"rationale_short":"Algorithm 2 updates its snapshot every n steps. Equation (13) uses both full derivatives evaluated at that snapshot throughout the epoch."}}

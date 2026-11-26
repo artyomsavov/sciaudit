@@ -1,0 +1,13 @@
+{
+  "prediction": {
+    "instance_id": "ZC05",
+    "predicted_eids": [
+      "b016"
+    ],
+    "confidence": 0.99,
+    "rationale_short": "The second-order upper-bound rows list 6/7 for the averaged case and 5/7 for the individual case, both with accuracy exponent -2/7.",
+    "verdict": "warranted",
+    "issue_tags": []
+  },
+  "request_sha256": "3a03fb37f2a98298f9f9acb35556b9c7720b509dd444e75f78aedfbbd775b94c"
+}

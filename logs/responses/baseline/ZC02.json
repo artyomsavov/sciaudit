@@ -1,0 +1,16 @@
+{
+  "prediction": {
+    "instance_id": "ZC02",
+    "predicted_eids": [
+      "b052",
+      "b053"
+    ],
+    "confidence": 0.92,
+    "rationale_short": "Theorem 4.1 proves this rate for the zero-respecting oracle model of Definition 3.3. The paper leaves the extension to general randomized algorithms open.",
+    "verdict": "overclaimed",
+    "issue_tags": [
+      "unsupported_generalization"
+    ]
+  },
+  "request_sha256": "23af1dd0ec3c2918d1b90e11c655a70187f4c80f5e601756f9f921391f98899d"
+}

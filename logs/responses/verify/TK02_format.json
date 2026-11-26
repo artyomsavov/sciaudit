@@ -1,0 +1,14 @@
+{
+  "request_sha256": "548b0508644d4ab2ac60a2a1167817317b8564cc61ae54bd255b1108e6beebc0",
+  "prediction": {
+    "instance_id": "TK02_format",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b052",
+      "b048"
+    ],
+    "issue_tags": [],
+    "rationale_short": "For algorithms governed by the A2 sampling and span condition, equation (17) gives the stated exponents on a worst-case instance with fixed L and R."
+  }
+}

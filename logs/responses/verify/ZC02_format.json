@@ -1,0 +1,14 @@
+{
+  "request_sha256": "6fca637afd07a81ff9e0dc4cd1fc6acb0e098ccb8d71b085c6c08b0b9d1da3a8",
+  "prediction": {
+    "instance_id": "ZC02_format",
+    "verdict": "warranted",
+    "confidence": 0.98,
+    "predicted_eids": [
+      "b053",
+      "b016"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The lower-bound argument adds the hidden-component linear cost to the zero-respecting lower bound. The table places the result under individual convexity and smoothness."
+  }
+}

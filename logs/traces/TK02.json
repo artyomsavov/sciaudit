@@ -1,0 +1,85 @@
+{
+  "instance_id": "TK02",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 129,
+  "candidates": [
+    {
+      "bid": "b003",
+      "score": 37.57484586301497
+    },
+    {
+      "bid": "b052",
+      "score": 29.474222647054855
+    },
+    {
+      "bid": "b017",
+      "score": 29.42776413074478
+    },
+    {
+      "bid": "b013",
+      "score": 20.99194655613122
+    },
+    {
+      "bid": "b054",
+      "score": 20.91335157107997
+    },
+    {
+      "bid": "b048",
+      "score": 20.105890447140798
+    },
+    {
+      "bid": "b010",
+      "score": 16.2011349419109
+    },
+    {
+      "bid": "b057",
+      "score": 13.45171769999566
+    },
+    {
+      "bid": "b112",
+      "score": 13.375725663581797
+    },
+    {
+      "bid": "b014",
+      "score": 13.144799118843865
+    },
+    {
+      "bid": "b042",
+      "score": 13.071488751588404
+    },
+    {
+      "bid": "b127",
+      "score": 11.949446098181545
+    }
+  ],
+  "draft": {
+    "instance_id": "TK02",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b052",
+      "b048"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Theorem 2 constructs an instance requiring the stated expected number of steps under A2. A2 restricts the iterates to the stochastic second-order span."
+  },
+  "checked": {
+    "instance_id": "TK02",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b052",
+      "b048"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Theorem 2 gives a hard instance for the stochastic span class specified in A2, with the claimed powers for fixed L and R."
+  },
+  "changed_fields": [
+    "rationale_short"
+  ]
+}

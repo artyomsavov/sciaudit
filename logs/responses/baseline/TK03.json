@@ -1,0 +1,14 @@
+{
+  "prediction": {
+    "instance_id": "TK03",
+    "predicted_eids": [
+      "b045",
+      "b052"
+    ],
+    "confidence": 0.99,
+    "rationale_short": "Both bounds contain the same accuracy-dependent term. Their additive terms differ by a factor of log(n+1).",
+    "verdict": "warranted",
+    "issue_tags": []
+  },
+  "request_sha256": "847d05206ae0f7bf88f6b5069eefc637f479aab65f8887990a8cb8f147ace137"
+}

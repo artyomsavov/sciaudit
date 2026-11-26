@@ -1,0 +1,13 @@
+{
+  "request_sha256": "823b28ed75bfdca6efb2e79dbd10e431d1c32bffa5d86182e13092d5fb1ddaf5",
+  "prediction": {
+    "instance_id": "ZC03",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b075"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Algorithm 2 refreshes its snapshot every n iterations and uses both stored full derivatives in the intervening Newton steps."
+  }
+}

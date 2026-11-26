@@ -1,0 +1,14 @@
+{
+  "request_sha256": "d28f456f09ab4a9e0c0a587c0ed00f8eac051a208304a6c5b9fc489b3f48a30a",
+  "prediction": {
+    "instance_id": "TK02",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b052",
+      "b048"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Theorem 2 constructs an instance requiring the stated expected number of steps under A2. A2 restricts the iterates to the stochastic second-order span."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "request_sha256": "bc03c8aa2f244a3e7f7e7d125fece72b4e4e1f9a35d71f6f817e1e520bc75acc",
+  "prediction": {
+    "instance_id": "TK06",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b050"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Lemma 7 gives that exact descending coordinate vector multiplied by the square root of positive rho."
+  }
+}

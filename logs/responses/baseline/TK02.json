@@ -1,0 +1,13 @@
+{
+  "prediction": {
+    "instance_id": "TK02",
+    "predicted_eids": [
+      "b052"
+    ],
+    "confidence": 0.99,
+    "rationale_short": "Theorem 2 supplies a hard instance for every method satisfying A2 with the stated expected iteration lower bound at fixed L and R.",
+    "verdict": "warranted",
+    "issue_tags": []
+  },
+  "request_sha256": "697f0aa589a98137bd5874bf49681ea1f89c44047893efb24758ac719232338b"
+}

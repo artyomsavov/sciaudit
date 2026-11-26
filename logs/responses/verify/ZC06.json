@@ -1,0 +1,13 @@
+{
+  "request_sha256": "1978dab599599e31f7fa0b78e009caa319f14a9ad9666a61a8c975af56c9d817",
+  "prediction": {
+    "instance_id": "ZC06",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b083"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The theorem gives almost-sure termination from the origin with (17) and certifies the returned objective gap is at most epsilon."
+  }
+}

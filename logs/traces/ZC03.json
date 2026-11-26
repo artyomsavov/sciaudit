@@ -1,0 +1,84 @@
+{
+  "instance_id": "ZC03",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 190,
+  "candidates": [
+    {
+      "bid": "b014",
+      "score": 24.767658405695094
+    },
+    {
+      "bid": "b027",
+      "score": 14.209434785026959
+    },
+    {
+      "bid": "b075",
+      "score": 13.017733245362761
+    },
+    {
+      "bid": "b028",
+      "score": 11.204296450430096
+    },
+    {
+      "bid": "b007",
+      "score": 8.837070017390742
+    },
+    {
+      "bid": "b024",
+      "score": 8.757851973657834
+    },
+    {
+      "bid": "b041",
+      "score": 8.02931713762867
+    },
+    {
+      "bid": "b151",
+      "score": 7.725319888287428
+    },
+    {
+      "bid": "b141",
+      "score": 7.586731566442884
+    },
+    {
+      "bid": "b129",
+      "score": 7.405471720151442
+    },
+    {
+      "bid": "b126",
+      "score": 7.0677506890829696
+    },
+    {
+      "bid": "b173",
+      "score": 6.983719243362638
+    }
+  ],
+  "draft": {
+    "instance_id": "ZC03",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b075"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Algorithm 2 refreshes its snapshot every n iterations and uses both stored full derivatives in the intervening Newton steps."
+  },
+  "checked": {
+    "instance_id": "ZC03",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b075"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Algorithm 2 takes snapshots every n iterations and uses both stored full derivatives for the intervening trust-region updates."
+  },
+  "changed_fields": [
+    "confidence",
+    "rationale_short"
+  ]
+}

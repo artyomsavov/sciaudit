@@ -1,0 +1,13 @@
+{
+  "prediction": {
+    "instance_id": "TK05",
+    "predicted_eids": [
+      "b055"
+    ],
+    "confidence": 0.99,
+    "rationale_short": "The sampling procedure collects each component at the same point before averaging its derivatives. The paper gives the expected collection cost as O(n log(n+1)).",
+    "verdict": "warranted",
+    "issue_tags": []
+  },
+  "request_sha256": "4c44f22c73a04ebd524ebee160102e3ae14f4a80bdb89d9c800fa78b033ae6a9"
+}

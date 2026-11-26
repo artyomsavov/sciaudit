@@ -1,0 +1,13 @@
+{
+  "prediction": {
+    "instance_id": "ZC03",
+    "predicted_eids": [
+      "b075"
+    ],
+    "confidence": 0.99,
+    "rationale_short": "The TLN inner loop updates its snapshot every n iterations and uses the full gradient and Hessian evaluated there throughout the epoch.",
+    "verdict": "warranted",
+    "issue_tags": []
+  },
+  "request_sha256": "322c7209d3129ca86e0e07e2c9bcd5440239be997c9d765456f3b38649158cf4"
+}

@@ -1,0 +1,13 @@
+{
+  "prediction": {
+    "instance_id": "ZC01",
+    "predicted_eids": [
+      "b083"
+    ],
+    "confidence": 0.98,
+    "rationale_short": "Theorem 5.1 gives the expected oracle count for A-TLN with a multiplicative log-squared factor under the individual assumptions.",
+    "verdict": "warranted",
+    "issue_tags": []
+  },
+  "request_sha256": "206f89c823e506a5adb2bccba2651d306d415f2c476788aad7ec863e48201e64"
+}

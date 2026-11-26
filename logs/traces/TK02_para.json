@@ -1,0 +1,85 @@
+{
+  "instance_id": "TK02_para",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 129,
+  "candidates": [
+    {
+      "bid": "b003",
+      "score": 32.73468671462837
+    },
+    {
+      "bid": "b017",
+      "score": 32.660462534499494
+    },
+    {
+      "bid": "b052",
+      "score": 28.351416669157295
+    },
+    {
+      "bid": "b007",
+      "score": 17.867421263063633
+    },
+    {
+      "bid": "b048",
+      "score": 16.32268849914787
+    },
+    {
+      "bid": "b049",
+      "score": 15.013175084069152
+    },
+    {
+      "bid": "b045",
+      "score": 14.326345202015155
+    },
+    {
+      "bid": "b034",
+      "score": 11.926247185452235
+    },
+    {
+      "bid": "b006",
+      "score": 11.641225719268188
+    },
+    {
+      "bid": "b042",
+      "score": 11.598835995657666
+    },
+    {
+      "bid": "b009",
+      "score": 10.950910631905337
+    },
+    {
+      "bid": "b014",
+      "score": 10.835124797218358
+    }
+  ],
+  "draft": {
+    "instance_id": "TK02_para",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b052",
+      "b048"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Theorem 2 supplies the required hard instance and the expected lower bound. The preceding span definition identifies the restricted oracle model."
+  },
+  "checked": {
+    "instance_id": "TK02_para",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b052",
+      "b048"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Equation (17) gives this expected cost on a constructed instance for every method in A2, which imposes the stochastic span and uniform sampling."
+  },
+  "changed_fields": [
+    "rationale_short"
+  ]
+}

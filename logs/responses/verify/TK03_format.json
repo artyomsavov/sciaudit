@@ -1,0 +1,13 @@
+{
+  "request_sha256": "66599a48b7984bdf36bb427c60d209304824eb7487f0eae78ab4e3de40608c83",
+  "prediction": {
+    "instance_id": "TK03_format",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b017"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Comparing the two displayed rates leaves a logarithm on the additive linear-in-n upper-bound term. The accuracy terms coincide."
+  }
+}

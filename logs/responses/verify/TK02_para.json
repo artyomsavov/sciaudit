@@ -1,0 +1,14 @@
+{
+  "request_sha256": "88cd74822d84f714fdef812c5eeb6148c65270f2e13bd4194c45c09e864c553b",
+  "prediction": {
+    "instance_id": "TK02_para",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b052",
+      "b048"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Theorem 2 supplies the required hard instance and the expected lower bound. The preceding span definition identifies the restricted oracle model."
+  }
+}

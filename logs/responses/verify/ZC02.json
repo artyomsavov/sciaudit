@@ -1,0 +1,14 @@
+{
+  "request_sha256": "20a41c88be82a5e84e9aad0ddc009ff5998690f55ab67cb57a3a1524482f53b2",
+  "prediction": {
+    "instance_id": "ZC02",
+    "verdict": "warranted",
+    "confidence": 0.98,
+    "predicted_eids": [
+      "b053",
+      "b085"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The lower-bound calculation combines the accuracy term with an independent linear cost. The conclusion specifies the zero-respecting oracle model under individual assumptions."
+  }
+}

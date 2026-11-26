@@ -1,0 +1,84 @@
+{
+  "instance_id": "ZC05",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 190,
+  "candidates": [
+    {
+      "bid": "b016",
+      "score": 24.504741702852197
+    },
+    {
+      "bid": "b015",
+      "score": 20.206220527547572
+    },
+    {
+      "bid": "b003",
+      "score": 15.824078559901869
+    },
+    {
+      "bid": "b085",
+      "score": 15.35283816691228
+    },
+    {
+      "bid": "b055",
+      "score": 15.238999094422583
+    },
+    {
+      "bid": "b004",
+      "score": 15.176885590624343
+    },
+    {
+      "bid": "b086",
+      "score": 14.659537431791259
+    },
+    {
+      "bid": "b046",
+      "score": 13.255327848452072
+    },
+    {
+      "bid": "b035",
+      "score": 13.176227876183958
+    },
+    {
+      "bid": "b022",
+      "score": 12.87415606007137
+    },
+    {
+      "bid": "b059",
+      "score": 12.826130719079407
+    },
+    {
+      "bid": "b083",
+      "score": 12.70911834782455
+    }
+  ],
+  "draft": {
+    "instance_id": "ZC05",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b016"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The two second-order rows give 6/7 for averaged assumptions and 5/7 for individual assumptions. Both carry the same epsilon exponent."
+  },
+  "checked": {
+    "instance_id": "ZC05",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b016"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The two second-order rows share accuracy exponent -2/7 and give respective component-count exponents 6/7 and 5/7."
+  },
+  "changed_fields": [
+    "confidence",
+    "rationale_short"
+  ]
+}

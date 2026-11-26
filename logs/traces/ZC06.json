@@ -1,0 +1,84 @@
+{
+  "instance_id": "ZC06",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 190,
+  "candidates": [
+    {
+      "bid": "b083",
+      "score": 27.93292183610179
+    },
+    {
+      "bid": "b069",
+      "score": 12.103916188329139
+    },
+    {
+      "bid": "b040",
+      "score": 11.91192063673392
+    },
+    {
+      "bid": "b080",
+      "score": 11.758708054615472
+    },
+    {
+      "bid": "b039",
+      "score": 10.951536910926364
+    },
+    {
+      "bid": "b188",
+      "score": 9.464728752100914
+    },
+    {
+      "bid": "b053",
+      "score": 8.893952658670012
+    },
+    {
+      "bid": "b052",
+      "score": 8.834575760466123
+    },
+    {
+      "bid": "b190",
+      "score": 8.235113057927718
+    },
+    {
+      "bid": "b016",
+      "score": 7.949287801002943
+    },
+    {
+      "bid": "b082",
+      "score": 7.737416112770717
+    },
+    {
+      "bid": "b189",
+      "score": 7.554177355893039
+    }
+  ],
+  "draft": {
+    "instance_id": "ZC06",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b083"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The theorem gives almost-sure termination from the origin with (17) and certifies the returned objective gap is at most epsilon."
+  },
+  "checked": {
+    "instance_id": "ZC06",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b083"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Theorem 5.1 uses the origin and parameters (17), then guarantees almost sure termination and objective gap at most epsilon."
+  },
+  "changed_fields": [
+    "confidence",
+    "rationale_short"
+  ]
+}

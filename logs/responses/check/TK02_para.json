@@ -1,0 +1,1 @@
+{"request_sha256":"a3c3f687640eef7d0f3ac263acced60458b7841b6c6d85984219174aa01296e3","prediction":{"instance_id":"TK02_para","verdict":"warranted","confidence":0.99,"predicted_eids":["b052","b048"],"issue_tags":[],"rationale_short":"Equation (17) gives this expected cost on a constructed instance for every method in A2, which imposes the stochastic span and uniform sampling."}}

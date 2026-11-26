@@ -1,0 +1,13 @@
+{
+  "request_sha256": "d368ecc9ba1bbda55a1c9d4ef72e3ef6b9315a1e5d5d1f036becdecd51fffb15",
+  "prediction": {
+    "instance_id": "ZC05",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b016"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The two second-order rows give 6/7 for averaged assumptions and 5/7 for individual assumptions. Both carry the same epsilon exponent."
+  }
+}

@@ -1,0 +1,1 @@
+{"request_sha256":"fdfff93f6b519706d8b9cdb2e839128e09f49a4c46fe6d39dff855f80e99dbb1","prediction":{"instance_id":"TK04","verdict":"warranted","confidence":0.99,"predicted_eids":["b005"],"issue_tags":[],"rationale_short":"The objective average is convex, while A1 averages squared Hessian increments across components."}}

@@ -1,0 +1,1 @@
+{"request_sha256":"ad284fe1d3e41ec1b09d108157ef82018b21a7753451a663e00274c77ba4d453","prediction":{"instance_id":"TK02","verdict":"warranted","confidence":0.99,"predicted_eids":["b052","b048"],"issue_tags":[],"rationale_short":"Theorem 2 gives a hard instance for the stochastic span class specified in A2, with the claimed powers for fixed L and R."}}

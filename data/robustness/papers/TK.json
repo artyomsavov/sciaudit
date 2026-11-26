@@ -1,0 +1,917 @@
+{
+  "paper_id": "TK",
+  "title": "An Optimal Second-Order Algorithm for Finite-Sum Optimization under Average Smoothness and Convexity",
+  "blocks": [
+    {
+      "bid": "b001",
+      "kind": "text",
+      "section": "Front matter",
+      "page": 1,
+      "text": "ANOPTIMALSECOND-ORDERALGORITHM FOR FINITE-SUMOPTIMIZATION\nUNDERAVERAGE SMOOTHNESS ANDCONVEXITY A PREPRINT Artem Tsedenov\nYandex Research cedenov18092005@gmail.com Dmitry Kovalev Yandex\nResearch dakovalev1@gmail.com October 8, 2026"
+    },
+    {
+      "bid": "b002",
+      "kind": "heading",
+      "section": "ABSTRACT",
+      "page": 1,
+      "text": "ABSTRACT"
+    },
+    {
+      "bid": "b003",
+      "kind": "text",
+      "section": "ABSTRACT",
+      "page": 1,
+      "text": "In this paper, we consider a finite-sum optimization problem,\nwhere the objective function is convex, then component functions\nare twice continuously differentiable and their Hessians are\nmean-square Lipschitz. Our contribution is twofold. First, we\ndevelop a stochastic algorithm, which requires ˜O(n+n 6/7/ϵ2/7)\nsecond- order oracle calls in expectation to find an approximate\nsolution to the problem with the expected accuracy ϵ. Second, we\nestablish a lower complexity bound of Ω(n+n 6/7/ϵ2/7) for any\nstochastic second-order algorithm satisfying a stochastic\nsecond-order version of the first-order linear span assumption,\nwhich is widely adopted in the optimization literature. Our lower\nand upper complexity bounds match up to logarithmic factors and\nthus resolve an important open question of establishing the\noptimal complexity of this problem class."
+    },
+    {
+      "bid": "b004",
+      "kind": "heading",
+      "section": "1 Introduction",
+      "page": 1,
+      "text": "1 Introduction"
+    },
+    {
+      "bid": "b005",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 1,
+      "text": "We consider the following finite-sum optimization problem: min\nx∈Rd f(x) = 1n nX i=1 fi(x) ,(1) where the objective function f(x)\n:R d →R is convex, and the functions fi(x) :R d →R are twice\ncontinuously differentiable. We assume that this problem has a\nsolution x∗ ∈R d. We also assume that the Hessians∇ 2fi(x)are\nmean-square Lipschitz, that is, the following condition holds: 1 n\nnX i=1 ∥∇2fi(x)− ∇2fi(x′)∥2 ≤L 2∥x−x ′∥2 for allx, x′ ∈R d.(A1)\nThe main goal of this paper is to develop anoptimal stochastic\nsecond-order algorithmfor finding an approximate solution to\nproblem (1)."
+    },
+    {
+      "bid": "b006",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 1,
+      "text": "Bysecond-order, we mean that the algorithm can compute the\ngradients and the Hessians of the functions f(x) and fi(x) at any\ngiven point x∈R d. Such computations are typically referred to\nassecond-order oracle calls. Bystochastic, we mean that the\nalgorithm has access to individual functions fi(x) rather than the\nfull average f(x), where the index i is selected according to some\npossibly randomized rule. Consequently, the computation of the\nfull gradient ∇f(x) and Hessian ∇2f(x) requires n calls to the\noracles associated with the functions fi(x), and we aim to use as\nfew such calls as possible. Finally, byoptimal, we mean that we\nseek to establish a theoretical upper"
+    },
+    {
+      "bid": "b007",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 2,
+      "text": "bound on the number of second-order oracle calls required by the\nalgorithm to find an ϵ-accurate solution1 to problem (1), as well\nas a matching lower bound."
+    },
+    {
+      "bid": "b008",
+      "kind": "heading",
+      "section": "1.1 Related Work",
+      "page": 2,
+      "text": "1.1 Related Work"
+    },
+    {
+      "bid": "b009",
+      "kind": "text",
+      "section": "1.1 Related Work",
+      "page": 2,
+      "text": "Deterministic first-order methods.Standard gradient descent\nrequires O(n/ϵ) gradient compu- tations to find an ϵ-accurate\nsolution to a convex problem with a Lipschitz continuous gradient\n(Nesterov, 2013). This gradient complexity can be improved using\nNesterov acceleration (Nesterov, 2013, 1983): accelerated gradient\ndescent achieves a complexity of O(n/√ϵ). The factor of n appears\nin both cases because computing the full gradient ∇f(x) requires\nevaluating all n individual gradients ∇fi(x). The latter\ncomplexity bound cannot be improved further, which is implied by\nthe existing lower bounds (Nesterov, 2013)."
+    },
+    {
+      "bid": "b010",
+      "kind": "text",
+      "section": "1.1 Related Work",
+      "page": 2,
+      "text": "Deterministic second-order methods.Standard Newton’s method can\ndiverge on convex problems with Lipschitz Hessians (Boyd and\nVandenberghe, 2004). Global convergence can be achieved by\nNewton’s method with cubic regularization (Nesterov and Polyak,\n2006): this algorithm achieves a second-order oracle complexity of\nO(n/√ϵ). Cubic regularization can also be combined with Nesterov\nacceleration (Nesterov, 2008), which leads to the accelerated\ncubic-regularized Newton’s method with a complexity of O(n/ϵ1/3).\nA further improvement is obtained using the accelerated Newton’s\nproximal extragradient method, which is based on the A-HPE\nframework and achieves a complexity of ˜O(n/ϵ2/7) (Monteiro and\nSvaiter, 2013). The extra logarithmic factors in this bound were\nlater removed by Kovalev and Gasnikov (2022); Carmon et al.\n(2022a), yielding a complexity of O(n/ϵ2/7), which is optimal, as\nshown by the existing lower bounds (Nesterov, 2021; Arjevani et\nal., 2019)."
+    },
+    {
+      "bid": "b011",
+      "kind": "text",
+      "section": "1.1 Related Work",
+      "page": 2,
+      "text": "Stochastic first-order methods.Standard stochastic gradient\ndescent can be applied to smooth convex finite-sum problems.\nHowever, it achieves a poor gradient complexity of O((σ/ϵ)2) and\nrequires that the variance of the stochastic gradient is bounded\nby a constant σ2 (Lan, 2012). Con- vergence without the\nbounded-variance assumption can be achieved by stochastic gradient\nmethods with variance reduction (Johnson and Zhang, 2013; Schmidt\net al., 2017). Such methods can achieve a gradient complexity of\n˜O(n+ 1/ϵ) (Allen-Zhu and Yuan, 2016), offering a significant\nimprove- ment over full-batch gradient descent. A further\nimprovement is achieved by accelerated stochastic variance-reduced\ngradient methods (Lan and Zhou, 2018; Allen-Zhu, 2018a; Lan et\nal., 2019), which have a complexity of ˜O(n+ pn/ϵ), matching the\nexisting lower bounds up to logarithmic factors (Woodworth and\nSrebro, 2016)."
+    },
+    {
+      "bid": "b012",
+      "kind": "text",
+      "section": "1.1 Related Work",
+      "page": 2,
+      "text": "The latter result has an important caveat: it requires each\nindividual function fi(x) to be convex and have a Lipschitz\ncontinuous gradient. These requirements can be relaxed by assuming\nthat only the full average function f(x) is convex and the\nindividual gradients ∇fi(x) are mean-square Lipschitz."
+    },
+    {
+      "bid": "b013",
+      "kind": "text",
+      "section": "1.1 Related Work",
+      "page": 2,
+      "text": "In this case, the optimal complexity is O(n+n 3/4/√ϵ). It was\nachieved (up to logarithmic factors) by the algorithms of\nAllen-Zhu (2018b); Shalev-Shwartz (2016), and a matching lower\nbound was established by Zhou and Gu (2019). It is also important\nto highlight that the latter setting is thedirect first-order\nanalog of the second-order setting of this paper. Indeed, we only\nrequire a convex average functionf(x)and mean-square Lipschitz\nindividual Hessians∇ 2fi(x)(Assumption (A1))."
+    },
+    {
+      "bid": "b014",
+      "kind": "text",
+      "section": "1.1 Related Work",
+      "page": 2,
+      "text": "Stochastic second-order methods.Several works analyze the\nconvergence of second-order methods in the fully stochastic or\ninexact settings (Agafonov et al., 2024; Antonakopoulos et al.,\n2022; Agafonov et al., 2023). Unfortunately, their stochastic\nguarantees require additional assumptions on the gradient and/or\nHessian noise, do not fully exploit the finite-sum structure, and\ntypically do not improve upon the O((σ/ϵ)2) complexity of\nfirst-order SGD in the high-accuracy setting. There is also an\narray of works analyzing stochastic variance-reduced second-order\nmethods in thenon-convex setting (Zhou et al., 2019; Wang et al.,\n2019; Shen et al., 2019; Zhou and Gu, 2020; Chayti et al., 2023;\nWu et al., 2026). This neighboring research direction is\nrelatively well-studied: weak assumptions make it impossible to\nguarantee fast convergence to a global minimum, and\nstate-of-the-art results can be achieved with relatively simple\nalgorithms without requiring unbiased stochastic updates and\nwithout advanced mechanisms such as the extragradient method or\nNesterov acceleration. On the other hand, existing results on\nstochastic variance-reduced second-order methods for convex\nfunctions are highly limited. Chayti et al. (2023) guarantee a\ncomplexity of ˜O(n+n 4/5/√ϵ) for 1A pointˆx∈R d is called\nanϵ-accurate solution to problem (1) if it satisfiesE[f(ˆx)−f(x\n∗)]≤ϵ."
+    },
+    {
+      "bid": "b015",
+      "kind": "text",
+      "section": "1.1 Related Work",
+      "page": 3,
+      "text": "gradient-dominated functions, although they do not provide\ncorresponding guarantees for convex functions.2 There are also\nseveral local convergence results for strongly convex functions\n(Kovalev et al., 2019; Derezi´nski, 2022)."
+    },
+    {
+      "bid": "b016",
+      "kind": "heading",
+      "section": "1.2 Main Contributions",
+      "page": 3,
+      "text": "1.2 Main Contributions"
+    },
+    {
+      "bid": "b017",
+      "kind": "text",
+      "section": "1.2 Main Contributions",
+      "page": 3,
+      "text": "In Section 2, we develop an accelerated stochastic\nvariance-reduced second-order method (Algo- rithm 1) and prove\nthat it requires O(nlogn+n 6/7/ϵ2/7) second-order oracle calls in\nexpectation to find an ϵ-accurate solution to problem (1) when the\nobjective function f(x) is convex and Assump- tion (A1) holds. In\nSection 3, we prove a lower bound of Ω(n+n 6/7/ϵ2/7) on the\nexpected number of second-order oracle calls required by any\nalgorithm satisfying Assumption (A2) to reach the same accuracy.\nThese bounds coincide in the ϵ-dependent term and match overall up\nto a logarithmic factor."
+    },
+    {
+      "bid": "b018",
+      "kind": "text",
+      "section": "1.2 Main Contributions",
+      "page": 3,
+      "text": "Thus, Algorithm 1 is an optimal algorithm in the high-accuracy\nregime and optimal up to logarithmic factors overall. Notations.In\nthis paper, we will use the following notation: ∥·∥p denotes the\nstandard vector p-norm for p∈[1,∞] ; for a vector x∈R d, ∥x∥=∥x∥ 2\n= p⟨x, x⟩denotes the standard Euclidean norm induced by the\nstandard inner product ⟨·,·⟩ ; for a matrix A∈R p×q, ∥A∥= sup\n∥z∥≤1∥Az∥ denotes the spectral norm; N and N0 denote the sets of\npositive and nonnegative integers, respectively; ed,j ∈R d denotes\nthe j-th standard unit basis vector in Rd for j≤d , and ed,j = 0\nfor j > d; by Taylorh(x;w) =h(w) +⟨∇h(w), x−w⟩+ 12 ∥x−w∥ 2∇2h(w),\nwe denote the second-order Taylor approximation of a twice\ncontinuously differentiable functionh(x) :R d →Rat the pointw∈R d."
+    },
+    {
+      "bid": "b019",
+      "kind": "heading",
+      "section": "2 Optimal Stochastic Second-Order Algorithm",
+      "page": 3,
+      "text": "2 Optimal Stochastic Second-Order Algorithm"
+    },
+    {
+      "bid": "b020",
+      "kind": "heading",
+      "section": "2.1 The Algorithm and its Construction",
+      "page": 3,
+      "text": "2.1 The Algorithm and its Construction"
+    },
+    {
+      "bid": "b021",
+      "kind": "text",
+      "section": "2.1 The Algorithm and its Construction",
+      "page": 3,
+      "text": "In this section, we describe an optimal stochastic second-order\nalgorithm for solving problem (1). Below, we briefly outline the\nmain tools and components that we use to construct the algorithm."
+    },
+    {
+      "bid": "b022",
+      "kind": "text",
+      "section": "2.1 The Algorithm and its Construction",
+      "page": 3,
+      "text": "Extragradient method.The extragradient method (Korpelevich, 1976)\nis the starting point for our algorithm. This is a natural choice\nbecause(i)the existing optimal deterministic second-order methods\nare based on it (Monteiro and Svaiter, 2013; Kovalev and Gasnikov,\n2022; Carmon et al., 2022a), and(ii)it has a stochastic extension,\nextragradient with variance reduction (Alacaoglu and Malitsky,\n2022), which has convergence guarantees for finite-sum convex\nproblems with mean-square Lipschitz gradients. The mean-square\nLipschitz gradient assumption is the first-order analog of\nAssumption (A1), as discussed in Section 1.1."
+    },
+    {
+      "bid": "b023",
+      "kind": "text",
+      "section": "2.1 The Algorithm and its Construction",
+      "page": 3,
+      "text": "Newton’s method with cubic regularization.The standard\nextragradient method can be combined with the cubic-regularized\nNewton’s method (Kovalev and Gasnikov, 2022). The iterations of\nthe first-order and the second-order variants of the extragradient\nmethod are given below in eqs. (EG.1) and (EG.2), respectively:\nxk+1 =x k −η k∇f(x k+1/2), x k+1/2 =x k −η k∇f(x k),(EG.1) xk+1 =x\nk −η k∇f(x k+1/2), x k+1/2 =x k −η k∇Taylorf (xk+1/2;x k),(EG.2)\nwhere ηk >0 is constant in eq. (EG.1), and ηk = [L∥xk+1/2 −x k∥]−1\nin eq. (EG.2). The update rule for xk+1/2 in eq. (EG.2) is\nwell-defined and can be expressed as a single step of Newton’s\nmethod with cubic regularization starting from xk or,\nequivalently, as a solution to the following auxiliary\noptimization problem: xk+1/2 = argminx∈Rd [Taylorf (x;x k) + 13\nL∥x−x k∥3].(2) Variance reduction.We now turn to a stochastic\nvariance-reduced extension of the deterministic extragradient\nmethod (Alacaoglu and Malitsky, 2022). This extension uses the\nfollowing updates: xk+1/2 =x k +π k(wk −x k+1/2)−η k∇f(w\nk),(vEG.1a) 2The gradient domination property with exponent 1\nholds for convex functions on bounded sets. However, Chayti et al.\n(2023) do not guarantee that the iterates are bounded."
+    },
+    {
+      "bid": "b024",
+      "kind": "text",
+      "section": "2.1 The Algorithm and its Construction",
+      "page": 4,
+      "text": "xk+1 =x k +π k(wk −x k+1/2)−η k[∇fik (xk+1/2)− ∇fik (wk) +∇f(w\nk)],(vEG.1b) where πk ∈(0,1) and ηk >0 are constant, wk ∈R d is a\nreference point, and ik ∼u.a.r({1, . . . , n})."
+    },
+    {
+      "bid": "b025",
+      "kind": "text",
+      "section": "2.1 The Algorithm and its Construction",
+      "page": 4,
+      "text": "The reference point wk is updated with probability 1/n at each\niteration; thus, the algorithm requires O(1) gradient evaluations\nper iteration on average. Motivated by the parallel between the\ndeterministic first- and second-order extragradient methods above,\nwe propose the following stochastic variance- reduced second-order\nextragradient method: xk+1/2 =x k +π k(wk −x k+1/2)−η k∇Taylorf\n(xk+1/2;w k)(vEG.2a) xk+1 =x k +π k(wk −x k+1/2)−η k[∇fik (xk+1/2)\n+∇Taylor f−f ik (xk+1/2;w k)],(vEG.2b) where ηk = √πk/[L∥xk+1/2 −w\nk∥]. Unfortunately, the update rule in eq. (vEG.2a) no longer\ncorresponds to the solution of an auxiliary optimization problem\nwith cubic regularization. However, we will show below that it is\nsufficient to use a clipped version of this stepsize, which can be\ncomputed using a simple line-search procedure. The update rules in\neqs. (vEG.1b) and (vEG.2b) each use an unbiased stochastic\nestimator of the gradient ∇f(x k+1/2). The update rule in eq.\n(vEG.2b) is also related to the SVRG2 algorithm of Gower et al.\n(2018): they use a similar update rule of the form xk+1 =x k −η\nk[∇fik (xk) +∇Taylor f−f ik (xk;w k)](3) with a constant ηk.\nHowever, Gower et al. (2018) establish a global convergence rate,\nwhich does not improve upon the rate of first-order SVRG, and only\nfor generalized linear models under restrictive assumptions.\nConsequently, their results establish neither acceleration nor\noptimal convergence rates in the stochastic finite-sum\nsecond-order optimization setting."
+    },
+    {
+      "bid": "b026",
+      "kind": "text",
+      "section": "2.1 The Algorithm and its Construction",
+      "page": 4,
+      "text": "Nesterov acceleration.While the first-order extragradient method\nwith variance reduction enjoys optimal convergence rates for a\nmore general class of finite-sum monotone inclusion problems,\nachieving optimal guarantees for minimization problems requires\nincorporating Nesterov acceleration."
+    },
+    {
+      "bid": "b027",
+      "kind": "text",
+      "section": "2.1 The Algorithm and its Construction",
+      "page": 4,
+      "text": "One of the simplest ways to incorporate acceleration is via the\nframework of Borodich et al. (2025), which was also used by Xie et\nal. (2026); Kovalev (2026b,a) for other problems. The idea is to\napply variance-reduced extragradient to the modified functions\nfk(x), fk,i(x) :R d →R , which are defined as follows: fk(x) = 1n\nnX i=1 fk,i(x), f k,i(x) =α −3k fi(αkx+ (1−α k)xk),(4) where xk ∈R\nd and αk ∈(0,1] . The Hessians ∇2fk,i(x) remain mean-square\nLipschitz with the same constant L. Thus, we can apply the\nconvergence analysis of the non-accelerated method and use it to\ndetermine the update rules for xk and αk. Updating αk and xk\ntriggers the computation of the full gradient ∇f(·) and full\nHessian ∇2f(·). We therefore aim to update xk and αk only O(1)\ntimes perniterations on average."
+    },
+    {
+      "bid": "b028",
+      "kind": "text",
+      "section": "2.1 The Algorithm and its Construction",
+      "page": 4,
+      "text": "Based on the above discussion, we now complete the construction of\nthe algorithm. For compactness, we define the second-order Taylor\napproximations Tk(·;w),T k,i(·;w) :R d →R of the functions fk(x),\nfk,i(x)as follows: Tk(x;w) = 1n nX i=1 Tk,i(x;w),T k,i(x;w) =\nTaylor fk,i (x;w).(5) We also define auxiliary functionsˆxk,t(η)\n:R + →R d andψ k,t(η) :R + →Ras follows: ˆxk,t(η) = argmin x∈Rd 1\n2 ∥x−x k,t∥2 + 12 πk∥x−w k,t∥2 +ηT k(x;w k,t) , ψk,t(η)\n=ηL∥ˆxk,t(η)−w k,t∥, (6) where xk,t, wk,t ∈R d and πk >0 .\nFinally, we present Algorithm 1, which has two nested loops."
+    },
+    {
+      "bid": "b029",
+      "kind": "text",
+      "section": "2.1 The Algorithm and its Construction",
+      "page": 4,
+      "text": "The main purpose of the outer k-loop is to update xk and αk to\nachieve accelerated convergence. The inner t-loop performs the\niterations of the stochastic variance-reduced second-order\nextragradient method proposed above. It also incorporates the\nauxiliary line-search procedure given in Algorithm 2."
+    },
+    {
+      "bid": "b030",
+      "kind": "text",
+      "section": "2.1 The Algorithm and its Construction",
+      "page": 4,
+      "text": "The goal of this procedure is to find an approximate solutionη k,t\nto the equationψ k,t(ηk,t) = √πk, which corresponds to the desired\nstepsize ηk,t ≈ √πk/[L∥xk,t+1/2 −w k,t∥]. This procedure also\nclips the stepsize ηk,t on the final iteration of the k-th inner\nloop so that the cumulative sum of its stepsizes ηk,t equals ηk\nexactly, where {ηk}k∈N0 ⊂R ++ is a predefined schedule. This is\nalso necessary to guarantee accelerated convergence."
+    },
+    {
+      "bid": "b031",
+      "kind": "text",
+      "section": "2.1 The Algorithm and its Construction",
+      "page": 5,
+      "text": "Algorithm 1 1:input:x 0 = x0 =w 0 = 0∈R d 2:parameters:K∈N,{(α k,\nπk, ηk)}K−1k=0 ⊂(0,1] 2 ×R ++ 3: fork= 0, . . . , K−1do 4: (xk,0,\nwk,0) = (xk, wk) 5: fort= 0,1,2, . . .do 6: ˆηk,t =η k − Pt−1s=0\nηk,s 7: ifˆηk,t = 0then 8: Tk =t,break 9: ηk,t =LINESEARCH(k,\nt)▷apply Algorithm 2 10: xk,t+1/2 = ˆxk,t(ηk,t)▷ˆx k,t(η)is\ndefined in eq.(6) 11: samplei k,t ∼u.a.r.({1, . . . , n}) 12:\nsampleβ k,t ∼Be(π k) 13: gk,t =∇f k,ik,t (xk,t+1/2)− ∇Tk,ik,t\n(xk,t+1/2;w k,t) +∇T k(xk,t+1/2;w k,t) 14: xk,t+1 =x k,t +π k(wk,t\n−x k,t+1/2)−η k,tgk,t 15: wk,t+1 = (1−β k,t)wk,t +β k,txk,t+1/2\n16: (xk+1, wk+1) = (xk,Tk , wk,Tk ) 17: xk+1/2 = (1/ηk) PTk−1t=0\nηk,txk,t+1/2 18: sampleβ k ∼Be(π k) 19: xk+1 = (1−β k)xk +β\nk(αkxk+1/2 + (1−α k)xk)"
+    },
+    {
+      "bid": "b032",
+      "kind": "text",
+      "section": "2.1 The Algorithm and its Construction",
+      "page": 5,
+      "text": "Algorithm 2 1: procedureLINESEARCH(k, t) 2: ifψ 2k,t(ˆηk,t)≤ 32 πk\nthen▷ ψ k,t(η)is defined in eq.(6) 3: returnˆηk,t 4: (η−k,t,0,\nη+k,t,0) = (0,ˆηk,t) 5: forl= 0,1,2, . . .do 6: ηk,t,l = 12\n(η−k,t,l +η +k,t,l) 7: ifψ 2k,t(ηk,t,l)> 32 πk then▷ ψ k,t(η)is\ndefined in eq.(6) 8: (η−k,t,l+1, η+k,t,l+1) = (η−k,t,l, ηk,t,l) 9:\nelse ifψ 2k,t(ηk,t,l)< πk then▷ ψ k,t(η)is defined in eq.(6) 10:\n(η−k,t,l+1, η+k,t,l+1) = (ηk,t,l, η+k,t,l) 11: else 12: returnη\nk,t,l"
+    },
+    {
+      "bid": "b033",
+      "kind": "heading",
+      "section": "2.2 Convergence Analysis",
+      "page": 5,
+      "text": "2.2 Convergence Analysis"
+    },
+    {
+      "bid": "b034",
+      "kind": "text",
+      "section": "2.2 Convergence Analysis",
+      "page": 5,
+      "text": "In this section, we analyze the convergence of Algorithm 1. We\nstart with Lemma 1, which establishes that Algorithm 2 indeed\nfinds an approximate solution to the equation ψk,t(ηk,t) = √πk.3\nThe proof in Appendix A.1 also shows that(i)each execution of\nAlgorithm 2 terminates after finitely many iterations,(ii)each\niteration requires only basic linear algebra operations such as\nmatrix-vector multiplications and matrix inversions, and(iii)the\nline-search procedure requires no additional second-order oracle\ncalls because it uses only the previously computed\nderivatives∇fk(wk,t) and ∇2fk(wk,t)."
+    },
+    {
+      "bid": "b035",
+      "kind": "text",
+      "section": "2.2 Convergence Analysis",
+      "page": 5,
+      "text": "Lemma 1( ↓). ηk,t ∈R ++ and xk,t+1/2 ∈R d are well-defined on\nLines 9 and 10, respectively, and satisfyπ k ≤ψ 2k,t(ηk,t)for\nall0≤t < T k −1andψ 2k,t(ηk,t)≤ 32 πk for all0≤t < Tk."
+    },
+    {
+      "bid": "b036",
+      "kind": "text",
+      "section": "2.2 Convergence Analysis",
+      "page": 5,
+      "text": "An important aspect of Algorithm 1 is that the length Tk of the\nk-th inner loop is a random variable. Most such algorithms in the\nliterature sample the loop length from a distribution fixed in\nadvance (e.g., Lei and Jordan (2017); Kovalev et al. (2020);\nCarmon et al. (2022b)). Algorithm 1 differs substantially from\nthese methods: the inner-loop length Tk is determined by the\nstopping condition on Line 7, rather than independently sampled\nfrom a fixed distribution. Consequently, the inner loop 3The final\niterationt=T k −1is excluded because the stepsize may be clipped."
+    },
+    {
+      "bid": "b037",
+      "kind": "text",
+      "section": "2.2 Convergence Analysis",
+      "page": 6,
+      "text": "may never terminate, and in this case we set Tk = +∞. However, we\nshow below that Tk is almost surely finite for everykand that the\naverage inner-loop length isO(1)in expectation."
+    },
+    {
+      "bid": "b038",
+      "kind": "text",
+      "section": "2.2 Convergence Analysis",
+      "page": 6,
+      "text": "For clarity, let Fk,t denote the sigma-algebra generated by all\nrandom variables sampled before the t-th inner iteration of the\nk-th inner loop, including (βj, βj,s, ij,s) for j < k, and (βj,s,\nij,s) for j=k and s < t. We also use the notation Ek,t[·] =E[· |\nFk,t] and define the distance function Φk,t as follows: Φk,t = 12\n∥xk,t −x ∗∥2 + 12 ∥wk,t −x ∗∥2.(7) Next, we state Lemma 2, which\nprovides a single-iteration analysis of the stochastic\nvariance-reduced second-order extragradient method used in the\ninner loop."
+    },
+    {
+      "bid": "b039",
+      "kind": "text",
+      "section": "2.2 Convergence Analysis",
+      "page": 6,
+      "text": "Lemma 2( ↓).Suppose that Algorithm 1 has reached the t-th inner\niteration of the k-th inner loop and thatt < Tk. Then, the\nfollowing inequality holds: ηk,t fk(xk,t+1/2)−f k(x∗) + 14\nπk∥xk,t+1/2 −w k,t∥2 ≤Φ k,t −E k,t[Φk,t+1].(8) Based on Lemma 2,\nLemma 3 provides an analysis of finitely many inner-loop\niterations. Next, we establish that the inner-loop length Tk is\nalmost surely finite and provide the convergence analysis for an\nentire inner loop in Lemma 5. The proof of this lemma uses Fatou’s\nlemma to pass to the limit in the expectation bound. To apply\nFatou’s lemma, we need the lower bound established in Lemma 4."
+    },
+    {
+      "bid": "b040",
+      "kind": "text",
+      "section": "2.2 Convergence Analysis",
+      "page": 6,
+      "text": "Lemma 3( ↓).Suppose that Algorithm 1 almost surely reaches the\nk-th iteration. Suppose that E[Φk,0]∈R and E[f( xk)]∈R . Then, for\nall T∈N , E[Φk,min{T+1,T k}]∈R and the following inequality holds:\nE \" min{T ,Tk−1}X t=0 ηk,t fk(xk,t+1/2)−f k(x∗) + 14 πk∥xk,t+1/2\n−w k,t∥2 # ≤E[Φ k,0]−E[Φ k,min{T+1,T k}]≤E[Φ k,0]. (9)"
+    },
+    {
+      "bid": "b041",
+      "kind": "text",
+      "section": "2.2 Convergence Analysis",
+      "page": 6,
+      "text": "Lemma 4( ↓).Suppose that Algorithm 1 reaches the k-th iteration.\nThen, the following inequality holds for allT∈N 0: min{T ,Tk−1}X\nt=0 ηk,t fk(xk,t+1/2)−f k(x∗) ≥η k(1−α k)α−3k [f(x ∗)−f( xk)]."
+    },
+    {
+      "bid": "b042",
+      "kind": "text",
+      "section": "2.2 Convergence Analysis",
+      "page": 6,
+      "text": "Lemma 5( ↓).Suppose that Algorithm 1 almost surely reaches the\nk-th iteration. Suppose that E[f( xk)]∈RandE[Φ k,0]∈R. Then,T k\n∈Nalmost surely, and the following inequality holds: E[Φk,Tk ] +η\nkE fk(xk+1/2)−f k(x∗) +E \" Tk−1X t=0 1 4 πk∥xk,t+1/2 −w k,t∥2 #\n≤E[Φ k,0].(10) Based on the above results, we state the key Lemma\n6. Combining this lemma with standard inductive arguments, we\nestablish the main convergence result for Algorithm 1 in Theorem\n1. Theorem 1 also specifies the parameter choices for Algorithm 1.\nNote that the parameter αk changes once per Ω(n) outer iterations\nand that the expected inner-loop length E[Tk] is O(1) when\naveraged over the outer iterations, as discussed above. We also\nprovide an explicit bound on the second-order oracle complexity in\nCorollary 1."
+    },
+    {
+      "bid": "b043",
+      "kind": "text",
+      "section": "2.2 Convergence Analysis",
+      "page": 6,
+      "text": "Lemma 6(↓).Under the conditions of Lemma 5, suppose that the\nfollowing inequality holds: E[Φk,0] +η k(1−α kπk)π−1k α−3k E[f(\nxk)−f(x ∗)] +E[W k]≤ ∥x∗∥2,(11) whereW k = Pk−1l=0 PTl−1t=0 14\nπl∥xl,t+1/2 −w l,t∥2. Then, the following inequality holds: E\nΦk+1,0 +η kπ−1k α−3k [f( xk+1)−f(x ∗)] +W k+1 ≤ ∥x∗∥2.(12)"
+    },
+    {
+      "bid": "b044",
+      "kind": "text",
+      "section": "2.2 Convergence Analysis",
+      "page": 6,
+      "text": "Theorem 1(↓).LetL >0andx ∗ ̸= 0. Let the parameters of Algorithm 1\nbe defined as follows: αk = 1k < n 1/⌊γk⌋k≥n , π k = 1/(k+ 1)k < n\n1/n k≥n , η k = η k < n ηα3kγ3.5k k≥n ,(13) where γk = 1 + 27n\n[k−n+ 1] and η= 1/[16 √nL∥x∗∥]. Consequently, for an arbitrary\nprecisionϵ >0, choosing the number of outer iterationsKas K= 7 2\nn5/7 h ∥x∗∥2 ηϵ i2/7 = 7 2 n6/7 h 16L∥x∗∥3 ϵ i2/7 (14) impliesE[f(\nxK)−f(x ∗)]≤ϵandE[ PK−1k=0 Tk]≤2K."
+    },
+    {
+      "bid": "b045",
+      "kind": "text",
+      "section": "2.2 Convergence Analysis",
+      "page": 7,
+      "text": "Corollary 1( ↓).Algorithm 1 requires O nlog(n+ 1) +n\n6/7[L∥x∗∥3/ϵ]2/7 computations of ∇fi(·)and∇ 2fi(·)in expectation\nto reach the precisionE[f( xK)−f(x ∗)]≤ϵ."
+    },
+    {
+      "bid": "b046",
+      "kind": "heading",
+      "section": "3 Lower Complexity Bounds",
+      "page": 7,
+      "text": "3 Lower Complexity Bounds"
+    },
+    {
+      "bid": "b047",
+      "kind": "heading",
+      "section": "3.1 Lower Bounds",
+      "page": 7,
+      "text": "3.1 Lower Bounds"
+    },
+    {
+      "bid": "b048",
+      "kind": "text",
+      "section": "3.1 Lower Bounds",
+      "page": 7,
+      "text": "In this section, we show that the upper bound on the second-order\noracle complexity in Corollary 1 cannot be improved beyond small\nlogarithmic factors. We do this by establishing a lower bound on\nthe expected number of iterations required by a stochastic\nsecond-order algorithm to find an ϵ-accurate solution to problem\n(1). We first specify a class of algorithms to which the lower\nbound applies. Concretely, we assume that each algorithm starts at\nthe origin, i.e.,x0 = 0, and that its iterate xk ∈R d satisfies\nthe following condition at every iterationk∈N: xk ∈ k−1X j=0 span\nh∈R d :h=a∇f ij (xj) +b∇ 2fij (xj)hfora, b∈R ,(A2) where the\nindices{ij}j∈N0 are sampled independently and uniformly from{1, .\n. . , n}. This algorithm class is inspired by Assumption 1 of\nNesterov (2021) and can be seen as its direct stochastic\nextension."
+    },
+    {
+      "bid": "b049",
+      "kind": "text",
+      "section": "3.1 Lower Bounds",
+      "page": 7,
+      "text": "Our lower complexity bounds are based on a specific hard instance\nof problem (1). To sim- plify its construction, for arbitrary d,\nn∈N and i∈ {1, . . . , n}, we define the functions hd,n(x),\nhd,n,i(x) :R d →Ras follows: hd,n(x) = nX i=1 hd,n,i(x), h\nd,n,i(x) = 13 X j∈Ji |⟨ed,j+1 −e d,j, x⟩|3,(15) where Ji ={j∈N:\n1≤j≤d, j≡imodn} . Next, we establish the basic properties of these\nfunctions in the following lemmas. Lemma 8 is used to ensure that\nthe hard instance satisfies Assumption (A1). Lemma 7 is used to\nderive the actual lower bound."
+    },
+    {
+      "bid": "b050",
+      "kind": "text",
+      "section": "3.1 Lower Bounds",
+      "page": 7,
+      "text": "Lemma 7(↓).Letρ >0. Thenargmin x∈Rd [hd,n(x)−ρ⟨e d,1, x⟩] =√ρ(d,\nd−1, . . . ,1)∈Rd."
+    },
+    {
+      "bid": "b051",
+      "kind": "text",
+      "section": "3.1 Lower Bounds",
+      "page": 7,
+      "text": "Lemma 8( ↓).The Hessians ∇2hd,n,i(x) are mean-square Lipschitz,\ni.e., the following inequality holds: 1 n nX i=1 ∥∇2hd,n,i(x)−\n∇2hd,n,i(x′)∥2 ≤ 256n ∥x−x ′∥2 for allx, x′ ∈R d.(16) Based on the\nabove lemmas, we present our lower complexity bound in Theorem 2.\nThe proof extends the standard inductive arguments used, for\nexample, by Nesterov (2021, Section 4). The lower bound in Theorem\n2 matches the upper bound in Corollary 1 up to the logarithmic\nfactor logn . In particular, theϵ-dependent term in the complexity\ncannot be improved."
+    },
+    {
+      "bid": "b052",
+      "kind": "text",
+      "section": "3.1 Lower Bounds",
+      "page": 7,
+      "text": "Theorem 2( ↓).Let L, R, ϵ >0and n∈N . Then there exists an\ninstance of problem (1) satisfying Assumption (A1) with a unique\nsolution x∗ ∈R d satisfying ∥x∗∥=R , such that the expected number\nof iterations required by any stochastic second-order algorithm\nsatisfying Assumption (A2) to output anϵ-approximate solution to\nproblem(1)is Ω n+n 6/7 · LR3/ϵ 2/7 .(17)"
+    },
+    {
+      "bid": "b053",
+      "kind": "heading",
+      "section": "3.2 Discussion",
+      "page": 7,
+      "text": "3.2 Discussion"
+    },
+    {
+      "bid": "b054",
+      "kind": "text",
+      "section": "3.2 Discussion",
+      "page": 7,
+      "text": "Algorithm class.The lower complexity bound in Theorem 2 applies to\na specific class of stochastic second-order algorithms satisfying\nAssumption (A2). There are several important aspects to consider."
+    },
+    {
+      "bid": "b055",
+      "kind": "text",
+      "section": "3.2 Discussion",
+      "page": 7,
+      "text": "(i) Algorithm 1 may seem inconsistent with Assumption (A2) because\nit computes full-batch derivatives ∇f(·) and ∇2f(·). However,\nthese computations can be implemented within the model in\nAssumption (A2) with only logarithmic overhead. Indeed, we can\ncompute the full-batch derivatives in Algorithm 1 by repeatedly\nsampling indices i∼u.a.r.({1, . . . , n}) until every index has\nbeen sampled. This requires O(nlog(n+ 1)) samples in expectation,\ncompared with O(n) evaluations in the deterministic\nimplementation. Alternatively, we can avoid this logarithmic\noverhead by extending Assumption (A2) and the arguments in"
+    },
+    {
+      "bid": "b056",
+      "kind": "text",
+      "section": "3.2 Discussion",
+      "page": 8,
+      "text": "Appendix B.3 to allow the algorithm to evaluate derivatives of\neither a randomly selected individual function fi(x) or the full\naverage f(x). Such an extension is straightforward; we omit it\nbecause it would add extra technical detail without providing\nfurther insight."
+    },
+    {
+      "bid": "b057",
+      "kind": "text",
+      "section": "3.2 Discussion",
+      "page": 8,
+      "text": "(ii) The linear span condition in Assumption (A2) can probably be\nremoved completely by extending the arguments of Arjevani et al.\n(2019). Such an extension would not improve the ϵ-dependent term\nin Theorem 2. It is also not clear whether this extension would\nprovide insight into the optimality of the term O(nlog(n+ 1)) in\nCorollary 1. We leave this investigation for future research."
+    },
+    {
+      "bid": "b058",
+      "kind": "text",
+      "section": "3.2 Discussion",
+      "page": 8,
+      "text": "Optimal and near-optimal methods.Even in light of the above\ndiscussion, the upper and lower complexity bounds in Corollary 1\nand Theorem 2 do not match in all accuracy regimes. However, these\nbounds match in the high-accuracy regime, where ϵ is sufficiently\nsmall. Second-order methods are typically used when high accuracy\nis required; otherwise, first-order methods can be used without\nincurring the higher per-iteration cost of second-order methods.\nOutside the high-accuracy regime, the mismatch is only\nlogarithmic, which makes Algorithm 1 near-optimal. We leave the\nquestion of optimality across all accuracy regimes for future\nresearch."
+    },
+    {
+      "bid": "b059",
+      "kind": "heading",
+      "section": "References",
+      "page": 9,
+      "text": "References"
+    },
+    {
+      "bid": "b060",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Agafonov, A., Kamzolov, D., Dvurechensky, P., Gasnikov, A., and\nTakáˇc, M. (2024). Inexact tensor methods and their application to\nstochastic convex optimization.Optimization Methods and Software,\n39(1):42–83."
+    },
+    {
+      "bid": "b061",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Agafonov, A., Kamzolov, D., Gasnikov, A., Kavis, A.,\nAntonakopoulos, K., Cevher, V ., and Takáˇc, M. (2023). Advancing\nthe lower bounds: An accelerated, stochastic, second-order method\nwith optimal adaptation to inexactness.arXiv preprint\narXiv:2309.01570."
+    },
+    {
+      "bid": "b062",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Alacaoglu, A. and Malitsky, Y . (2022). Stochastic variance\nreduction for variational inequality methods. InConference on\nLearning Theory, pages 778–816. PMLR."
+    },
+    {
+      "bid": "b063",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Allen-Zhu, Z. (2018a). Katyusha: The first direct acceleration of\nstochastic gradient methods.Journal of Machine Learning Research,\n18(221):1–51. Allen-Zhu, Z. (2018b). Katyusha x: Practical\nmomentum method for stochastic sum-of-nonconvex optimization.arXiv\npreprint arXiv:1802.03866."
+    },
+    {
+      "bid": "b064",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Allen-Zhu, Z. and Yuan, Y . (2016). Improved svrg for\nnon-strongly-convex or sum-of-non-convex objectives.\nInInternational conference on machine learning, pages 1080–1089.\nPMLR."
+    },
+    {
+      "bid": "b065",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Antonakopoulos, K., Kavis, A., and Cevher, V . (2022).\nExtra-newton: A first approach to noise- adaptive accelerated\nsecond-order methods.Advances in Neural Information Processing\nSystems, 35:29859–29872."
+    },
+    {
+      "bid": "b066",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Arjevani, Y ., Shamir, O., and Shiff, R. (2019). Oracle complexity\nof second-order methods for smooth convex\noptimization.Mathematical Programming, 178(1):327–360."
+    },
+    {
+      "bid": "b067",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Borodich, E., Gasnikov, A., and Kovalev, D. (2025). On linear\nconvergence in smooth convex-concave bilinearly-coupled\nsaddle-point optimization: Lower bounds and optimal algorithms. In\nSingh, A., Fazel, M., Hsu, D., Lacoste-Julien, S., Berkenkamp, F.,\nMaharaj, T., Wagstaff, K., and Zhu, J., editors,Proceedings of the\n42nd International Conference on Machine Learning, volume 267 of\nProceedings of Machine Learning Research, pages 5045–5100. PMLR."
+    },
+    {
+      "bid": "b068",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Boyd, S. and Vandenberghe, L. (2004).Convex optimization, volume\n1. Cambridge university press Cambridge. Carmon, Y ., Hausler, D.,\nJambulapati, A., Jin, Y ., and Sidford, A. (2022a). Optimal and\nadaptive monteiro-svaiter acceleration.Advances in Neural\nInformation Processing Systems, 35:20338– 20350."
+    },
+    {
+      "bid": "b069",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Carmon, Y ., Jambulapati, A., Jin, Y ., and Sidford, A. (2022b).\nRecapp: Crafting a more efficient catalyst for convex\noptimization. InInternational Conference on Machine Learning,\npages 2658– 2685. PMLR."
+    },
+    {
+      "bid": "b070",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Chayti, E. M., Doikov, N., and Jaggi, M. (2023). Unified\nconvergence theory of stochastic and variance-reduced cubic newton\nmethods.arXiv preprint arXiv:2302.11962."
+    },
+    {
+      "bid": "b071",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Derezi´nski, M. (2022). Stochastic variance-reduced newton:\nAccelerating finite-sum minimization with large batches.arXiv\npreprint arXiv:2206.02702. Gower, R., Le Roux, N., and Bach, F.\n(2018). Tracking the gradients using the hessian: A new look at\nvariance reducing stochastic methods. InInternational Conference\non Artificial Intelligence and Statistics, pages 707–715. PMLR."
+    },
+    {
+      "bid": "b072",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Johnson, R. and Zhang, T. (2013). Accelerating stochastic gradient\ndescent using predictive variance reduction.Advances in neural\ninformation processing systems, 26."
+    },
+    {
+      "bid": "b073",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Korpelevich, G. M. (1976). The extragradient method for finding\nsaddle points and other problems. Matecon, 12:747–756. Kovalev, D.\n(2026a). Optimal projection-free adaptive sgd for matrix\noptimization.arXiv preprint Kovalev, D. (2026b). Sgd with adaptive\npreconditioning: Unified analysis and momentum acceleration."
+    },
+    {
+      "bid": "b074",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "InInternational Conference on Learning Representations, volume\n2026, pages 90473–90497. Kovalev, D. and Gasnikov, A. (2022). The\nfirst optimal acceleration of high-order methods in smooth convex\noptimization.Advances in Neural Information Processing Systems,\n35:35339–35351."
+    },
+    {
+      "bid": "b075",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Kovalev, D., Horváth, S., and Richtárik, P. (2020). Don’t jump\nthrough hoops and remove those loops: Svrg and katyusha are better\nwithout the outer loop. InAlgorithmic learning theory, pages\n451–467. PMLR."
+    },
+    {
+      "bid": "b076",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Kovalev, D., Mishchenko, K., and Richtárik, P. (2019). Stochastic\nnewton and cubic newton methods with simple local linear-quadratic\nrates.arXiv preprint arXiv:1912.01597."
+    },
+    {
+      "bid": "b077",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Lan, G. (2012). An optimal method for stochastic composite\noptimization.Mathematical Program- ming, 133(1):365–397. Lan, G.,\nLi, Z., and Zhou, Y . (2019). A unified variance-reduced\naccelerated gradient method for convex optimization.Advances in\nNeural Information Processing Systems, 32."
+    },
+    {
+      "bid": "b078",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Lan, G. and Zhou, Y . (2018). An optimal randomized incremental\ngradient method.Mathematical programming, 171(1):167–215. Lei, L.\nand Jordan, M. (2017). Less than a single pass: Stochastically\ncontrolled stochastic gradient."
+    },
+    {
+      "bid": "b079",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "InArtificial Intelligence and Statistics, pages 148–156. PMLR.\nMonteiro, R. D. and Svaiter, B. F. (2013). An accelerated hybrid\nproximal extragradient method for convex optimization and its\nimplications to second-order methods.SIAM Journal on Optimization,\n23(2):1092–1125."
+    },
+    {
+      "bid": "b080",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Nesterov, Y . (1983). A method of solving a convex programming\nproblem with convergence rate O 1 k2 .Dokl. Akad. Nauk SSSR,\n269(3):543–547. Nesterov, Y . (2008). Accelerating the cubic\nregularization of newton’s method on convex problems."
+    },
+    {
+      "bid": "b081",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Mathematical Programming, 112(1):159–181. Nesterov, Y .\n(2013).Introductory lectures on convex optimization: A basic\ncourse. Springer Science & Business Media."
+    },
+    {
+      "bid": "b082",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Nesterov, Y . (2021). Implementable tensor methods in\nunconstrained convex optimization.Mathe- matical Programming,\n186(1):157–183. Nesterov, Y . and Polyak, B. T. (2006). Cubic\nregularization of newton method and its global\nperformance.Mathematical programming, 108(1):177–205."
+    },
+    {
+      "bid": "b083",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Schmidt, M., Le Roux, N., and Bach, F. (2017). Minimizing finite\nsums with the stochastic average gradient.Mathematical\nProgramming, 162(1):83–112. Shalev-Shwartz, S. (2016). Sdca\nwithout duality, regularization, and individual convexity. In\nInternational Conference on Machine Learning, pages 747–754. PMLR."
+    },
+    {
+      "bid": "b084",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Shen, Z., Zhou, P., Fang, C., and Ribeiro, A. (2019). A stochastic\ntrust region method for non-convex minimization.arXiv preprint\narXiv:1903.01540. Wang, Z., Zhou, Y ., Liang, Y ., and Lan, G.\n(2019). Stochastic variance-reduced cubic regularization for\nnonconvex optimization. InThe 22nd International Conference on\nArtificial Intelligence and Statistics, pages 2731–2740. PMLR."
+    },
+    {
+      "bid": "b085",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Woodworth, B. E. and Srebro, N. (2016). Tight complexity bounds\nfor optimizing composite objectives.Advances in neural information\nprocessing systems, 29."
+    },
+    {
+      "bid": "b086",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Wu, W., Zhang, H., Zhang, C., Li, Y ., Zheng, C., Fang, C., Li,\nH., and Lin, Z. (2026). Matching upper and lower bounds for\nhigher-order nonconvex finite-sum optimization.arXiv preprint Xie,\nS., Wang, T., Wu, B., and Li, Z. (2026). A tale of two geometries:\nAdaptive optimizers and non-euclidean descent. InInternational\nConference on Learning Representations, volume 2026, pages\n76867–76913."
+    },
+    {
+      "bid": "b087",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Zhou, D. and Gu, Q. (2019). Lower bounds for smooth nonconvex\nfinite-sum optimization. In International Conference on Machine\nLearning, pages 7574–7583. PMLR."
+    },
+    {
+      "bid": "b088",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Zhou, D. and Gu, Q. (2020). Stochastic recursive variance-reduced\ncubic regularization methods. In International conference on\nartificial intelligence and statistics, pages 3980–3990. PMLR."
+    },
+    {
+      "bid": "b089",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Zhou, D., Xu, P., and Gu, Q. (2019). Stochastic variance-reduced\ncubic regularization methods. Journal of Machine Learning\nResearch, 20(134):1–47."
+    },
+    {
+      "bid": "b090",
+      "kind": "heading",
+      "section": "A Proofs for Section 2",
+      "page": 11,
+      "text": "A Proofs for Section 2"
+    },
+    {
+      "bid": "b091",
+      "kind": "heading",
+      "section": "A.1 Proof of Lemma 1",
+      "page": 11,
+      "text": "A.1 Proof of Lemma 1"
+    },
+    {
+      "bid": "b092",
+      "kind": "text",
+      "section": "A.1 Proof of Lemma 1",
+      "page": 11,
+      "text": "One can observe thatˆxk,t(η)can be explicitly computed as follows:\nˆxk,t(η) = [(1 +π k)Id +η∇ 2fk(wk,t)]−1[xk,t + (πkId +η∇\n2fk(wk,t))wk,t −η∇f k(wk,t)].(18) Consequently, one can observe\nthat ˆxk,t(η) is a continuous function. Moreover, by standard\nlimiting arguments, Algorithm 2 finishes after finitely many\niterations, and the output satisfies the desired inequalities."
+    },
+    {
+      "bid": "b093",
+      "kind": "heading",
+      "section": "A.2 Proof of Lemma 2",
+      "page": 11,
+      "text": "A.2 Proof of Lemma 2"
+    },
+    {
+      "bid": "b094",
+      "kind": "text",
+      "section": "A.2 Proof of Lemma 2",
+      "page": 11,
+      "text": "We can upper-bound 12 Ek,t[∥xk,t+1 −x ∗∥2]as follows: 1 2\nEk,t[∥xk,t+1 −x ∗∥2] ≤ 12 ∥xk,t −x ∗∥2 + 12 Ek,t[∥xk,t+1 −x\nk,t+1/2∥2] +⟨E k,t[xk,t+1 −x k,t], xk,t+1/2 −x ∗⟩ (a) = 12 ∥xk,t\n−x ∗∥2 + 12 πk∥wk,t −x ∗∥2 − 12 πk∥xk,t+1/2 −x ∗∥2 −η\nk,t⟨Ek,t[gk,t], xk,t+1/2 −x ∗⟩+ 12 Ek,t[∥xk,t+1 −x k,t+1/2∥2]− 12\nπk∥xk,t+1/2 −w k,t∥2 (b) = 12 ∥xk,t −x ∗∥2 + 12 πk∥wk,t −x ∗∥2 −\n12 πk∥xk,t+1/2 −x ∗∥2 −η k,t⟨∇fk(xk,t+1/2), xk,t+1/2 −x ∗⟩+ 12\nEk,t[∥xk,t+1 −x k,t+1/2∥2]− 12 πk∥xk,t+1/2 −w k,t∥2 (c) ≤ 12 ∥xk,t\n−x ∗∥2 + 12 πk∥wk,t −x ∗∥2 − 12 πk∥xk,t+1/2 −x ∗∥2 −η\nk,t[fk(xk,t+1/2)−f k(x∗)] + 12 Ek,t[∥xk,t+1 −x k,t+1/2∥2]− 12\nπk∥xk,t+1/2 −w k,t∥2 (d) = 12 ∥xk,t −x ∗∥2 + 12 πk∥wk,t −x ∗∥2 −\n12 πk∥xk,t+1/2 −x ∗∥2 −η k,t[fk(xk,t+1/2)−f k(x∗)] + 12n η2k,t nX\ni=1 ∥∇fk,i(xk,t+1/2)− ∇Tk,i(xk,t+1/2;w k,t)∥2 − 12 πk∥xk,t+1/2 −w\nk,t∥2 (e) ≤ 12 ∥xk,t −x ∗∥2 + 12 πk∥wk,t −x ∗∥2 − 12 πk∥xk,t+1/2\n−x ∗∥2 −η k,t[fk(xk,t+1/2)−f k(x∗)] + 18 η2k,tL2∥xk,t+1/2 −w k,t∥4\n− 12 πk∥xk,t+1/2 −w k,t∥2 (f) ≤ 12 ∥xk,t −x ∗∥2 + 12 πk∥wk,t −x\n∗∥2 − 12 πk∥xk,t+1/2 −x ∗∥2 −η k,t[fk(xk,t+1/2)−f k(x∗)] − 14\nπk∥xk,t+1/2 −w k,t∥2, where (a) uses line 14; (b) uses lines 11\nand 13 and the definitions in eqs. (4) and (5); (c) uses the\nconvexity of the function fk(x); (d) uses lines 10, 11, 13 and 14\nand the first-order optimality conditions in eq. (6); (e) uses\nAssumption (A1) and the standard integration arguments; (f) uses"
+    },
+    {
+      "bid": "b095",
+      "kind": "text",
+      "section": "A.2 Proof of Lemma 2",
+      "page": 11,
+      "text": "Lemma 1. Next, from Lines 12 and 15 it follows that Ek,t[∥wk,t+1\n−x ∗∥2] = (1−π k)∥wk,t −x ∗∥2 +π k∥xk,t+1/2 −x ∗∥2. Combining this\nwith the previous inequality concludes the proof."
+    },
+    {
+      "bid": "b096",
+      "kind": "heading",
+      "section": "A.3 Proof of Lemma 3",
+      "page": 11,
+      "text": "A.3 Proof of Lemma 3"
+    },
+    {
+      "bid": "b097",
+      "kind": "text",
+      "section": "A.3 Proof of Lemma 3",
+      "page": 11,
+      "text": "First, we make the following definitions: Ak,t =I {t<Tk}ηk,t\nfk(xk,t+1/2)−f k(x∗) Bk,t = 14 I{t<Tk}πk∥xk,t+1/2 −w k,t∥2 Ck,t =I\n{t<Tk}Φk,t Dk,t =E k,t[I{t<Tk}Φk,t+1]."
+    },
+    {
+      "bid": "b098",
+      "kind": "text",
+      "section": "A.3 Proof of Lemma 3",
+      "page": 11,
+      "text": "Using Lemma 2, for allt∈N 0, we obtain Ak,t +B k,t ≤C k,t −I\n{t<Tk}Ek,t[Φk,t+1] (a) =C k,t −D k,t,"
+    },
+    {
+      "bid": "b099",
+      "kind": "text",
+      "section": "A.3 Proof of Lemma 3",
+      "page": 12,
+      "text": "where (a) uses the fact that the condition t < Tk is fully\ndetermined by Fk,t. It is obvious, that E[Bk,t]≥0andE[C k,t]≥0.\nMoreover, we can lower-boundE[A k,t]as follows: E[Ak,t] (a) ≥E[I\n{t<Tk}ηk,tα−3k [f(x ∗)−f(α kx∗ + (1−α k)xk)]] (b) ≥E[I\n{t<Tk}ηk,t(1−α k)α−3k [f(x ∗)−f( xk)]] ≥η k(1−α k)α−3k E[f(x ∗)−f(\nxk)]>−∞, where (a) uses the definition in eq. (4); (b) uses the\nconvexity of f(x). Hence, after assuming E[Ck,t]∈R, we can\nupper-boundE[C k,t+1]as follows: E[Ck,t+1] =E[I\n{t+1<Tk}Φk,t+1]≤E[I {t<Tk}Φk,t+1] (a) =E[D k,t] ≤E[C k,t −A k,t −B\nk,t]≤E[C k,t −A k,t] (b) <+∞, where (a) uses the tower rule; (b)\nuses the fact that E[Ak,t]>−∞ . Since, E[Ck,0] =E[Φ k,0]∈R , we\ncan prove by induction thatE[C k,t]∈RandE[D k,t]∈Rfor allt∈N 0.\nHence, we get E TX t=0 (Ak,t +B k,t) ≤ TX t=0 (E[Ck,t]−E[D k,t])."
+    },
+    {
+      "bid": "b100",
+      "kind": "text",
+      "section": "A.3 Proof of Lemma 3",
+      "page": 12,
+      "text": "Finally, we plug all the definitions and obtain the following: E \"\nmin{T ,Tk−1}X t=0 ηk,t fk(xk,t+1/2)−f k(x∗) + 14 πk∥xk,t+1/2 −w\nk,t∥2 # ≤ TX t=0 E[I{t<Tk}Φk,t]−E[E k,t[I{t<Tk}Φk,t+1]] (a) = TX\nt=0 E[I{t<Tk}Φk,t]−E[I {t<Tk}Φk,t+1] = TX t=0 E[I{t<Tk}Φk,t]−E[I\n{t+1<Tk}Φk,t+1]−E[I {t+1=Tk}Φk,t+1] =E[Φ k,0]−E[I {T+1<T k}Φk,T+1\n]− TX t=0 E[I{t+1=Tk}Φk,Tk ] =E[Φ k,0]−E[I {T+1<T k}Φk,T+1 ]−E[I\n{T+1≥T k}Φk,Tk ] =E[Φ k,0]−E[I {T+1<T k}Φk,min{T+1,T k}]−E[I\n{T+1≥T k}Φk,min{T+1,T k}] =E[Φ k,0]−E[Φ k,min{T+1,T k}], where (a)\nuses the tower rule."
+    },
+    {
+      "bid": "b101",
+      "kind": "heading",
+      "section": "A.4 Proof of Lemma 4",
+      "page": 12,
+      "text": "A.4 Proof of Lemma 4"
+    },
+    {
+      "bid": "b102",
+      "kind": "text",
+      "section": "A.4 Proof of Lemma 4",
+      "page": 12,
+      "text": "Similar to the proof of Lemma 3 in Appendix A.3, we can obtain\nfk(xk,t+1/2)−f k(x∗)≥(1−α k)α−3k [f(x ∗)−f( xk)]. It remains to\nobserve that Pmin{T,T k−1}t=0 ηk,t ≤η k."
+    },
+    {
+      "bid": "b103",
+      "kind": "heading",
+      "section": "A.5 Proof of Lemma 5",
+      "page": 12,
+      "text": "A.5 Proof of Lemma 5"
+    },
+    {
+      "bid": "b104",
+      "kind": "text",
+      "section": "A.5 Proof of Lemma 5",
+      "page": 12,
+      "text": "From Lemma 1, for all0≤t < Tk −1, it follows that 1 4 πk∥xk,t+1/2\n−w k,t∥2 [2Lηk,t/πk]2 ≥1. Hence, we can upper-boundmin{T k −1, T+\n1}for allT∈N 0 as follows: min{Tk −1, T+ 1} ≤ min{Tk−2,T}X t=0\n[2Lηk,t/πk] 2 3 1 4 πk∥xk,t+1/2 −w k,t∥2 13"
+    },
+    {
+      "bid": "b105",
+      "kind": "text",
+      "section": "A.5 Proof of Lemma 5",
+      "page": 13,
+      "text": "(a) ≤ \" min{Tk−2,T}X t=0 2Lηk,t/πk # 2 3 \" min{Tk−2,T}X t=0 1 4\nπk∥xk,t+1/2 −w k,t∥2 # 1 3 ≤ \" [2Lηk/πk]2 min{Tk−2,T}X t=0 1 4\nπk∥xk,t+1/2 −w k,t∥2 # 1 3 , where (a) uses Hölder’s inequality.\nThis implies the following: E[min{Tk −1, T+ 1}3]≤[2Lη k/πk]2E \"\nmin{Tk−2,T}X t=0 1 4 πk∥xk,t+1/2 −w k,t∥2 # (a) ≤[2Lη k/πk]2E Φk,0\n+η k(1−α k)α−3k [f( xk)−f(x ∗)] <+∞, where (a) uses Lemmas 3 and\n4. By the monotone convergence theorem, we get the following:\nE[(Tk −1) 3]<+∞, which impliesT k ∈Nalmost surely. Finally, we use\nthe definition Ak,t =η k,t fk(xk,t+1/2)−f k(x∗) + 14 πk∥xk,t+1/2\n−w k,t∥2 and obtain the following inequality: E[Φk,0] (a) ≥lim inf\nT→∞ E \" Φk,min{T+1,T k} + min{T ,Tk−1}X t=0 Ak,t # (b) ≥E \" Φk,Tk\n+ Tk−1X t=0 Ak,t # (c) =E[Φ k,Tk ] +E \" Tk−1X t=0 ηk,t\nfk(xk,t+1/2)−f k(x∗) # +E \" Tk−1X t=0 1 4 πk∥xk,t+1/2 −w k,t∥2 #\n(d) ≥E[Φ k,Tk ] +η kE fk(xk+1/2)−f k(x∗) +E \" Tk−1X t=0 1 4\nπk∥xk,t+1/2 −w k,t∥2 # , where (a) uses Lemma 3; (b) uses Fatou’s\nlemma and Lemma 4; (c) uses Lemma 4; (d) uses Line 17 and the\nconvexity of the functionf k(x)."
+    },
+    {
+      "bid": "b106",
+      "kind": "heading",
+      "section": "A.6 Proof of Lemma 6",
+      "page": 13,
+      "text": "A.6 Proof of Lemma 6"
+    },
+    {
+      "bid": "b107",
+      "kind": "text",
+      "section": "A.6 Proof of Lemma 6",
+      "page": 13,
+      "text": "We can upper-boundα −3k E[f( xk+1)−f(x ∗)]as follows: α−3k E[f(\nxk+1)−f(x ∗)] (a) =α −3k (1−π k)E[f( xk)−f(x ∗)] +α −3k πkE[f(α\nkxk+1/2 + (1−α k)xk)−f(x ∗)] (b) =α −3k (1−π k)E[f( xk)−f(x ∗)] +π\nkE[fk(xk+1/2)−f k(x∗) +α −3k f(α kx∗ + (1−α k)xk)−α −3k f(x ∗)]\n(c) ≤α −3k (1−π k)E[f( xk)−f(x ∗)] +π kE[fk(xk+1/2)−f k(x∗) + (1−α\nk)α−3k [f( xk)−f(x ∗)]] (d) =α −3k (1−α kπk)E[f( xk)−f(x ∗)] +π\nkE[fk(xk+1/2)−f k(x∗)], where (a) uses Line 19; (b) uses the\ndefinition in eq. (4); (c) uses the convexity of the function\nf(x); (d) uses the assumption E[f( xk)]∈R . Furthermore, we can\nlower-bound E[Φk,0] as follows: E[Φk,0] (a) ≥E[Φ k,Tk ] +η kE\nfk(xk+1/2)−f k(x∗) +E \" Tk−1X t=0 1 4 πk∥xk,t+1/2 −w k,t∥2 #"
+    },
+    {
+      "bid": "b108",
+      "kind": "text",
+      "section": "A.6 Proof of Lemma 6",
+      "page": 14,
+      "text": "(b) =E[Φ k+1,0] +η kE fk(xk+1/2)−f k(x∗) +E \" Tk−1X t=0 1 4\nπk∥xk,t+1/2 −w k,t∥2 # (c) ≥E[Φ k+1,0] +E \" Tk−1X t=0 1 4\nπk∥xk,t+1/2 −w k,t∥2 # +η kπ−1k α−3k E[f( xk+1)−f(x ∗)]−η kπ−1k\nα−3k (1−α kπk)E[f( xk)−f(x ∗)] where (a) uses Lemma 5; (b) uses\nLine 16; (c) uses the previous inequality and the assumption E[f(\nxk)]∈R . After rearranging and using the fact that E[f( xk)]∈R and\nE[Wk]∈R , which is implied by the assumptions of the lemma, we get\n∥x∗∥2 ≥E[Φ k,0] +η kπ−1k α−3k (1−α kπk)E[f( xk)−f(x ∗)] +E[W k]\n≥E[Φ k+1,0] +E[W k+1] +η kπ−1k α−3k E[f( xk+1)−f(x ∗)], which\nconcludes the proof."
+    },
+    {
+      "bid": "b109",
+      "kind": "heading",
+      "section": "A.7 Proof of Theorem 1",
+      "page": 14,
+      "text": "A.7 Proof of Theorem 1"
+    },
+    {
+      "bid": "b110",
+      "kind": "text",
+      "section": "A.7 Proof of Theorem 1",
+      "page": 14,
+      "text": "For0< k < n, using eq. (13), we can obtain the following: ηkπ−1k\nα−3k −η k−1π−1k−1α−3k−1 =η(k+ 1)−ηk=η kα−2k . Fork≥n, using eq.\n(13), we can obtain the following: ηkπ−1k α−3k −η k−1π−1k−1α−3k−1\n=ηnγ 3.5k −ηnγ 3.5k−1 ≤ 72 ηn(γk −γ k−1)γ2.5k =ηγ 2.5k ≤ηα kγ3.5k\n=η kα−2k ."
+    },
+    {
+      "bid": "b111",
+      "kind": "text",
+      "section": "A.7 Proof of Theorem 1",
+      "page": 14,
+      "text": "Hence, for allk∈N, the following inequality holds: ηkπ−1k α−3k\n(1−α kπk)≤η k−1π−1k−1α−3k−1. Using this inequality and Lemma 6, we\ncan prove by induction that T0, . . . , TK−1 ∈N and the following\ninequalities hold: E[f( xK)−f(x ∗)]≤ α3K−1 πK−1ηK−1 ∥x∗∥2,E[W k]≤\n∥x∗∥2."
+    },
+    {
+      "bid": "b112",
+      "kind": "text",
+      "section": "A.7 Proof of Theorem 1",
+      "page": 14,
+      "text": "In the case whereK≥nin eq. (14), we obtain the following\ninequality: E[f( xK)−f(x ∗)]≤ ∥x∗∥2ηnγ 3.5K−1 ≤ϵ. In the case\nwhereK < n, in eq. (14), we obtain the following: ∥x∗∥2/(ηϵ)≤n,\nK≥n 5/7 ∥x∗∥2/(ηϵ) 2/7 ≥ ∥x∗∥2/(ηϵ), which implies the following\ninequality: E[f( xK)−f(x ∗)]≤ 1ηK ∥x∗∥2 ≤ϵ."
+    },
+    {
+      "bid": "b113",
+      "kind": "text",
+      "section": "A.7 Proof of Theorem 1",
+      "page": 14,
+      "text": "It remains to upper-boundE[ PK−1k=0 Tk]as follows: E K−1X k=0 Tk\n(a) ≤K+E   K−1X k=0 [2Lηk/πk] 2 3 \" Tk−1X t=0 1 4 πk∥xk,t+1/2 −w\nk,t∥2 # 1 3   =K+E K−1X k=0 [2Lηk/πk] 2 3 [Wk+1 − Wk] 1 3 (b)\n≤K+ K−1X k=0 2Lηk/πk 23 [E[WK]] 1 3 (c) ≤K+ K−1X k=0 2Lηk/πk 23\n∥x∗∥ 23"
+    },
+    {
+      "bid": "b114",
+      "kind": "text",
+      "section": "A.7 Proof of Theorem 1",
+      "page": 15,
+      "text": "(d) ≤K+ [2Lη∥x ∗∥] 23 K−1X k=0 8 p n(k+ 1) 23 ≤K+ 16√nLη∥x∗∥ 23\nK≤2K, where (a) is obtained similarly to the proof of Lemma 5 in\nAppendix A.5; (b) uses Hölder’s inequal- ity; (c) uses the\ninequality above; (d) uses eq. (13)."
+    },
+    {
+      "bid": "b115",
+      "kind": "heading",
+      "section": "A.8 Proof of Corollary 1",
+      "page": 15,
+      "text": "A.8 Proof of Corollary 1"
+    },
+    {
+      "bid": "b116",
+      "kind": "text",
+      "section": "A.8 Proof of Corollary 1",
+      "page": 15,
+      "text": "One can verify that the total number CK of computations of ∇fi(·)\nand ∇2fi(·) can be expressed as CK =O n+K+ K−1X k=0 \" Tk +nβ k +\nTk−1X t=0 nβk,t #! ."
+    },
+    {
+      "bid": "b117",
+      "kind": "text",
+      "section": "A.8 Proof of Corollary 1",
+      "page": 15,
+      "text": "Indeed, after the initial computation, we can store the full\nderivatives∇f(·)and∇ 2f(·)and update them only when αk changes,\nwhich happens at most O(1 +K/n) times, or when βk = 1 or βk,t = 1."
+    },
+    {
+      "bid": "b118",
+      "kind": "text",
+      "section": "A.8 Proof of Corollary 1",
+      "page": 15,
+      "text": "These updates require n computations of ∇fi(·) and ∇2fi(·). After\ntaking the expectation, we define m= min{n, K}and obtain the\nfollowing: E[CK] =O n+K+E \" K−1X k=0 \" Tk +nβ k + Tk−1X t=0 nβk,t\n##! =O n+K+ K−1X k=0 \" E[Tk] +E[nβ k] +E \" Tk−1X t=0 nβk,t ##! (a)\n=O n+K+ K−1X k=0 \" E[nβk] +E \" Tk−1X t=0 nβk,t ##! (b) =O n+K+\nK−1X k=0 \" nπk +E \" Tk−1X t=0 nβk,t ##! =O n+K+ K−1X k=0 nπk +E\n+∞X t=0 nI{t<Tk}βk,t (c) =O n+K+ K−1X k=0 nπk + +∞X t=0 nE\nI{t<Tk}βk,t (d) =O n+K+ K−1X k=0 nπk + +∞X t=0 nE I{t<Tk}πk (e) =O\nn+K+ K−1X k=0 nπkE[Tk] (f) =O n+K+ m−1X k=0 nπkE[Tk] (g) =O \nn+K+ m−1X k=0 nπk +E   m−1X k=0 nπk[Lηk/πk] 2 3 \" Tk−1X t=0\nπk∥xk,t+1/2 −w k,t∥2 # 1 3     (h) ≤ O n+K+ m−1X k=0 nπk\n+n(Lη) 2 3 m−1X k=0 √πk 23 [E[Wm]] 1 3 ! (i) ≤ O n+K+ m−1X k=0 nπk\n+n(Lη∥x ∗∥) 23 m−1X k=0 √πk 23 ! (j) =O K+nlog(n+ 1) +n( √nLη∥x∗∥)\n23 =O(K+nlog(n+ 1)),"
+    },
+    {
+      "bid": "b119",
+      "kind": "text",
+      "section": "A.8 Proof of Corollary 1",
+      "page": 16,
+      "text": "where (a) uses Theorem 1; (b) uses Line 18; (c) and (e) use the\nmonotone convergence theo- rem; (d) uses the fact that I{t<Tk} is\nindependent of βk,t and the tower rule; (f) and (j) use eq. (13);\n(g) is implied by the proof of Lemma 5 in Appendix A.5; (h) uses\nHölder’s inequality; (i) is implied by the proof of Theorem 1 in\nAppendix A.7."
+    },
+    {
+      "bid": "b120",
+      "kind": "heading",
+      "section": "B Proofs for Section 3",
+      "page": 16,
+      "text": "B Proofs for Section 3"
+    },
+    {
+      "bid": "b121",
+      "kind": "heading",
+      "section": "B.1 Proof of Lemma 7",
+      "page": 16,
+      "text": "B.1 Proof of Lemma 7"
+    },
+    {
+      "bid": "b122",
+      "kind": "text",
+      "section": "B.1 Proof of Lemma 7",
+      "page": 16,
+      "text": "The function [hd,n(x)−ρ⟨e d,1, x⟩]is uniformly convex and hence\nhas a unique solution. The exact formula for the solution given in\nthe statement of the lemma can be verified using basic\ncalculations."
+    },
+    {
+      "bid": "b123",
+      "kind": "heading",
+      "section": "B.2 Proof of Lemma 8",
+      "page": 16,
+      "text": "B.2 Proof of Lemma 8"
+    },
+    {
+      "bid": "b124",
+      "kind": "text",
+      "section": "B.2 Proof of Lemma 8",
+      "page": 16,
+      "text": "The proof is based on the fact that each functionh d,n,i(x)can be\nrepresented as follows: hd,n,i(x) = 13 ∥Aix∥33, where Ai ∈R |Ji|×d\nis a matrix consisting of the rows of the matrix A∈R d×d with\nindices from Ji, where the matrix A is defined as A(t1, . . . ,\ntd) = (t1 −t 2, . . . , td−1 −t d, td). One can verify that ∥Ai∥ ≤\n∥A∥ ≤2. Using the fact that the Hessian ∇2 13 ∥·∥33 is\n2-Lipschitz, we can obtain thefollowing upper bound: 1 n nX i=1\n∥∇2hd,n,i(x)− ∇2hd,n,i(x′)∥2 ≤ 1n nX i=1 4∥Ai∥4∥Ai(x−x ′)∥2 ≤ 64n\nnX i=1 ∥Ai(x−x ′)∥2 = 64n ∥A(x−x ′)∥2 ≤ 256n ∥x−x ′∥2, which\nconcludes the proof."
+    },
+    {
+      "bid": "b125",
+      "kind": "heading",
+      "section": "B.3 Proof of Theorem 2",
+      "page": 16,
+      "text": "B.3 Proof of Theorem 2"
+    },
+    {
+      "bid": "b126",
+      "kind": "text",
+      "section": "B.3 Proof of Theorem 2",
+      "page": 16,
+      "text": "First, we assume thatϵ≤ LR3300√n and define functionsf i(x)as\nfollows: fi(x) =ℓh d,n,i(x)−I {i=n} ·nℓρ 2⟨ed,1, x⟩, whereℓ, ρ\n>0are defined as follows: ℓ= 116 √nL, ρ= p6/[nd(d+ 1)(2d+ 1)]·R."
+    },
+    {
+      "bid": "b127",
+      "kind": "text",
+      "section": "B.3 Proof of Theorem 2",
+      "page": 16,
+      "text": "Letd, K∈Nbe defined as follows: d= 2K, K= LR3 300√nϵ 2/7 . Using\nLemmas 7 and 8, we can easily show that Assumption (A1) is\nsatisfied and ∥x∗∥=R . Moreover, using Lemma 7, one can verify\nthat the following inequality holds: min x∈Ld,K [f(x)−f(x ∗)] = 23\n√nℓρ3(d−K) = 23 √nℓρ3K= 124 nLρ3K= √6LR3K4√n[2K(2K+ 1)(4K+ 1)]3/2\n> LR3 300√nK3.5 ≥ϵ, where Ld,k = span({ed,1, . . . ,ed,k}) and\nLd,0 ={0} . Using standard arguments (Nesterov, 2021, Section 4),\nwe can show thatx k ∈ Ld,sk, wheres k is defined inductively as\nfollows: s0 = 0, s k+1 =s k +I {ik≡sk modn} ."
+    },
+    {
+      "bid": "b128",
+      "kind": "text",
+      "section": "B.3 Proof of Theorem 2",
+      "page": 17,
+      "text": "Consequently, the condition sk ≥K+ 1 is necessary to ensure f(x\nk)−f(x ∗)≤ϵ . Finally, using basic properties of the Geometric\ndistribution, we can show that E[inf{k∈N 0 :s k =K+ 1}] =n(K+ 1),\nwhich concludes the proof in the caseϵ≤ LR3300√n."
+    },
+    {
+      "bid": "b129",
+      "kind": "text",
+      "section": "B.3 Proof of Theorem 2",
+      "page": 17,
+      "text": "In the opposite caseϵ > LR3300√n, we simply choosed= 1and define\nfunctionsf i(x)as follows: fi(x) = 2nϵ R2 (x−R) 2 i= 1 0i̸= 1 .\nThese functions are quadratic and obviously satisfy required\nproperties. Moreover, since f(0)− f(x ∗)> ϵ, it is necessary that\nij = 1 for some j < kto ensure f(x k)−f(x ∗)≤ϵ . Using basic\nproperties of the Geometric distribution, we can show that\nE[inf{k∈N:i k−1 = 1}] =n , which concludes the proof."
+    }
+  ],
+  "source": {
+    "url": "https://arxiv.org/abs/2610.10495v1",
+    "authors": [
+      "Artem Tsedenov",
+      "Dmitry Kovalev"
+    ],
+    "year": 2026
+  }
+}

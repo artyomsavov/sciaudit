@@ -1,0 +1,1 @@
+{"request_sha256":"4958e4ef6537f1f5070520fcfd4996127d1db5135a25a3938037da4e02546239","prediction":{"instance_id":"TK04_para","verdict":"warranted","confidence":0.99,"predicted_eids":["b005"],"issue_tags":[],"rationale_short":"The problem definition makes the average convex. Assumption A1 takes the mean over squared differences of the component Hessians."}}

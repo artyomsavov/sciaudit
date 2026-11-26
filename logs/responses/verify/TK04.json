@@ -1,0 +1,13 @@
+{
+  "request_sha256": "8d0fb3f481889e4e6159876545135c7ce6d18ddf96c72521da69d105ee3f49f2",
+  "prediction": {
+    "instance_id": "TK04",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b005"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The problem definition imposes convexity on the finite-sum average and mean-square Lipschitz continuity on the component Hessians."
+  }
+}

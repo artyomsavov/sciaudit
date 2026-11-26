@@ -1,0 +1,13 @@
+{
+  "prediction": {
+    "instance_id": "TK01",
+    "predicted_eids": [
+      "b045"
+    ],
+    "confidence": 0.99,
+    "rationale_short": "Corollary 1 bounds the expected component derivative evaluations by O(n log(n+1) + n^(6/7)(L||x*||^3/epsilon)^(2/7)) to attain the specified expected gap.",
+    "verdict": "warranted",
+    "issue_tags": []
+  },
+  "request_sha256": "bef9c2ef55a8e60c2980bf6885fd54ee5968f54740103753cd25b2f495258009"
+}

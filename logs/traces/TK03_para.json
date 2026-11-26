@@ -1,0 +1,84 @@
+{
+  "instance_id": "TK03_para",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 129,
+  "candidates": [
+    {
+      "bid": "b003",
+      "score": 15.559989196176033
+    },
+    {
+      "bid": "b048",
+      "score": 15.156211053197982
+    },
+    {
+      "bid": "b058",
+      "score": 12.560768733969068
+    },
+    {
+      "bid": "b013",
+      "score": 12.026252693356069
+    },
+    {
+      "bid": "b051",
+      "score": 11.109707539154739
+    },
+    {
+      "bid": "b054",
+      "score": 10.615104402083018
+    },
+    {
+      "bid": "b046",
+      "score": 10.533481468189894
+    },
+    {
+      "bid": "b010",
+      "score": 9.842389813852403
+    },
+    {
+      "bid": "b011",
+      "score": 9.571699696929159
+    },
+    {
+      "bid": "b047",
+      "score": 6.662472893095419
+    },
+    {
+      "bid": "b009",
+      "score": 6.45364867723737
+    },
+    {
+      "bid": "b049",
+      "score": 6.362709669538036
+    }
+  ],
+  "draft": {
+    "instance_id": "TK03_para",
+    "verdict": "warranted",
+    "confidence": 0.98,
+    "predicted_eids": [
+      "b058"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The discussion compares Corollary 1 and Theorem 2 directly. They agree at high accuracy and differ by at most a logarithm elsewhere."
+  },
+  "checked": {
+    "instance_id": "TK03_para",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b058"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The comparison of Corollary 1 with Theorem 2 gives agreement at high accuracy and a logarithmic gap elsewhere."
+  },
+  "changed_fields": [
+    "confidence",
+    "rationale_short"
+  ]
+}

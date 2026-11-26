@@ -1,0 +1,13 @@
+{
+  "request_sha256": "d85a1eeb5ea74e4cac69b1d24da850b9bc8e3cc4e3ee49a2d2044e46ff9178ea",
+  "prediction": {
+    "instance_id": "ZC04_para",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b060"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Substituting f_i, x, and y for f, v, and w in (7) preserves the residual, the direction of the inequality, and both arguments of the divergence."
+  }
+}

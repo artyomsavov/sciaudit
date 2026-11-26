@@ -1,0 +1,84 @@
+{
+  "instance_id": "TK04",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 129,
+  "candidates": [
+    {
+      "bid": "b013",
+      "score": 21.558650919244442
+    },
+    {
+      "bid": "b012",
+      "score": 21.058445745566832
+    },
+    {
+      "bid": "b003",
+      "score": 13.654958384796185
+    },
+    {
+      "bid": "b006",
+      "score": 13.59996444543545
+    },
+    {
+      "bid": "b005",
+      "score": 12.22987804017961
+    },
+    {
+      "bid": "b022",
+      "score": 10.661932084431786
+    },
+    {
+      "bid": "b083",
+      "score": 10.443373047118484
+    },
+    {
+      "bid": "b027",
+      "score": 9.833455474117123
+    },
+    {
+      "bid": "b051",
+      "score": 9.569318289941766
+    },
+    {
+      "bid": "b009",
+      "score": 8.06044742592598
+    },
+    {
+      "bid": "b056",
+      "score": 6.943859778949289
+    },
+    {
+      "bid": "b017",
+      "score": 5.218117520977517
+    }
+  ],
+  "draft": {
+    "instance_id": "TK04",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b005"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The problem definition imposes convexity on the finite-sum average and mean-square Lipschitz continuity on the component Hessians."
+  },
+  "checked": {
+    "instance_id": "TK04",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b005"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The objective average is convex, while A1 averages squared Hessian increments across components."
+  },
+  "changed_fields": [
+    "confidence",
+    "rationale_short"
+  ]
+}

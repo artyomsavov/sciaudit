@@ -1,0 +1,85 @@
+{
+  "instance_id": "TK01_para",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 129,
+  "candidates": [
+    {
+      "bid": "b017",
+      "score": 29.288657877726244
+    },
+    {
+      "bid": "b003",
+      "score": 28.747579773074786
+    },
+    {
+      "bid": "b007",
+      "score": 16.532415875407313
+    },
+    {
+      "bid": "b045",
+      "score": 16.454216616371273
+    },
+    {
+      "bid": "b052",
+      "score": 15.876069101349737
+    },
+    {
+      "bid": "b014",
+      "score": 14.567892431079908
+    },
+    {
+      "bid": "b010",
+      "score": 14.03407369595713
+    },
+    {
+      "bid": "b006",
+      "score": 13.529228605214602
+    },
+    {
+      "bid": "b029",
+      "score": 13.420199281092545
+    },
+    {
+      "bid": "b058",
+      "score": 13.043205180602518
+    },
+    {
+      "bid": "b013",
+      "score": 12.889435050936424
+    },
+    {
+      "bid": "b042",
+      "score": 11.824235279389905
+    }
+  ],
+  "draft": {
+    "instance_id": "TK01_para",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b045",
+      "b017"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The corollary takes expectations over both the cost and output error. Suppressing its logarithmic dependence on n gives the displayed rate under the assumptions stated for Algorithm 1."
+  },
+  "checked": {
+    "instance_id": "TK01_para",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b045",
+      "b017"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Corollary 1 bounds the expected component derivative count for expected error at most epsilon. Its n log(n+1) additive term becomes soft-O(n) in the stated convex A1 setting."
+  },
+  "changed_fields": [
+    "rationale_short"
+  ]
+}

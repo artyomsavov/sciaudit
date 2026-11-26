@@ -1,0 +1,1 @@
+{"request_sha256":"1af1f1e8cf13562371dbcc9234e33c6f78bb5646999aec8c94fdd915eeceb997","prediction":{"instance_id":"ZC04","verdict":"warranted","confidence":0.99,"predicted_eids":["b060"],"issue_tags":[],"rationale_short":"Equation (7) with v=x and w=y gives the squared residual bound, including 4L and the order of the divergence arguments."}}

@@ -1,0 +1,13 @@
+{
+  "request_sha256": "fd819ae0d44bb155d8f37f2d7b1f4dbe6adfb6be1e044e7f312817ab11ef17e1",
+  "prediction": {
+    "instance_id": "ZC03_para",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b075"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The description preceding equation (13) specifies the n-step refresh period and identifies the two snapshot derivatives reused by the sub-solver."
+  }
+}

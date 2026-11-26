@@ -1,51 +1,36 @@
-# SciAudit Student — шаблон для разметки научных статей
+# SciAudit — проверка научных утверждений
 
-Этот репозиторий содержит **структуру файлов, JSON-схемы и синтетические примеры**, но **не содержит готового кода**. Все `.py` (включая `run.py` и `scripts/*.py`) специально созданы пустыми. Реализация — ваша задача.
+В проекте сравниваются однопроходная LLM и агент с поиском BM25 и отдельной перепроверкой. В корпусе две статьи, 12 утверждений и 16 вариантов. Отчёт находится в reports/report.md, описание вклада — в reports/contributions.md.
 
-## Задача
+## Запуск
 
-Для каждого научного утверждения (`claim`) получить **полный текст статьи** и самостоятельно найти подтверждающие, ограничивающие или опровергающие фрагменты (`evidence`). Затем определить один из вердиктов `warranted`, `overclaimed`, `contradicted`, `insufficient`, обосновать его и сохранить ответ в JSONL.
-
-Сравните независимую ручную разметку, **один вызов обычной LLM** и ваш **многошаговый агент**. Для ответов LLM и агента сохраняйте неизменённую и исправленную человеком версии. Итоговую разметку независимым образом проверяет другой студент. Отдельно исследуйте устойчивость агента при смыслосохраняющих изменениях входа.
-
-## Что заполнять
-
-- `src/paper_loader.py` — загрузка статьи, представленной полным набором текстовых и табличных блоков.
-- `src/retrieval.py` — самостоятельный поиск релевантных блоков статьи, **без готового evidence на входе**.
-- `src/baseline.py` — один вызов LLM с полной статьёй и `claim`.
-- `src/agent.py` — отдельные этапы retrieval → verdict → self-check с сохранением промежуточных результатов.
-- `src/validation.py` — контроль формата данных и существования ссылок на блоки `bid`.
-- `run.py` — единый CLI-запуск baseline/agent.
-- `scripts/validate.py`, `scripts/check_submission.py`, `scripts/score.py` — проверка данных, комплектности и метрик.
-- `requirements.txt` — зависимости ваших реализаций.
-- `reports/report.md`, `reports/contributions.md` — исследовательский отчёт и личный вклад участников.
-- `tests/` — собственные тесты команды.
-
-Все эти файлы сейчас **пустые**. Команды запуска в следующем разделе — **контракт, который нужно реализовать**, а не уже работающая программа.
-
-## Формат данных
-
-- `schemas/paper.schema.json`: статья в JSON с упорядоченными `blocks` и уникальными внутри статьи `bid`.
-- `schemas/claim_input.schema.json`: JSONL-вход `instance_id`, `paper_id`, `article_path`, `claim`. Во входе **нет** правильной метки или предварительно найденного evidence.
-- `schemas/prediction.schema.json`: результат `verdict`, `confidence`, `predicted_eids`, `issue_tags`, `rationale_short`. **`predicted_eids` содержит `bid` блоков статьи** — это сохранённое для единообразия название поля, не отдельный набор `eid`.
-- `schemas/student_annotation.schema.json`: разметка человека, исправления и согласованная версия (`supporting_eids` также содержит `bid`).
-- `schemas/review.schema.json`: независимая проверка другим участником.
-
-Формат `.jsonl`: один JSON-объект в одной строке, UTF-8. Все строки, относящиеся к одному утверждению, имеют один `instance_id`. `article_path` указывает на путь от корня проекта. Для реальных статей заполните `data/papers/`, а материалы для сдачи — `data/submission/`. Не копируйте синтетические примеры как реальные результаты.
-
-В `data/examples/` лежат синтетические (вымышленные) данные: статья, вход, ручная разметка, ответы моделей, их исправления, финальная разметка и иллюстрация проверки устойчивости. Все файлы в `data/submission/` и `data/robustness/` пока **пусты**, чтобы вы их заполняли сами.
-
-## Ожидаемые команды запуска (реализуют студенты)
+Выполните из корня проекта с Python 3.10+.
 
 ```bash
 python -m pip install -r requirements.txt
-python run.py --method baseline --input data/submission/inputs.jsonl --output data/submission/llm_raw.jsonl
-python run.py --method agent --input data/submission/inputs.jsonl --output data/submission/agent_raw.jsonl
-python scripts/validate.py --kind input --path data/submission/inputs.jsonl
-python scripts/check_submission.py --data-dir data/submission
-python scripts/score.py --gold data/submission/final_annotations.jsonl --pred data/submission/agent_raw.jsonl
+python run.py --method baseline --input data/submission/inputs.jsonl --output outputs/llm_raw.jsonl
+python run.py --method agent --input data/submission/inputs.jsonl --output outputs/agent_raw.jsonl
+python run.py --method agent --input data/robustness/inputs.jsonl --output outputs/robustness.jsonl
+python scripts/check_submission.py --data-dir data/submission --model-only
+python scripts/score.py --gold data/submission/final_annotations.jsonl --pred outputs/agent_raw.jsonl
+python scripts/experiment_summary.py
 ```
 
-Эти команды **не будут работать до написания соответствующего Python-кода**.
+CLI заново вычисляет поиск, сверяет SHA-256 запроса с сохранённым ответом субагента и проверяет схему и ссылки на блоки. Для нового прогона задайте отдельный каталог через `--logs`. При отсутствии ответа CLI сохраняет все ожидающие запросы и возвращает код 2. Передайте каждый запрос из `requests/<stage>/` субагенту Codex. Сохраните его ответ в `responses/<stage>/<instance_id>.json` в объекте с полями `request_sha256` и `prediction` и повторите команду. Для агента этот цикл выполняется сначала на стадии verify, затем на check. Старый ответ на изменённый запрос вызывает ошибку. Новые вызовы субагентов запускаются из сессии Codex, сохранённые результаты воспроизводятся автономно.
 
-Не коммитьте API-ключи, секреты и полные тексты статей без права на распространение.
+## Файлы
+
+- data/papers — полные тексты с номерами страниц и стабильными ID блоков. Версии, ссылки и контрольные суммы хранятся в data/submission/paper_sources.jsonl.
+- data/submission — утверждения, опорная разметка и исходные ответы. data/robustness — варианты и их связь с исходными случаями.
+- logs/requests, logs/responses и logs/traces — запросы, ответы и промежуточные решения.
+- Проверка check_submission.py без флага --model-only требует независимую человеческую рецензию. Эталон этого эксперимента имеет статус draft.
+
+Корпус и варианты форматирования можно пересоздать из приложенных PDF.
+
+```bash
+python scripts/prepare_papers.py --tk "2610.10495v1 (1).pdf" --zc "2610.42040v1.pdf"
+```
+
+Проверка воспроизводимости выполняется командой `python -m unittest discover -s tests -v`. Временный каталог сначала содержит только сохранённые ответы субагентов. Тест заново получает все запросы, прогнозы и трассы и сравнивает их с переданными результатами.
+
+Индивидуальная работа Codex с разбором шести собственных решений, технического компонента, слепой модельной рецензии и письменной защиты находится в reports/individual.md. Файл reports/model_reviews.jsonl содержит модельные решения второго чтения для всех 12 утверждений.

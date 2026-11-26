@@ -1,0 +1,1 @@
+{"request_sha256":"83f2f1893b245f5ec6bc12a88715809b579e37bf821e39ddcb926021ccdd13e8","prediction":{"instance_id":"TK03_para","verdict":"warranted","confidence":0.99,"predicted_eids":["b058"],"issue_tags":[],"rationale_short":"The comparison of Corollary 1 with Theorem 2 gives agreement at high accuracy and a logarithmic gap elsewhere."}}

@@ -1,0 +1,16 @@
+{"source_instance_id":"TK01","variant_instance_id":"TK01_para","transformation":"claim_paraphrase","semantic_equivalence_checked":true,"checked_by":"codex-corpus-model"}
+{"source_instance_id":"TK01","variant_instance_id":"TK01_format","transformation":"article_format","semantic_equivalence_checked":true,"checked_by":"codex-corpus-model"}
+{"source_instance_id":"TK02","variant_instance_id":"TK02_para","transformation":"claim_paraphrase","semantic_equivalence_checked":true,"checked_by":"codex-corpus-model"}
+{"source_instance_id":"TK02","variant_instance_id":"TK02_format","transformation":"article_format","semantic_equivalence_checked":true,"checked_by":"codex-corpus-model"}
+{"source_instance_id":"TK03","variant_instance_id":"TK03_para","transformation":"claim_paraphrase","semantic_equivalence_checked":true,"checked_by":"codex-corpus-model"}
+{"source_instance_id":"TK03","variant_instance_id":"TK03_format","transformation":"article_format","semantic_equivalence_checked":true,"checked_by":"codex-corpus-model"}
+{"source_instance_id":"TK04","variant_instance_id":"TK04_para","transformation":"claim_paraphrase","semantic_equivalence_checked":true,"checked_by":"codex-corpus-model"}
+{"source_instance_id":"TK04","variant_instance_id":"TK04_format","transformation":"article_format","semantic_equivalence_checked":true,"checked_by":"codex-corpus-model"}
+{"source_instance_id":"ZC01","variant_instance_id":"ZC01_para","transformation":"claim_paraphrase","semantic_equivalence_checked":true,"checked_by":"codex-corpus-model"}
+{"source_instance_id":"ZC01","variant_instance_id":"ZC01_format","transformation":"article_format","semantic_equivalence_checked":true,"checked_by":"codex-corpus-model"}
+{"source_instance_id":"ZC02","variant_instance_id":"ZC02_para","transformation":"claim_paraphrase","semantic_equivalence_checked":true,"checked_by":"codex-corpus-model"}
+{"source_instance_id":"ZC02","variant_instance_id":"ZC02_format","transformation":"article_format","semantic_equivalence_checked":true,"checked_by":"codex-corpus-model"}
+{"source_instance_id":"ZC03","variant_instance_id":"ZC03_para","transformation":"claim_paraphrase","semantic_equivalence_checked":true,"checked_by":"codex-corpus-model"}
+{"source_instance_id":"ZC03","variant_instance_id":"ZC03_format","transformation":"article_format","semantic_equivalence_checked":true,"checked_by":"codex-corpus-model"}
+{"source_instance_id":"ZC04","variant_instance_id":"ZC04_para","transformation":"claim_paraphrase","semantic_equivalence_checked":true,"checked_by":"codex-corpus-model"}
+{"source_instance_id":"ZC04","variant_instance_id":"ZC04_format","transformation":"article_format","semantic_equivalence_checked":true,"checked_by":"codex-corpus-model"}

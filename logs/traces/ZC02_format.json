@@ -1,0 +1,87 @@
+{
+  "instance_id": "ZC02_format",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 190,
+  "candidates": [
+    {
+      "bid": "b016",
+      "score": 25.236240508803498
+    },
+    {
+      "bid": "b047",
+      "score": 23.053919953076175
+    },
+    {
+      "bid": "b085",
+      "score": 20.650020204918036
+    },
+    {
+      "bid": "b046",
+      "score": 19.652077615525243
+    },
+    {
+      "bid": "b022",
+      "score": 18.939837304626366
+    },
+    {
+      "bid": "b055",
+      "score": 17.4802290775145
+    },
+    {
+      "bid": "b003",
+      "score": 17.161470758491618
+    },
+    {
+      "bid": "b012",
+      "score": 15.066526991770267
+    },
+    {
+      "bid": "b083",
+      "score": 13.336632099320342
+    },
+    {
+      "bid": "b053",
+      "score": 13.007664154069401
+    },
+    {
+      "bid": "b025",
+      "score": 12.393905160408517
+    },
+    {
+      "bid": "b011",
+      "score": 12.111925797586602
+    }
+  ],
+  "draft": {
+    "instance_id": "ZC02_format",
+    "verdict": "warranted",
+    "confidence": 0.98,
+    "predicted_eids": [
+      "b053",
+      "b016"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The lower-bound argument adds the hidden-component linear cost to the zero-respecting lower bound. The table places the result under individual convexity and smoothness."
+  },
+  "checked": {
+    "instance_id": "ZC02_format",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b053",
+      "b085"
+    ],
+    "issue_tags": [],
+    "rationale_short": "For individual smoothness and convexity, the zero-respecting lower bound combines the accuracy term with an independent linear cost from hiding a component."
+  },
+  "changed_fields": [
+    "confidence",
+    "predicted_eids",
+    "rationale_short"
+  ]
+}

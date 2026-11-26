@@ -1,0 +1,13 @@
+{
+  "request_sha256": "056acddd579ec854c3d6c74196d345c4e8dd8c172c7f021015c2d8aa999a7a12",
+  "prediction": {
+    "instance_id": "TK05",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b055"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Collecting every uniformly drawn index permits exact aggregation of component derivatives, with expected collection time O(n log(n+1))."
+  }
+}

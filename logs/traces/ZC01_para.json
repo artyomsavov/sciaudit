@@ -1,0 +1,85 @@
+{
+  "instance_id": "ZC01_para",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 190,
+  "candidates": [
+    {
+      "bid": "b016",
+      "score": 26.139719857449222
+    },
+    {
+      "bid": "b085",
+      "score": 19.2919056790762
+    },
+    {
+      "bid": "b003",
+      "score": 15.829442882185806
+    },
+    {
+      "bid": "b041",
+      "score": 15.700800265900202
+    },
+    {
+      "bid": "b040",
+      "score": 14.95524533607837
+    },
+    {
+      "bid": "b055",
+      "score": 14.5795352239776
+    },
+    {
+      "bid": "b083",
+      "score": 14.572003256133742
+    },
+    {
+      "bid": "b022",
+      "score": 14.093474206127434
+    },
+    {
+      "bid": "b027",
+      "score": 13.426205275765911
+    },
+    {
+      "bid": "b015",
+      "score": 13.192150753554174
+    },
+    {
+      "bid": "b012",
+      "score": 12.383876128789103
+    },
+    {
+      "bid": "b011",
+      "score": 12.368257567204875
+    }
+  ],
+  "draft": {
+    "instance_id": "ZC01_para",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b083",
+      "b016"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Equation (18) gives the expected A-TLN oracle count with a log-squared multiplier, and the table locates this rate under componentwise assumptions."
+  },
+  "checked": {
+    "instance_id": "ZC01_para",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b083",
+      "b016"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The individual second-order row gives the assumptions, and Theorem 5.1 gives the expected A-TLN call count with only logarithms beyond the stated dependence."
+  },
+  "changed_fields": [
+    "rationale_short"
+  ]
+}

@@ -1,0 +1,1 @@
+{"request_sha256":"619d5a1b64fb0b698c8480778753ed124a152b760feed33de8d90a37a4deb7ed","prediction":{"instance_id":"TK03_format","verdict":"warranted","confidence":0.99,"predicted_eids":["b017"],"issue_tags":[],"rationale_short":"The two rates have the same accuracy exponent and coefficient in n, leaving at most a logarithmic gap from the additive term."}}

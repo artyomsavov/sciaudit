@@ -1,0 +1,13 @@
+{
+  "prediction": {
+    "instance_id": "ZC06",
+    "predicted_eids": [
+      "b083"
+    ],
+    "confidence": 0.99,
+    "rationale_short": "Theorem 5.1 guarantees almost sure termination and a final objective gap at most epsilon with its stated initialization and parameters.",
+    "verdict": "warranted",
+    "issue_tags": []
+  },
+  "request_sha256": "8cb44e7888d4eb82df54899c90e2a04363b6102442842af5ec5750e2630d8857"
+}

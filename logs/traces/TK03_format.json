@@ -1,0 +1,83 @@
+{
+  "instance_id": "TK03_format",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 129,
+  "candidates": [
+    {
+      "bid": "b003",
+      "score": 24.02873645946666
+    },
+    {
+      "bid": "b048",
+      "score": 16.87529011408202
+    },
+    {
+      "bid": "b058",
+      "score": 14.70899372627446
+    },
+    {
+      "bid": "b051",
+      "score": 13.727974299225757
+    },
+    {
+      "bid": "b017",
+      "score": 13.003745743927784
+    },
+    {
+      "bid": "b013",
+      "score": 12.293398549065472
+    },
+    {
+      "bid": "b011",
+      "score": 11.778549216520053
+    },
+    {
+      "bid": "b054",
+      "score": 10.615104402083018
+    },
+    {
+      "bid": "b046",
+      "score": 10.533481468189894
+    },
+    {
+      "bid": "b010",
+      "score": 9.842389813852403
+    },
+    {
+      "bid": "b009",
+      "score": 8.492511148622173
+    },
+    {
+      "bid": "b049",
+      "score": 8.17340035209133
+    }
+  ],
+  "draft": {
+    "instance_id": "TK03_format",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b017"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Comparing the two displayed rates leaves a logarithm on the additive linear-in-n upper-bound term. The accuracy terms coincide."
+  },
+  "checked": {
+    "instance_id": "TK03_format",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b017"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The two rates have the same accuracy exponent and coefficient in n, leaving at most a logarithmic gap from the additive term."
+  },
+  "changed_fields": [
+    "rationale_short"
+  ]
+}

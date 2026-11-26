@@ -1,0 +1,1 @@
+{"request_sha256":"c4a90f9075c463c8219514e22176a105af1917b2afe4839c5d17419e17dd734b","prediction":{"instance_id":"TK01","verdict":"warranted","confidence":0.99,"predicted_eids":["b045","b017"],"issue_tags":[],"rationale_short":"Corollary 1 controls the expected gap and expected derivative count. Its additive n log(n+1) cost is absorbed by soft-O under the convex A1 hypotheses."}}

@@ -1,0 +1,14 @@
+{
+  "request_sha256": "a8f91ebda5476f8f6528785d96470bd6501b39073066776f9d8baf56059e4dd7",
+  "prediction": {
+    "instance_id": "TK01_para",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b045",
+      "b017"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The corollary takes expectations over both the cost and output error. Suppressing its logarithmic dependence on n gives the displayed rate under the assumptions stated for Algorithm 1."
+  }
+}

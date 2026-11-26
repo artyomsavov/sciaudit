@@ -1,0 +1,14 @@
+{
+  "request_sha256": "4c19e47bedd7be2026006b92a7d55e21d75d81aa435e59a304f33b7245f56947",
+  "prediction": {
+    "instance_id": "ZC01_para",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b083",
+      "b016"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Equation (18) gives the expected A-TLN oracle count with a log-squared multiplier, and the table locates this rate under componentwise assumptions."
+  }
+}

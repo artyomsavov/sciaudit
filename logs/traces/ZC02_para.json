@@ -1,0 +1,87 @@
+{
+  "instance_id": "ZC02_para",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 190,
+  "candidates": [
+    {
+      "bid": "b016",
+      "score": 23.337915893773722
+    },
+    {
+      "bid": "b047",
+      "score": 20.55128351118495
+    },
+    {
+      "bid": "b085",
+      "score": 18.69773446744937
+    },
+    {
+      "bid": "b046",
+      "score": 17.497924097298096
+    },
+    {
+      "bid": "b022",
+      "score": 17.23562423221689
+    },
+    {
+      "bid": "b055",
+      "score": 15.69521839371318
+    },
+    {
+      "bid": "b003",
+      "score": 15.504253839395886
+    },
+    {
+      "bid": "b083",
+      "score": 13.336632099320342
+    },
+    {
+      "bid": "b053",
+      "score": 13.007664154069401
+    },
+    {
+      "bid": "b012",
+      "score": 12.654300738341764
+    },
+    {
+      "bid": "b011",
+      "score": 12.111925797586602
+    },
+    {
+      "bid": "b024",
+      "score": 10.676465001930024
+    }
+  ],
+  "draft": {
+    "instance_id": "ZC02_para",
+    "verdict": "warranted",
+    "confidence": 0.98,
+    "predicted_eids": [
+      "b053",
+      "b047"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Rescaling for individual smoothness gives the exponent 5/7, and the hidden-component argument accounts for the additional n term in the zero-respecting model."
+  },
+  "checked": {
+    "instance_id": "ZC02_para",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b047",
+      "b053"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Individual-smoothness rescaling produces the 5/7 exponent. The hard-instance argument also gives a linear component cost for the zero-respecting oracle model."
+  },
+  "changed_fields": [
+    "confidence",
+    "predicted_eids",
+    "rationale_short"
+  ]
+}

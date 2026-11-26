@@ -1,0 +1,1 @@
+{"request_sha256":"e8ca353e3dae3505cd6ba8b8b0d06ddef7599521610c3efbc76017afa1f99074","prediction":{"instance_id":"ZC06","verdict":"warranted","confidence":0.99,"predicted_eids":["b083"],"issue_tags":[],"rationale_short":"Theorem 5.1 uses the origin and parameters (17), then guarantees almost sure termination and objective gap at most epsilon."}}

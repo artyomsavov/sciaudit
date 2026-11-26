@@ -1,0 +1,13 @@
+{
+  "request_sha256": "15248d72aeec9b0c80ddb9e3b9208716533a71830c28f02bd973fbbbc8a20d2e",
+  "prediction": {
+    "instance_id": "TK04_para",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b005"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The assumptions preceding A1 require convex f. A1 itself applies the Lipschitz inequality in mean square over the component Hessians."
+  }
+}

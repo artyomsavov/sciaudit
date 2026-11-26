@@ -1,0 +1,1 @@
+{"request_sha256":"2f2e5c9bba06ecc09bbf863790692f3a714f9c024dc4d742317268d27a06b4e0","prediction":{"instance_id":"TK06","verdict":"warranted","confidence":0.99,"predicted_eids":["b050"],"issue_tags":[],"rationale_short":"Lemma 7 states the displayed minimizer for each positive rho, with coordinates descending from d to 1 before scaling."}}

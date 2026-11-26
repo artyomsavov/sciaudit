@@ -1,0 +1,1 @@
+{"request_sha256":"4992170bfb779afc846b3a411b47e790311522ea5034eef6493f4e6aec59b050","prediction":{"instance_id":"ZC05","verdict":"warranted","confidence":0.99,"predicted_eids":["b016"],"issue_tags":[],"rationale_short":"The two second-order rows share accuracy exponent -2/7 and give respective component-count exponents 6/7 and 5/7."}}

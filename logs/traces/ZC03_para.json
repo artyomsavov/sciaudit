@@ -1,0 +1,84 @@
+{
+  "instance_id": "ZC03_para",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 190,
+  "candidates": [
+    {
+      "bid": "b014",
+      "score": 19.82645255778919
+    },
+    {
+      "bid": "b075",
+      "score": 11.664703277306977
+    },
+    {
+      "bid": "b027",
+      "score": 11.162402445518493
+    },
+    {
+      "bid": "b064",
+      "score": 10.023375189191245
+    },
+    {
+      "bid": "b007",
+      "score": 8.837070017390742
+    },
+    {
+      "bid": "b028",
+      "score": 8.156579186680503
+    },
+    {
+      "bid": "b041",
+      "score": 8.02931713762867
+    },
+    {
+      "bid": "b151",
+      "score": 7.725319888287428
+    },
+    {
+      "bid": "b141",
+      "score": 7.586731566442884
+    },
+    {
+      "bid": "b129",
+      "score": 7.405471720151442
+    },
+    {
+      "bid": "b126",
+      "score": 7.0677506890829696
+    },
+    {
+      "bid": "b173",
+      "score": 6.983719243362638
+    }
+  ],
+  "draft": {
+    "instance_id": "ZC03_para",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b075"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The description preceding equation (13) specifies the n-step refresh period and identifies the two snapshot derivatives reused by the sub-solver."
+  },
+  "checked": {
+    "instance_id": "ZC03_para",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b075"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Algorithm 2 updates its snapshot every n steps. Equation (13) uses both full derivatives evaluated at that snapshot throughout the epoch."
+  },
+  "changed_fields": [
+    "confidence",
+    "rationale_short"
+  ]
+}

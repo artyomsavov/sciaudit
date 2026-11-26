@@ -1,0 +1,85 @@
+{
+  "instance_id": "TK01",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 129,
+  "candidates": [
+    {
+      "bid": "b017",
+      "score": 32.021092186011295
+    },
+    {
+      "bid": "b003",
+      "score": 28.586288683999967
+    },
+    {
+      "bid": "b052",
+      "score": 19.089668163046827
+    },
+    {
+      "bid": "b007",
+      "score": 16.532415875407313
+    },
+    {
+      "bid": "b045",
+      "score": 16.454216616371273
+    },
+    {
+      "bid": "b042",
+      "score": 14.01434119622699
+    },
+    {
+      "bid": "b048",
+      "score": 13.79953703491135
+    },
+    {
+      "bid": "b029",
+      "score": 13.420199281092545
+    },
+    {
+      "bid": "b058",
+      "score": 13.043205180602518
+    },
+    {
+      "bid": "b010",
+      "score": 12.61506672002286
+    },
+    {
+      "bid": "b014",
+      "score": 11.338433283589778
+    },
+    {
+      "bid": "b019",
+      "score": 11.316827989856769
+    }
+  ],
+  "draft": {
+    "instance_id": "TK01",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b045",
+      "b017"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Corollary 1 bounds the expected derivative count for expected objective gap at most epsilon. The n log(n+1) term is absorbed by soft-O, and the contribution statement specifies convexity and A1."
+  },
+  "checked": {
+    "instance_id": "TK01",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b045",
+      "b017"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Corollary 1 controls the expected gap and expected derivative count. Its additive n log(n+1) cost is absorbed by soft-O under the convex A1 hypotheses."
+  },
+  "changed_fields": [
+    "rationale_short"
+  ]
+}

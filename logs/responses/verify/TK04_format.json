@@ -1,0 +1,13 @@
+{
+  "request_sha256": "833bc7f1478282ed1bd540dd0682445fb096ea49e0d89671e34627a0115f1fe3",
+  "prediction": {
+    "instance_id": "TK04_format",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b005"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Equation (1) makes the average convex, and condition A1 bounds the mean of squared component Hessian changes by the squared distance times L squared."
+  }
+}

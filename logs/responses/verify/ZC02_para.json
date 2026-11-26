@@ -1,0 +1,14 @@
+{
+  "request_sha256": "bfc1cf4e5f540d95d8ee2c95e0466f6dcb5da39851ea6c5b32b4b762e1d4fc8c",
+  "prediction": {
+    "instance_id": "ZC02_para",
+    "verdict": "warranted",
+    "confidence": 0.98,
+    "predicted_eids": [
+      "b053",
+      "b047"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Rescaling for individual smoothness gives the exponent 5/7, and the hidden-component argument accounts for the additional n term in the zero-respecting model."
+  }
+}

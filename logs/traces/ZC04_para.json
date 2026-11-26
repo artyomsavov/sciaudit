@@ -1,0 +1,84 @@
+{
+  "instance_id": "ZC04_para",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 190,
+  "candidates": [
+    {
+      "bid": "b034",
+      "score": 23.679938380907554
+    },
+    {
+      "bid": "b158",
+      "score": 20.48169338384412
+    },
+    {
+      "bid": "b060",
+      "score": 20.039037897405716
+    },
+    {
+      "bid": "b057",
+      "score": 17.391682126784733
+    },
+    {
+      "bid": "b013",
+      "score": 16.58808035953895
+    },
+    {
+      "bid": "b012",
+      "score": 16.528432037023975
+    },
+    {
+      "bid": "b035",
+      "score": 16.364013304824983
+    },
+    {
+      "bid": "b157",
+      "score": 15.505830065070784
+    },
+    {
+      "bid": "b006",
+      "score": 15.42864371349607
+    },
+    {
+      "bid": "b167",
+      "score": 14.822538695662994
+    },
+    {
+      "bid": "b170",
+      "score": 13.967068377810826
+    },
+    {
+      "bid": "b037",
+      "score": 13.120612854368664
+    }
+  ],
+  "draft": {
+    "instance_id": "ZC04_para",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b060"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Substituting f_i, x, and y for f, v, and w in (7) preserves the residual, the direction of the inequality, and both arguments of the divergence."
+  },
+  "checked": {
+    "instance_id": "ZC04_para",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b060"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Equation (7) applies to each convex component with L-Lipschitz Hessian. Taking the expansion point as y gives the squared residual bound with D(x,y) and factor 4L times the step length."
+  },
+  "changed_fields": [
+    "confidence",
+    "rationale_short"
+  ]
+}

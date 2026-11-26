@@ -1,0 +1,84 @@
+{
+  "instance_id": "ZC04",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 190,
+  "candidates": [
+    {
+      "bid": "b013",
+      "score": 26.104923001610523
+    },
+    {
+      "bid": "b057",
+      "score": 23.07740727031026
+    },
+    {
+      "bid": "b158",
+      "score": 20.950692870553357
+    },
+    {
+      "bid": "b060",
+      "score": 20.07495763705685
+    },
+    {
+      "bid": "b012",
+      "score": 16.255299395155326
+    },
+    {
+      "bid": "b034",
+      "score": 15.803757459621224
+    },
+    {
+      "bid": "b176",
+      "score": 14.863409326350544
+    },
+    {
+      "bid": "b161",
+      "score": 13.640296973774495
+    },
+    {
+      "bid": "b040",
+      "score": 13.50733599474058
+    },
+    {
+      "bid": "b167",
+      "score": 12.738243001175174
+    },
+    {
+      "bid": "b170",
+      "score": 12.046085393587678
+    },
+    {
+      "bid": "b035",
+      "score": 11.969158030327
+    }
+  ],
+  "draft": {
+    "instance_id": "ZC04",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b060"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Equation (7) bounds the squared Taylor residual by 4L times the displacement norm and the Bregman divergence in the indicated order."
+  },
+  "checked": {
+    "instance_id": "ZC04",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b060"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Equation (7) with v=x and w=y gives the squared residual bound, including 4L and the order of the divergence arguments."
+  },
+  "changed_fields": [
+    "confidence",
+    "rationale_short"
+  ]
+}

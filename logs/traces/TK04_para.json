@@ -1,0 +1,84 @@
+{
+  "instance_id": "TK04_para",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 129,
+  "candidates": [
+    {
+      "bid": "b003",
+      "score": 16.570414438807674
+    },
+    {
+      "bid": "b005",
+      "score": 16.081087530821204
+    },
+    {
+      "bid": "b012",
+      "score": 16.055121466105927
+    },
+    {
+      "bid": "b013",
+      "score": 15.20311616241618
+    },
+    {
+      "bid": "b022",
+      "score": 12.156410367101902
+    },
+    {
+      "bid": "b027",
+      "score": 9.833455474117123
+    },
+    {
+      "bid": "b051",
+      "score": 9.569318289941766
+    },
+    {
+      "bid": "b006",
+      "score": 8.86208651319178
+    },
+    {
+      "bid": "b026",
+      "score": 5.413751188623389
+    },
+    {
+      "bid": "b010",
+      "score": 5.101530224100694
+    },
+    {
+      "bid": "b017",
+      "score": 4.496908558021138
+    },
+    {
+      "bid": "b129",
+      "score": 4.14109821090838
+    }
+  ],
+  "draft": {
+    "instance_id": "TK04_para",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b005"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The assumptions preceding A1 require convex f. A1 itself applies the Lipschitz inequality in mean square over the component Hessians."
+  },
+  "checked": {
+    "instance_id": "TK04_para",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b005"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The problem definition makes the average convex. Assumption A1 takes the mean over squared differences of the component Hessians."
+  },
+  "changed_fields": [
+    "confidence",
+    "rationale_short"
+  ]
+}

@@ -1,0 +1,1 @@
+{"request_sha256":"a1c52aef07bd5e433f77d4cce4f2005e10d9830eba071a25090a70f113860fa5","prediction":{"instance_id":"ZC01","verdict":"warranted","confidence":0.99,"predicted_eids":["b014","b016"],"issue_tags":[],"rationale_short":"The method description gives the named algorithm and rate, and the table identifies the individual smoothness and convexity assumptions."}}

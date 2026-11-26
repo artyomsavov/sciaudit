@@ -1,0 +1,1346 @@
+{
+  "paper_id": "ZC",
+  "title": "Near-Optimal Second-Order Convex Finite-Sum Optimization under Individual Smoothness",
+  "blocks": [
+    {
+      "bid": "b001",
+      "kind": "text",
+      "section": "Front matter",
+      "page": 1,
+      "text": "Near-Optimal Second-Order Convex Finite-Sum Optimization under\nIndividual Smoothness Xinliang Zhang * 1 Lesi Chen * 1 Zonghan Li\n1 Jingzhao Zhang 1 1IIIS, Tsinghua University\n{xinliang23,chenlc23,lizongha24}@mails.tsinghua.edu.cn,\njingzhaoz@mail.tsinghua.edu.cn November 2, 2026"
+    },
+    {
+      "bid": "b002",
+      "kind": "heading",
+      "section": "Abstract",
+      "page": 1,
+      "text": "Abstract"
+    },
+    {
+      "bid": "b003",
+      "kind": "text",
+      "section": "Abstract",
+      "page": 1,
+      "text": "We study the stochastic second-order oracle complexity of solving\nsmooth convex finite-sum optimiza- tion with n components. Very\nrecently, Tsedenov & Kovalev (2026) showed that the minimax\noptimal complexity under averaged smoothness and convexity is˜Θ(n\n+ n6/7ϵ−2/7)by establishing nearly matching upper and lower\nbounds. In this paper, we show that individual smoothness and\nconvexity provably enable further acceleration, where the lower\ncomplexity bound isΩ(n + n5/7ϵ−2/7)under this stronger assumption."
+    },
+    {
+      "bid": "b004",
+      "kind": "text",
+      "section": "Abstract",
+      "page": 1,
+      "text": "Then, by establishing a novel second-order self-bounding\ninequality, we design a new Taylor-corrected lazy Newton method,\nwhich can lead to a better complexity of˜O(n + n5/7ϵ−2/7)by\napplying the optimal Monteiro-Svaiter acceleration, matching our\nlower bound up to only logarithmic factors."
+    },
+    {
+      "bid": "b005",
+      "kind": "heading",
+      "section": "1 Introduction",
+      "page": 1,
+      "text": "1 Introduction"
+    },
+    {
+      "bid": "b006",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 1,
+      "text": "This paper studies the complexity of solving the finite-sum\noptimization problem: min x∈Rd f(x)≜ 1n nX i=1 fi(x),(1) where\neach individual functionfi(x)is smooth and convex. The convex\nfinite-sum optimization problem covers many important applications\nin machine learning, including empirical risk minimization such as\nlinear regression and logistic regression [48]. We measure the\ncomplexity of an algorithm by the number of stochastic oracle\ncalls,i.e., the derivative information of each component\nfunctionfi, to find anϵ-solution ˆx∈R d that satisfiesf( ˆx)−min\nx∈Rd f(x)≤ϵ."
+    },
+    {
+      "bid": "b007",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 1,
+      "text": "For full-batch first-order methods, the standard deterministic\ngradient descent achieves the stochastic first- order oracle (SFO)\ncomplexity ofO(nϵ−1), and Nesterov’s accelerated gradient descent\nachievesO(nϵ−1/2), which is optimal inϵ for first-order methods\n[37]. For deterministic second-order methods, Nesterov’s acceler-\nated cubic Newton method (ACRN) [36, 38] achieves the stochastic\nsecond-order oracle (SSO) complexity of O(nϵ−1/3), which is\nsubsequently improved toO(nϵ−2/7 logϵ −1)by Monteiro-Svaiter\nacceleration [34], and to recently O(nϵ−2/7)by bisection-free\ntechniques [14, 27], achieving optimal dependencies inϵ that\nmatches the lower bound for second-order methods [10]."
+    },
+    {
+      "bid": "b008",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 1,
+      "text": "However, then overhead per iteration is expensive in large-scale\noptimization, which inspires the study of stochastic or finite-sum\nmethods. Under additionalσ2-bounded variance assumptions on the\nnoise, the stochastic gradient descent (SGD) achieves the SFO\ncomplexity ofO(σ2ϵ−2), which is suboptimal in ϵ."
+    },
+    {
+      "bid": "b009",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 1,
+      "text": "Optimal ϵ dependencies can be achieved by the celebrated variance\nreduction technique [4, 15, 19, 26, 28, *Equal contributions."
+    },
+    {
+      "bid": "b010",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 2,
+      "text": "42, 45, 47]. Notably, Allen-Zhu [4] proposed the Katyusha method\nthat achieves the SFO complexity of O(nlogϵ −1 +n 1/2ϵ−1/2)when\neachf i is convex, nearly matching theΩ(n+n1/2ϵ−1/2)lower bound\n[51]."
+    },
+    {
+      "bid": "b011",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 2,
+      "text": "Although optimal stochastic first-order methods are well studied,\nlittle is known on how to design optimal second-order ones, until\nvery recently Tsedenov and Kovalev[49] proposed a novel method\nthat achieves the SSO complexity ofO(nlogn + n6/7ϵ−2/7). The\nauthors also showed that their method is optimal under averaged\nsmoothness and convexity by establishing a nearly matching lower\nbound ofΩ(n + n6/7ϵ−2/7)for linear-spanned algorithms."
+    },
+    {
+      "bid": "b012",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 2,
+      "text": "One gap still remains: the above lower bound does not rule out the\npossibility of leveraging the individual smoothness and convexity\nthat are common in practice [4, 20, 26, 39] for further\nacceleration. To further investigate the optimal complexity under\nindividual smoothness and convexity, we first prove a lower bound\nofΩ( n + n5/7ϵ−2/7)under this setting, suggesting a gap compared\nto existing upper bounds. Then, we seek an optimal stochastic\nsecond-order method under individual smoothness and convexity. In\nthe literature of first-order methods, the source of acceleration\nof individual smoothness and convexity over the averaged ones\nmainly comes from the following self-bounding inequality of\neachfi: ∥∇fi(x)− ∇fi(y)∥2 ≤2ℓD fi (x,y),∀x,y∈R d,(2) where eachfi\nis convex withℓ-Lipschitz continuous gradients andDfi (x,y ) ≜f\ni(x) −f i(y) − ⟨∇fi(y),x−y⟩ is the Bregman distance induced byfi.\nSee,e.g., Nesterov [37, Theorem 2.1.5] in the textbook. By\nleveraging this first-order self-bounding inequality to obtain a\nbetter variance bound for stochastic variance-reduced estimators\n[26], the Katyusha algorithm [4] improves the guarantee of\nKatyushaX [5] without individual smoothness and convexity\nfromO(n+n 3/4ϵ−1/2)toO(nlogϵ −1 +n 1/2ϵ−1/2)."
+    },
+    {
+      "bid": "b013",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 2,
+      "text": "To exploit the individual smoothness and convexity assumptions for\nsecond-order methods, our work establishes a second-order\nself-bounding inequality when eachfi hasL-Lipschitz continuous\nHessians: ∥∇fi(x)− ∇fi(y)− ∇2fi(y)(x−y)∥ 2 ≤4L∥x−y∥D fi\n(x,y),∀x,y∈R d.(3) To the best of our knowledge, this new\ninequality is not recorded in any references and is of independent\ninterest. It gives a tighter control of the Taylor remainder on\nthe left-hand side, which allows the design of a stochastic Taylor\nremainder estimator with a smaller error than Tsedenov and Kovalev\n[49]."
+    },
+    {
+      "bid": "b014",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 2,
+      "text": "Next, we design a stochastic Newton method that reuses the full\ngradient and Hessian at snapshot points every n iterations but\nstill converges after the correction of the stochastic Taylor\nestimator. This makes the problem close to the setting of reusing\nHessians, whose near-optimal oracle complexity is well-understood\nby recent results [1, 16, 17, 21, 52, 55]. By combining existing\ntechniques for designing near-optimal methods under the latter\nsetting [55], including optimal Monteiro-Svaiter acceleration [14,\n27, 34] and lazy Newton updates [18, 21, 55], we develop the\nAccelerated Taylor-corrected Lazy Newton (A-TLN) method that\nachieves the SSO complexity of ˜O(n + n5/7ϵ−2/7), matching our\nnewly established lower bound up to logarithmic factors and\nsignificantly improving upon existing methods without individual\nsmoothness and convexity, as compared in Table 1."
+    },
+    {
+      "bid": "b015",
+      "kind": "caption",
+      "section": "1 Introduction",
+      "page": 2,
+      "text": "Table 1: Comparison of first-order and second-order stochastic\nmethods for solving Problem (1) under different smoothness\nassumptions. The averaged smooth lower bounds [49, 56] also\nsatisfy individual convexity."
+    },
+    {
+      "bid": "b016",
+      "kind": "table",
+      "section": "1 Introduction",
+      "page": 2,
+      "text": "Oracle | Smoothness & convexity | Upper bound | Lower bound\nFirst-order | Averaged | O(n + n^(3/4) ε^(-1/2)), Allen-Zhu [5] |\nΩ(n + n^(3/4) ε^(-1/2)), Zhou and Gu [56] First-order | Individual\n| Õ(n + n^(1/2) ε^(-1/2)), Allen-Zhu [4] | Ω(n + n^(1/2)\nε^(-1/2)), Woodworth and Srebro [51] Second-order | Averaged | Õ(n\n+ n^(6/7) ε^(-2/7)), Tsedenov and Kovalev [49] | Ω(n + n^(6/7)\nε^(-2/7)), Tsedenov and Kovalev [49] Second-order | Individual |\nÕ(n + n^(5/7) ε^(-2/7)), this paper | Ω(n + n^(5/7) ε^(-2/7)),\nthis paper"
+    },
+    {
+      "bid": "b017",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 3,
+      "text": "AI Usage.The lower bound was proved by the authors, while the\nupper bound was discovered by ChatGPT 6 Astra. To ensure\nreproducibility, the corresponding chat link is publicly\navailable1."
+    },
+    {
+      "bid": "b018",
+      "kind": "heading",
+      "section": "2 Related Works",
+      "page": 3,
+      "text": "2 Related Works"
+    },
+    {
+      "bid": "b019",
+      "kind": "heading",
+      "section": "2.1 Finite-Sum Optimization Under Individual Smoothness and Convexity",
+      "page": 3,
+      "text": "2.1 Finite-Sum Optimization Under Individual Smoothness and\nConvexity"
+    },
+    {
+      "bid": "b020",
+      "kind": "text",
+      "section": "2.1 Finite-Sum Optimization Under Individual Smoothness and Convexity",
+      "page": 3,
+      "text": "When each fi(x)is convex and smooth, variance-reduced stochastic\nfirst-order methods such as SAG [42], SAGA [20], Finito [19], MISO\n[32] SDCA [45], SVRG [26, 54], and SARAH [39] achieve the SFO\ncomplexity of O((n + κ) logϵ −1)for strongly convex problems with\ncondition numberκ, or the complexity of O((n + ϵ−1) logϵ −1)for\nconvex problems using the black-box reduction in [6]. By using\nthese methods to solve the proximal subproblems in accelerated\nproximal-point methods, the Catalyst/APPA acceleration [24, 30]\ncan achieve the near-optimal complexity ofO((n + n1/2ϵ−1/2) logϵ\n−1). Improved direct accelerated methods Katyusha [4]/Varag [28]\ncan achieve a faster rate ofO(nmin{logϵ −1,logn} + n1/2ϵ−1/2).\nMore recently, VRADA [47]/RECAPP [15] improved the ISO complexity\ntoO(nlog logn + n1/2ϵ−1/2), which nearly matches the lower bound\nofΩ(n+n 1/2ϵ−1/2)lower bound [51] up to alog lognfactor in the\nfirst term."
+    },
+    {
+      "bid": "b021",
+      "kind": "heading",
+      "section": "2.2 Finite-Sum Optimization Under A veraged Smoothness and Convexity",
+      "page": 3,
+      "text": "2.2 Finite-Sum Optimization Under A veraged Smoothness and\nConvexity"
+    },
+    {
+      "bid": "b022",
+      "kind": "text",
+      "section": "2.2 Finite-Sum Optimization Under A veraged Smoothness and Convexity",
+      "page": 3,
+      "text": "Motivated by applications such as PCA and SVD [43] where\nindividual convexity may not hold, there is also a line of work\nstudying the setting under averaged smoothness and convexity.\nShalev-Shwartz[44] proposed the dual-free SDCA that achieves the\nSFO complexity ofO((n + ϵ−2) logϵ −1); Allen-Zhu and Yuan[8]\nshowed that SVRG with a shaper analysis achieves the complexity\nofO(nlogϵ −1 + ϵ−2). Finally, Allen-Zhu[5] proposed the KatyushaX\nmethod that achieves the optimal SFO complexity ofO(n +\nn3/4ϵ−1/2)that exactly matches the lower bound [56]. Very\nrecently, Tsedenov and Kovalev[49] proposed a near-optimal\nvariance-reduced second-order algorithm that achieves a\nnear-optimal SSO complexity ofO(nlogn + n6/7ϵ−2/7), which matches\ntheir lower bound ofΩ(n + n6/7ϵ−2/7)under averaged smoothness and\nconvexity up to a factor oflogn. But the optimal ISO complexity\nunder individual smoothness and convexity remains open."
+    },
+    {
+      "bid": "b023",
+      "kind": "heading",
+      "section": "2.3 Finite-Sum Optimization Without Convexity",
+      "page": 3,
+      "text": "2.3 Finite-Sum Optimization Without Convexity"
+    },
+    {
+      "bid": "b024",
+      "kind": "text",
+      "section": "2.3 Finite-Sum Optimization Without Convexity",
+      "page": 3,
+      "text": "There is also a line of work studying nonconvex finite-sum\noptimization, focusing on finding a weaker solution notion of\nstationary points or local minima. Allen-Zhu and Hazan[7], Lei et\nal.[29], Reddi et al.[41] extended SVRG to nonconvex optimization\nand achieved the SFO complexity ofO(n + n2/3ϵ−2)for finding\nϵ-stationary points. Later, Fang et al.[23], Zhou et al.[59]\nproposed SPIDER/Nested-SVRG that achieves an optimal SFO\ncomplexity ofO(n + n1/2ϵ−2)under both averaged smoothness [23, 56]\nand individual smoothness [40]. Agarwal et al.[3] proposed a\nfaster method that requires˜O(nϵ−3/2 + n3/4ϵ−7/4)stochastic\nHessian-vector-product oracles for finding anϵ-local minima under\nadditional second-order smoothness."
+    },
+    {
+      "bid": "b025",
+      "kind": "text",
+      "section": "2.3 Finite-Sum Optimization Without Convexity",
+      "page": 3,
+      "text": "The same technique also generalizes to stochastic second-order\nmethods for nonconvex optimization. Under the individual\nsmoothness, Zhou et al.[58] proposed the stochastic\nvariance-reduced cubic Newton (SVRC) method that achieves the SSO\ncomplexity of˜O(n + n4/5ϵ−3/2), Shen et al.[46], Zhou and Gu[57]\nused SPIDER-type recursive estimators to improve the complexity\ntoO(n + n3/4ϵ−3/2), which is optimal due to the recent lower\nbounds [22, 53]. In addition, Wu et al.[53] showed that the same\nupper and lower bound ofΘ( n + n3/4ϵ−3/2)also holds under the\naveraged smoothness assumption. Differing from their finding in\nnonconvex optimization, our work demonstrates a clear separation\nin the optimal SSO complexity for convex finite-sum optimization\nunder individual and averaged smoothness."
+    },
+    {
+      "bid": "b026",
+      "kind": "heading",
+      "section": "2.4 Optimization with Lazy Second-Order Oracles",
+      "page": 3,
+      "text": "2.4 Optimization with Lazy Second-Order Oracles"
+    },
+    {
+      "bid": "b027",
+      "kind": "text",
+      "section": "2.4 Optimization with Lazy Second-Order Oracles",
+      "page": 3,
+      "text": "Another line of work considers algorithms under a simpler setting\nthat uses full gradients and stochastic Hessians, where the\ngradient queries are not counted into the complexity. Wang et\nal.[50], Zhou et al. [58] proposed the lite stochastic\nvariance-reduced cubic (Lite-SVRC) method that achieve the\nstochastic Hessian oracle (SHO) complexity ofO(n + n2/3ϵ−3/2)for\nfinding ϵ-stationary points for nonconvex finite-sum\n1https://chatgpt.com/share/6acef320-0c3c-83ea-bafb-ac1554d1ea4e"
+    },
+    {
+      "bid": "b028",
+      "kind": "text",
+      "section": "2.4 Optimization with Lazy Second-Order Oracles",
+      "page": 4,
+      "text": "optimization. Doikov et al.[21] proposed the lazy Hessian\ntechnique that reuses Hessians everyn iterations, and showed an\nSHO complexity toO(n + n1/2ϵ−3/2). [1, 18] proposed improved\nmethods that achieve the O(n + n1/3ϵ−3/2)SHO complexity, which is\nalso recently shown to be tight for the nonconvex case in Wu et\nal. [52]. For the convex case that is more related to this paper,\nZhang et al.[55] recently proposed a method that achieves the SHO\ncomplexity of˜O(n+n 1/7ϵ−2/7)that nearly matches their lower\nbound."
+    },
+    {
+      "bid": "b029",
+      "kind": "heading",
+      "section": "3 Preliminaries",
+      "page": 4,
+      "text": "3 Preliminaries"
+    },
+    {
+      "bid": "b030",
+      "kind": "text",
+      "section": "3 Preliminaries",
+      "page": 4,
+      "text": "Notations.In this paper, we use ∥ · ∥to denote the Euclidean norm\nof a vector or the spectral norm of a matrix. We letv[j] be the\nj-th coordinate of a vectorv and let H[i,j] be the( i, j)-th\nelement of a matrixH."
+    },
+    {
+      "bid": "b031",
+      "kind": "text",
+      "section": "3 Preliminaries",
+      "page": 4,
+      "text": "We also use standard asymptotic notation, which denotesg = O(h)(or\nh = Ω(g)) if g(s) ≤ch (s)for some constant c >0and all s∈ S. We\nwriteh = Θ(g)if h = O(g)and h = Ω(g). The notation ˜O( · ), ˜Ω( ·\n), and ˜Θ(·)hide all logarithmic factors."
+    },
+    {
+      "bid": "b032",
+      "kind": "heading",
+      "section": "3.1 Main Assumptions",
+      "page": 4,
+      "text": "3.1 Main Assumptions"
+    },
+    {
+      "bid": "b033",
+      "kind": "text",
+      "section": "3.1 Main Assumptions",
+      "page": 4,
+      "text": "For Problem (1), we assume that each individual functionfi is\nconvex and has Lipschitz continuous Hessians, and their average\nhas a bounded minimizer."
+    },
+    {
+      "bid": "b034",
+      "kind": "text",
+      "section": "3.1 Main Assumptions",
+      "page": 4,
+      "text": "Assumption 3.1.We say{f i}ni=1 ∈ F(R, L, n)if for somed >0, these\nfunctions satisfy the following. (a) Each functionf i :R d →Ris\nconvex and hasL-Lipschitz continuous Hessians, i.e., ∥∇2fi(x)−\n∇2fi(y)∥ ≤L∥x−y∥,∀i∈[n],∀x,y∈R d. (b) The averagef= (1/n) Pni=1 fi\nhas at least one minimizerx∗ ∈arg min x∈Rd f(x)such that∥x ∗∥ ≤R."
+    },
+    {
+      "bid": "b035",
+      "kind": "text",
+      "section": "3.1 Main Assumptions",
+      "page": 4,
+      "text": "Very recently, Tsedenov and Kovalev[49] considered the complexity\nunder a more general setting under averaged convexity and\nsmoothness, which relaxes Assumption 3.1(a) to (a1) the averaged\nfunction f = (1 /n) Pni=1 fi is convex and allows each individual\nfunctionfi to be nonconvex (a2) the individual functions {fi}ni=1\nare second-order ¯L-averaged smooth,i.e.,(1 /n) Pni=1 ∥∇2fi(x) −\n∇2fi(y)∥2 ≤ ¯L2∥x−y∥ 2."
+    },
+    {
+      "bid": "b036",
+      "kind": "text",
+      "section": "3.1 Main Assumptions",
+      "page": 4,
+      "text": "The individual convexity and smoothness we consider are strictly\nstronger conditions. Nonetheless, they are standard and naturally\nsatisfied in many machine learning applications such as logistic\nregression or soft ℓ∞-regression [12, 21, 35]. It is clear that\nthe smoothness constants satisfy the following relationship."
+    },
+    {
+      "bid": "b037",
+      "kind": "text",
+      "section": "3.1 Main Assumptions",
+      "page": 4,
+      "text": "Proposition 3.1(Luo et al.[31, Proposition 1]).If each individual\nfunction fi has L-Lipschitz continuous Hessians, then{fi}ni=1 are\nalso second-orderL-averaged smooth. Conversely, if the individual\nfunctions{fi}ni=1 are second-order ¯L-averaged smooth, then eachfi\nhas √n ¯L-Lipschitz continuous Hessians. Equivalently, ¯L≤L≤ √n\n¯L,whenL <+∞.(4) The main goal of this work is to show a better\ncomplexity by leveraging the convexity of each individual function\nwhen assuming boundedLrather than ¯L."
+    },
+    {
+      "bid": "b038",
+      "kind": "heading",
+      "section": "3.2 Oracle Complexity",
+      "page": 4,
+      "text": "3.2 Oracle Complexity"
+    },
+    {
+      "bid": "b039",
+      "kind": "text",
+      "section": "3.2 Oracle Complexity",
+      "page": 4,
+      "text": "Under Assumption 3.1, we aim to find anϵ-solution of the averaged\nfunction, defined as follows."
+    },
+    {
+      "bid": "b040",
+      "kind": "text",
+      "section": "3.2 Oracle Complexity",
+      "page": 4,
+      "text": "Definition 3.1.We say ˆx∈R d is an ϵ-solution to Problem (1) if we\nhavef ( ˆx) −f ∗ ≤ϵ , where f ∗ = minx∈Rd f(x)is the optimal value\noff. In the well-studied setting of finite-sum first-order\noptimization [2, 51, 56], the oracle complexity is defined as the\nnumber of stochastic first-order oracle (SFO) calls required to\nfind anϵ-solution, where SFO is the mapping defined as(i,x ) 7→\n∇fi(x)that returns the gradient of an individual function given\nthe indexi and query point x. In this paper, we consider the\ncomplexity with access to the stronger stochastic second-order\noracle (SSO) [9, 22] that additionally returns the Hessian of the\nselected individual function."
+    },
+    {
+      "bid": "b041",
+      "kind": "text",
+      "section": "3.2 Oracle Complexity",
+      "page": 5,
+      "text": "Definition 3.2.The stochastic second-order oracleO is defined as\nthe mapping(i,x ) 7→ (∇fi(x),∇ 2fi(x)). This paper studies the\ncomplexity of the following zero-respecting periodic stochastic\nsecond-order algorithms, which assume that the algorithm\nperiodically queries a full-batch second-order oracle once everyn\niterations, and generates the next query on the support of\nprevious oracle calls."
+    },
+    {
+      "bid": "b042",
+      "kind": "text",
+      "section": "3.2 Oracle Complexity",
+      "page": 5,
+      "text": "Definition 3.3.Let the support of a vectorv and matrix H be\ndefined assupp(v) = {j|v [j] ̸= 0} and supp(H) ={j| ∃k, H[j,k] ̸=\n0orH [k,j] ̸= 0}, respectively. A zero-respecting periodic\nstochastic second-order algorithmAoperating onf= (1/n) Pni=1 fi\ngenerates sequence of iterates{xt}Tt=1 satisfies supp(xt)⊆ t[ s=1\nsupp(Os),∀t≥1;x 0 =0, where the support of an oracle responseOs is\nsupp(Os) := (Sn i=1 supp(∇fi(xs−1))∪supp(∇ 2fi(xs−1)) ,if(s−1)\nmodn= 0; supp(∇fIs (xs−1))∪supp(∇ 2fIs (xs−1)), I t\n∼Unif([n])otherwise."
+    },
+    {
+      "bid": "b043",
+      "kind": "text",
+      "section": "3.2 Oracle Complexity",
+      "page": 5,
+      "text": "The assumptions above are standard and contain a lot of practical\nalgorithms. The zero-respecting assumption supp(xt) ⊆ Sts=1\nsupp(Os)is usually satisfied by iterative optimization algorithms\n[13, 37]. The periodic assumption (querying full-batch oracles\nif(s− 1) modn = 0) is not only typically satisfied by\nvariance-reduced methods [23, 26, 49, 59], but also without loss\nof generality since the same lower bound up to constants holds for\nalgorithms that query the full-batch oracles at any iteration by a\nsimple reduction."
+    },
+    {
+      "bid": "b044",
+      "kind": "text",
+      "section": "3.2 Oracle Complexity",
+      "page": 5,
+      "text": "See,e.g., Zhang et al.[55, Lemma 3.3]. Finally, our algorithm\nclass is strictly larger than the linear-span algorithms with pure\nrandom indexes in Tsedenov and Kovalev [49]."
+    },
+    {
+      "bid": "b045",
+      "kind": "heading",
+      "section": "4 Lower Complexity Bound",
+      "page": 5,
+      "text": "4 Lower Complexity Bound"
+    },
+    {
+      "bid": "b046",
+      "kind": "text",
+      "section": "4 Lower Complexity Bound",
+      "page": 5,
+      "text": "The main starting point of this paper is that the tight lower\nbound ofΩ(n + n6/7( ¯L/ϵ)2/7)under ¯L-averaged smoothness in\nTsedenov and Kovalev[49] is weakened under individual smoothness\nin light of Proposition 3.1."
+    },
+    {
+      "bid": "b047",
+      "kind": "text",
+      "section": "4 Lower Complexity Bound",
+      "page": 5,
+      "text": "Briefly speaking, by observing that the individual smoothness of\ntheir constructed functions achieves equality with the right-hand\nside of equation 4,i.e.,¯L = L/√n, we can obtain the following\nlower bound after rescaling the functions to satisfy\ntheL-individual smoothness: Ω n+n 6/7 L√nϵ 2/7! = Ω n+n 5/7 Lϵ\n2/7! ."
+    },
+    {
+      "bid": "b048",
+      "kind": "text",
+      "section": "4 Lower Complexity Bound",
+      "page": 5,
+      "text": "Formally, fora = R/ √ 2K, λ = L/48, and c(j) = 1 + ((j− 1) modn ),\nwe construct each component of the hard instancefi :R 2K →Ras\nfi(x) =λ X 1≤j≤2K c(j)=i ψj(x), ψ 1(x) =|a−x [1]|3, ψ j(x) =|x\n[j−1] −x [j]|3 (j≥2),(5) Under Construction (5), the averaged\nfunction in is then the hard instance for full-batch second-order\noptimization [10] scaled by1 /n, that is, f (x) ≜ (1/n) Pni=1\nfi(x) = ( λ/n) P2Kj=1 ψj(x), which is a zero- chain [13] such that\nan iterative algorithm can only explore the new coordinates one by\none. The assignment of c(j)makes optimizing the finite-sum problem\nmuch harder forn >1since a random index It can only reveal the\nnext link with probability1/n, which significantly slows down the\nprogress. Using the terminology in Arjevani et al.[11], this\nconstruction is essentially a probability1/n-zero-chain, thus, its\nlast coordinates takeΩ(nK)iterations to activate with high\nprobability."
+    },
+    {
+      "bid": "b049",
+      "kind": "text",
+      "section": "4 Lower Complexity Bound",
+      "page": 5,
+      "text": "Lemma 4.1.For t≥n , let K = ⌈8T /n⌉. For any zero-respecting\nalgorithm in Definition 3.3, the algorithm’s outputx T satisfies(x\nT )[2K] = 0for its last coordinate with probability at least13/16."
+    },
+    {
+      "bid": "b050",
+      "kind": "text",
+      "section": "4 Lower Complexity Bound",
+      "page": 6,
+      "text": "For any vectorx∈R 2K whose last coordinate is zero, we can use\nJensen’s inequality to give a lower bound on the suboptimality gap\noffsimilar to the analysis in Arjevani et al. [10]."
+    },
+    {
+      "bid": "b051",
+      "kind": "text",
+      "section": "4 Lower Complexity Bound",
+      "page": 6,
+      "text": "Lemma 4.2.For any vectorx∈R 2K that satisfiesx [2K] = 0, we have\nf(x)−f ⋆ ≥ λa3 4nK 2 .(6) This lemma immediately gives the\nfollowing lower bound by substituting the parameter settings of\na=R/ √ 2Kandλ=L/48in our construction."
+    },
+    {
+      "bid": "b052",
+      "kind": "text",
+      "section": "4 Lower Complexity Bound",
+      "page": 6,
+      "text": "Theorem 4.1.For n≥ 1, L, R >0, and T≥n , set K = ⌈8T /n⌉. For any\nalgorithm in Definition 3.3, the hard instancef:R 2K →Rin equation\n5 satisfies Assumption 3.1 and the algorithm outputxT satisfies\nf(x T )−f ∗ ≥ LR348n(2K) 7/2 ,with probability13/16."
+    },
+    {
+      "bid": "b053",
+      "kind": "text",
+      "section": "4 Lower Complexity Bound",
+      "page": 6,
+      "text": "Consequently, the total iteration complexity to find anϵ-solution\nis at leastΩ n5/7(LR3/ϵ)2/7 . Note that an additionalΩ(n)trivially\nholds by randomly hiding a non-zero function in one of then\ncomponents. See,e.g., Woodworth and Srebro[51]. Therefore, the\nabove theorem implies the total lower bound ofΩ( n + n5/7ϵ−2/7)for\nzero-respecting stochastic second-order algorithms. We believe\nthat the same lower bound also holds for randomized algorithms by\nmodifying our construction to a robust zero-chain [11, 25], and\nleave a rigorous proof for future work."
+    },
+    {
+      "bid": "b054",
+      "kind": "heading",
+      "section": "5 Upper Complexity Bound",
+      "page": 6,
+      "text": "5 Upper Complexity Bound"
+    },
+    {
+      "bid": "b055",
+      "kind": "text",
+      "section": "5 Upper Complexity Bound",
+      "page": 6,
+      "text": "Very recently, Tsedenov and Kovalev[49] established the upper\nbound of˜O(n + n6/7ϵ−2/7)under averaged smoothness and convexity,\nwhich definitely apply to our setting. However, their result still\nhas a gap ofn1/7 compared to our lower bound in Theorem 4.1 under\nthe stronger individual smoothness and convexity. This section\ncloses this gap by proposing a new stochastic second-order\nalgorithm."
+    },
+    {
+      "bid": "b056",
+      "kind": "heading",
+      "section": "5.1 Second-Order Self-Bounding Inequality",
+      "page": 6,
+      "text": "5.1 Second-Order Self-Bounding Inequality"
+    },
+    {
+      "bid": "b057",
+      "kind": "text",
+      "section": "5.1 Second-Order Self-Bounding Inequality",
+      "page": 6,
+      "text": "Before proving our new upper bound, we first review the key\nself-bounding inequality for first-order variance- reduced methods\n[4, 26] and then establish an analogy for second-order methods.\nFor the first-order stochastic variance-reduced gradient (SVRG)\nestimator [4, 26] u(v; w) = ∇fi(v) − ∇fi(w) + ∇f (w)at query v\nusing a snapshotwand random sampled indexi∼Unif([n]), its\nsecond-order moment satisfies E∥u(v;w)∥ 2 ≤ 2n nX i=1 (∥∇fi(v)−\n∇fi(x∗)∥2 +∥∇f i(w)− ∇fi(x∗)∥2)≤4ℓ(D f (v,x ∗) +D f (w,x ∗)),\nwhere the last step uses the self-bounding inequality (2) of\n∥∇fi(x) − ∇fi(y)∥2 ≤ 2ℓDfi (x,y )under first-order ℓ-individual\nsmoothness and convexity, without which one can only obtain a\nlooser bound of 2ℓ2(∥v−x ∗∥2 +∥w−x ∗∥2)for the right-hand side\nusing theℓ-averaged smoothness."
+    },
+    {
+      "bid": "b058",
+      "kind": "text",
+      "section": "5.1 Second-Order Self-Bounding Inequality",
+      "page": 6,
+      "text": "For designing variance-reduced second-order methods [46, 49, 50,\n58], we typically require an upper bound of the stochastic Taylor\nresidual estimatorr(v; w) = ∇fi(v) − ∇fi(w) − ∇2fi(w)(v−w )with\ni∼Unif ([n])."
+    },
+    {
+      "bid": "b059",
+      "kind": "text",
+      "section": "5.1 Second-Order Self-Bounding Inequality",
+      "page": 6,
+      "text": "Tsedenov and Kovalev[49] bounds E∥r(v; w)∥2 ≤ ( ¯L2/4)∥v−w∥ 4\nunder second-order ¯L-averaged smoothness, which does not rely on\nindividual convexity. In this paper, we exploit the following\ntighter bound under the additional smoothness and convexity\nassumption on eachfi:"
+    },
+    {
+      "bid": "b060",
+      "kind": "text",
+      "section": "5.1 Second-Order Self-Bounding Inequality",
+      "page": 6,
+      "text": "Lemma 5.1.Iff:R d →Ris convex and hasL-Lipschitz continuous\nHessians, then, for allv,w∈R d, ∥∇f(v)− ∇f(w)− ∇2f(w)(v−w)∥ 2\n≤4L∥v−w∥D f (v,w).(7) This new second-order self-bounding\ninequality extends the textbook result of Nesterov[37, Theorem\n2.1.5] in (2) to second order. It bounds the Taylor residual\ndirectly by the local Bregman divergence Df (v,w ) := f (v) −f (w)\n− ⟨∇f(w),v−w⟩ rather than global Hessian Lipschitzness, utilizing\nthe convex geometry of each individual function."
+    },
+    {
+      "bid": "b061",
+      "kind": "text",
+      "section": "5.1 Second-Order Self-Bounding Inequality",
+      "page": 7,
+      "text": "Algorithm 1A-TLN(f,x 0, γ, T, S, K) 1:functionCubic-Proximal(f,x,\nγ, S, K) 2:SetH=L+ 2γ,z 0 =C H (x)andy 0 =C H (z0) 3:Set∆ 0 = 2 √\n2 3√γ ∥∇fx,γ(y0)∥3/2 4:repeat 5:fors= 0, . . . , S−1do 6:y s+1\n=TLN(f x,γ,y s,∆ s, H, γ, K,1/(4S))▷Implemented by Algorithm 2 7:∆\ns+1 = 3∆s/4 8:end for 9:Set ˆy=C H (yS) 10:until∥∇f x,γ( ˆy)∥\n≤(γ/32)∥ˆy−x∥ 2 11:return ˆy. 12:end function 13:v 0 =x 0, ¯x0 =x\n0,A 0 = 0 14:y 0 =Cubic-Proximal(f,x 0, γ, S, K) 15:Setλ ′0 =λ 0 =\n1/(γ∥y0 −x 0∥). 16:fort= 0,· · ·, T−1do▷Main procedure: optimal\nMonteiro-Svaiter acceleration 17:a ′t+1 =λ ′t(1 + p1 +\n4At/λ′t)/2,A ′t+1 =A t +a ′t+1, ¯xt = (Atxt +a ′t+1vt)/A′t+1\n18:ift >0then 19:y t =Cubic-Proximal(f, ¯xt, γ, S, K) 20:Setλ t =\n1/(γ∥yt − ¯xt∥). 21:end if 22:ifλ t ≥λ ′t then 23:a t+1 =a ′t+1,A\nt+1 =A ′t+1,x t+1 =y t,λ ′t+1 = 2λ′t 24:else 25:β t =λ t/λ′t,a t+1\n=β ta′t+1,A t+1 =A t +a t+1 26:x t+1 = ((1−β t)Atxt +β\ntA′t+1yt)/At+1,λ ′t+1 =λ ′t/2 27:end if 28:v t+1 =v t −a t+1∇f(y\nt) 29:end for 30:returnx T"
+    },
+    {
+      "bid": "b062",
+      "kind": "heading",
+      "section": "5.2 Reduction to Minimizing a Cubic Proximal Subproblem",
+      "page": 7,
+      "text": "5.2 Reduction to Minimizing a Cubic Proximal Subproblem"
+    },
+    {
+      "bid": "b063",
+      "kind": "text",
+      "section": "5.2 Reduction to Minimizing a Cubic Proximal Subproblem",
+      "page": 7,
+      "text": "The rest of this section focuses on designing an efficient\nvariance-reduced second-order method by leveraging"
+    },
+    {
+      "bid": "b064",
+      "kind": "text",
+      "section": "5.2 Reduction to Minimizing a Cubic Proximal Subproblem",
+      "page": 7,
+      "text": "Lemma 5.1. We first simplify the design of a completely new\nprocedure by reducing it to minimizing a simpler cubic proximal\nsubproblem. The main reduction we apply is recently proposed by\nZhang et al.[55] for proving near-optimal oracle complexity using\nlazy second-order oracles, which can be equivalently be\ninterpreted as the complexity using full gradient and stochastic\nHessians. Due to the similarity of our setting to theirs, we can\nreuse several of their techniques with least modifications."
+    },
+    {
+      "bid": "b065",
+      "kind": "text",
+      "section": "5.2 Reduction to Minimizing a Cubic Proximal Subproblem",
+      "page": 7,
+      "text": "Following [18, 55], we can apply the optimal Monteiro-Svaiter\nacceleration [14, 27, 34] to design a fast algorithm by catalyzing\n[24, 30] a stochastic sub-solver that solves a series of cubic\nproximal function fx,γ(y)≜f(y) + γ3 ∥y−x∥ 3,(8) where x∈R d is the\nproximal center andγ >0is the regularization. We restate the full\nprocedure of Zhang et al.[55] in Algorithm 1, where the main\nprocedure is exactly the optimal Monteiro-Svaiter (MS)\nacceleration by Carmon et al.[14] that works with a cubic proximal\noracle that for anyx∈R d returns y∈R d satisfying the MS condition\n[15, 33, 34] ∥∇fx,γ(y)∥ ≤(γ/32)∥y−x∥ 2, and the cubic proximal\nsubroutine follows the design in Zhang et al. [55] that reduces\nthe suboptimal gap offx,γ by a constant contraction factor using a\nsubroutine TLN that will be specified in Algorithm 2. Moreover, to\nrelax the MS condition to the following gap reduction condition\nfor theTLN subprocedure, we also apply a restart scheme in the\nmiddle and take"
+    },
+    {
+      "bid": "b066",
+      "kind": "text",
+      "section": "5.2 Reduction to Minimizing a Cubic Proximal Subproblem",
+      "page": 8,
+      "text": "several cubic regularized Newton(CRN) steps [37, 38] at the\nbeginning and the end: CH (z) =z+ argmin s∈Rd ⟨∇fx,γ(z),s⟩+ 12\ns⊤∇2fx,γ(z)s+ H3 ∥s∥3,(9) whereH:=L+ 2γis the Hessian Lipschitz\nconstant off x,γ according to [55, Lemma 4.3]."
+    },
+    {
+      "bid": "b067",
+      "kind": "text",
+      "section": "5.2 Reduction to Minimizing a Cubic Proximal Subproblem",
+      "page": 8,
+      "text": "The relaxed gap-reduction condition [18, 55] is now formally\nstated as follows. Although the previous algorithms using the same\nconditions have deterministic sub-solvers [18, 55], we can use the\nsame condition in our randomized sub-solver by repeatedly running\na high-probability sub-solver until the condition is satisfied."
+    },
+    {
+      "bid": "b068",
+      "kind": "text",
+      "section": "5.2 Reduction to Minimizing a Cubic Proximal Subproblem",
+      "page": 8,
+      "text": "Condition 5.1.Under Assumptions 3.1, for any∆s > 0and ys\nsatisfying fx,γ(ys) −f ∗x,γ ≤ ∆s, at least one trial\nofTLNsubroutine in Line 4 to Line 10 in Algorithm 1 satisfies\nfx,γ(ys+1)−f ∗x,γ ≤∆ s+1 ≜ 34 ∆s.(10) We call the final\nalgorithmA-TLN, and the components that are exactly consistent\nwith existing ones [55] are presented in Algorithm 1. If the above\ncondition is satisfied, then this procedure can achieve the\nfollowing complexity according to existing analysis."
+    },
+    {
+      "bid": "b069",
+      "kind": "text",
+      "section": "5.2 Reduction to Minimizing a Cubic Proximal Subproblem",
+      "page": 8,
+      "text": "Lemma 5.2(Zhang et al. [55, Lemma 4.1-4.4]).Under Assumptions 3.1,\nlet γ >0and κ := H/γ be the second-order condition number offx,γ.\n(1) If Condition 5.1 is satisfied for a trial, then this trial\nbreaks at Line 10. (2) If Condition 5.1 is always satisfied,\nAlgorithm 1 with the parameters T=O γR3 ϵ 2/7! , S=O(logκ)(11)\nreturns the outputxT ∈R d that satisfiesf(x T )−f ∗ ≤ϵ."
+    },
+    {
+      "bid": "b070",
+      "kind": "text",
+      "section": "5.2 Reduction to Minimizing a Cubic Proximal Subproblem",
+      "page": 8,
+      "text": "Using Lemma 5.2, we only need to focus on the design of a\nsubroutine that can solve the cubic proximal subproblem\nefficiently and fulfill Condition 5.1. However, the subproblem\ndoes not satisfy strong convexity, which typically facilitates the\ndesign of variance-reduced algorithms such as SVRG [26]. To\naddress this, we introduce a quadratic regularization term to make\nthe problem strongly convex. Meanwhile, to ensure equivalence with\nthe original problem, we further restrict the subproblem within a\nball."
+    },
+    {
+      "bid": "b071",
+      "kind": "text",
+      "section": "5.2 Reduction to Minimizing a Cubic Proximal Subproblem",
+      "page": 8,
+      "text": "Formally, for fixedx, γand s = 0without loss of generality, given\nan initializationy0 ∈R d satisfying fx,γ(y0) −f ∗x,γ ≤ ∆, we letρ\n= (6∆/γ)1/3, µ = ∆/(16ρ2)and define the following ball-constrained\nregularized surrogate subproblemg(y) =f x,γ(y) +µ∥y−y 0∥2/2by min\ny∈B ( g(y) := 1n nX i=1 gi(y) ) ,whereB:={y∈R d :∥y−y 0∥ ≤ρ}, andg\ni(y) :=f i(y) + γ3 ∥y−x∥ 3 + µ2 ∥y−y 0∥2. (12) The setting of the\nball radiusρ ensures thatB contains the minimizer tofx,γ, and the\nsetting of regularization parameter µ ensures that g is an\napproximation of the cubic proximal subproblemfx,γ in the\nfollowing sense:"
+    },
+    {
+      "bid": "b072",
+      "kind": "text",
+      "section": "5.2 Reduction to Minimizing a Cubic Proximal Subproblem",
+      "page": 8,
+      "text": "Lemma 5.3.Under Assumption 3.1, the surrogate functiong:B\n→Rdefined in equation 12 satisfies fx,γ(y)−f ∗x,γ ≤g(y)−g ∗ + ∆32\n,y∈ B. Consequently, to find a pointy that satisfies Condition 5.1\nwithfx,γ(y) −f ∗x,γ ≤ ∆/2, it suffices to find y∈ Bwith g(y) −g ∗\n≤ 15∆/32. In the upcoming subsection, we propose a novel\nsub-solver in Algorithm 2 that can achieve this goal by leveraging\nLemma 5.1."
+    },
+    {
+      "bid": "b073",
+      "kind": "text",
+      "section": "5.2 Reduction to Minimizing a Cubic Proximal Subproblem",
+      "page": 9,
+      "text": "Algorithm 2TLN(f x,γ,y 0,∆, H, γ, K, δ) 1:Setρ,B, µ, gi as in\nequation 12. 2:Setη= (32Hρ) −1 andJ=⌈log 2(2n/δ)⌉. 3:forj= 0, . .\n. , J−1do 4:z 0 =w 0 =y j 5:fork= 0,· · ·, K−1do 6:v k = arg\nminv∈B n 1 2η ∥v−z k∥2 +⟨∇g(w k),v−w k⟩+ (v−w k)⊤∇2g(wk)(v−w k)o\n7:Samplei k ∼Unif([n])and setr k =∇g ik (vk)− ∇gik (wk)− ∇2gik\n(wk)(vk −w k). 8:z k+1 =v k −2ηr k 9:if(k+ 1) modn= 0then\n10:Samplew k+1 uniformly from{v k−n+1, . . . ,vk} 11:else 12:w k+1\n=w k 13:end if 14:end for 15:Sampley j+1 uniformly from{v 0,v 1,·\n· ·,vK−1 } 16:end for 17:returny J."
+    },
+    {
+      "bid": "b074",
+      "kind": "heading",
+      "section": "5.3 A Taylor-corrected Lazy Newton Sub-solver",
+      "page": 9,
+      "text": "5.3 A Taylor-corrected Lazy Newton Sub-solver"
+    },
+    {
+      "bid": "b075",
+      "kind": "text",
+      "section": "5.3 A Taylor-corrected Lazy Newton Sub-solver",
+      "page": 9,
+      "text": "We now propose our Taylor-corrected Lazy Newton (TLN) sub-solver\nin Algorithm 2 to minimize the surrogate function (12). Following\nthe standard paradigm for variance-reduced methods [20, 26, 42,\n44, 49], the algorithm maintains a snapshotwk that is updated\neveryn iterations. The full gradient and Hessian oracles are only\nevaluated at the snapshot, and the other iterations simply take a\ntrust-region Newton step by reusing the information of∇g(wk)and∇\n2g(wk)from the snapshot: vk = arg min v∈B 1 2η ∥v−z k∥2 +⟨∇g(w\nk),v−w k⟩+ (v−w k)⊤∇2g(wk)(v−w k) ,(13) where the trust region\ncorresponds to the ball defined in equation 12. Such an update\nformula is very similar to the lazy Hessian updates [21, 55], but\nto further save computation, even the gradient directly reuses the\none from the snapshot. However, the lazy update in equation 13 may\nnot converge due to the inexactness in both the gradients and\nHessians. To guide the sub-solver towards the minimizer ofg, our\nTLN sub-solver takes an additional correction stepzk+1 =v k −2ηr\nk, wherer k is a stochastic Taylor remainder estimator: rk =∇g ik\n(vk)− ∇gik (wk)− ∇2gik (wk)(vk −w k).(14) Next, by using this\nsecond-order self-bounding inequality established in Lemma 5.1,\nthe correction step cancels the error from delayed gradients in\nequation 13 and eventually forms a convergent sub-solver. We\nemphasize that this crucial error cancellation relies the\nindividual smoothness and convexity, and here is how our main\nresult improves over Tsedenov and Kovalev[49]. To give a formal\nconvergence analysis, we choose the stepsize asη= (32Hρ) −1 and\ndefine the Lyapunov function by: Φ(z,w) = 12 ∥z− ˜y∥2 +ηnD g(\n˜y,w),where ˜y= arg miny∈B g(y).(15) We can show thatΦ(zk,w\nk)decreases for each step. Then, after telescoping over the\niterations in the epochs, we can obtain the following result."
+    },
+    {
+      "bid": "b076",
+      "kind": "text",
+      "section": "5.3 A Taylor-corrected Lazy Newton Sub-solver",
+      "page": 9,
+      "text": "Lemma 5.4.Under Assumption 3.1, for anys∈ {0, 1,· · ·, K/n−1}, the\ntwo consecutive snapshots of the inner loop of Algorithm 2\nsatisfies the following descent property: E Φ(zsn,w sn)−Φ(z\n(s+1)n,w (s+1)n) ≥η (s+1)n−1X k=sn E g(vk)−g( ˜y) +D g( ˜y,v k) ."
+    },
+    {
+      "bid": "b077",
+      "kind": "text",
+      "section": "5.3 A Taylor-corrected Lazy Newton Sub-solver",
+      "page": 10,
+      "text": "Next, by the strong convexity ofg, by restarting the above updates\neveryK iterations at yj+1 sampled uniformly from {v0,· · ·,vK−1 },\nthe potentialΦ(yj,y j)contracts by a factor each time the\nalgorithm restarts."
+    },
+    {
+      "bid": "b078",
+      "kind": "text",
+      "section": "5.3 A Taylor-corrected Lazy Newton Sub-solver",
+      "page": 10,
+      "text": "Corollary 5.1.Under Assumption 3.1, for any j∈ {0,· · ·, J−1},\neach time the outer of Algorithm 2 restarts with a newyj+1, the\nLyapunov function contracts by a factor as follows: EΦ(yj+1,y\nj+1)≤ n+ 1/(ηµ)K Φ(yj,y j)."
+    },
+    {
+      "bid": "b079",
+      "kind": "text",
+      "section": "5.3 A Taylor-corrected Lazy Newton Sub-solver",
+      "page": 10,
+      "text": "Then, by comparingΦwith both the left- and right-hand sides in\nCondition 5.1, we can obtain the complexity of the TLN sub-solver\nto let Line 10 in the Cubic-Proximal function of Algorithm 1 break\nafter appropriately choosing the parameters."
+    },
+    {
+      "bid": "b080",
+      "kind": "text",
+      "section": "5.3 A Taylor-corrected Lazy Newton Sub-solver",
+      "page": 10,
+      "text": "Lemma 5.5.Let ρ = (6∆ /γ)1/3 and µ = ∆ /(16ρ2)in the surrogate\nfunction of equation 12. For an initialization y0 ∈R d satisfying\nfx,γ(y0) −f ∗x,γ ≤ ∆, choosing TLN with parameters K = O(n + κ)as\nthe sub-solver in the Cubic-Proximal function of Algorithm 1\nreturns an output that satisfies the condition in Line 10,\ni.e.,∥∇fx,γ( ˆy)∥ ≤(γ/32)∥ˆy−x∥ 2 in the expected number of SSO\ncalls bounded by O((n+κ) logκlog(nlogκ)),(16) whereκ:=H/γis the\nsecond-order condition number of the cubic proximal\nsubproblemfx,γ(y)."
+    },
+    {
+      "bid": "b081",
+      "kind": "heading",
+      "section": "5.4 Main Theorem",
+      "page": 10,
+      "text": "5.4 Main Theorem"
+    },
+    {
+      "bid": "b082",
+      "kind": "text",
+      "section": "5.4 Main Theorem",
+      "page": 10,
+      "text": "Now, we can prove our main theorem for the complexity of the\nproposed A-TLN method in Algorithm 1 by combining the outer loop\nguarantee in Lemma 5.2 and the inner loop complexity in Lemma 5.5.\nThe optimal choice of the cubic regularization parameter isγ =\nL/n, which makesκ = n + 2and each cubic proximal call in Algorithm\n1 costs ˜O(n)in expectation. Finally, we obtain the complexity of\nA-TLN as follows."
+    },
+    {
+      "bid": "b083",
+      "kind": "text",
+      "section": "5.4 Main Theorem",
+      "page": 10,
+      "text": "Theorem 5.1.Under Assumption 3.1, initialize at x0 =0, run\nAlgorithm 1 and Algorithm 2 as the subroutine with the parameters\nγ= Ln , T=O γR3 ϵ 2/7! , S=O(logκ), K=O(n+κ).(17) The method\nterminates with probability one, returns anϵ-solution xT ∈R d that\nsatisfies f (xT ) −f ∗ ≤ϵ , and the expected number of SSO calls\nis bounded by O n+n 5/7 LR3 ϵ 2/7! log2 n ! .(18) By comparing the\nresult with the lower bound in Theorem 4.1, we can conclude that\nthe complexity of our proposed A-TLN method is optimal up to only\na multiplicative logarithmic factor oflog2 n. We leave the\ndevelopment of optimal methods to future work."
+    },
+    {
+      "bid": "b084",
+      "kind": "heading",
+      "section": "6 Conclusion",
+      "page": 10,
+      "text": "6 Conclusion"
+    },
+    {
+      "bid": "b085",
+      "kind": "text",
+      "section": "6 Conclusion",
+      "page": 10,
+      "text": "In this paper, we resolve the optimal stochastic second-order\noracle complexity for convex finite-sum optimization under\nindividual smoothness and convexity. We prove a zero-respecting\nlower bound of Ω(n + n5/7ϵ−2/7)and a nearly matching upper bound\nof ˜O(n + n5/7ϵ−2/7)using a novel A-TLN method."
+    },
+    {
+      "bid": "b086",
+      "kind": "text",
+      "section": "6 Conclusion",
+      "page": 10,
+      "text": "Our upper bound strictly improves the˜O(n + n6/7ϵ−2/7)upper bound\nachieved by the recently proposed optimal stochastic Newton method\nin [49] under averaged smoothness and convexity. Our results thus\nshow a clear separation for these two function classes. Moreover,\nour new upper bound relies on a new second-order self-bounding\ninequality, which is of independent interest."
+    },
+    {
+      "bid": "b087",
+      "kind": "heading",
+      "section": "References",
+      "page": 11,
+      "text": "References"
+    },
+    {
+      "bid": "b088",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[1] Deeksha Adil, Brian Bullins, Aaron Sidford, and Chenyi Zhang.\nBalancing gradient and hessian queries in non-convex optimization.\nInNeurIPS, 2025."
+    },
+    {
+      "bid": "b089",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[2] Alekh Agarwal and Leon Bottou. A lower bound for the\noptimization of finite sums. InICML, 2015."
+    },
+    {
+      "bid": "b090",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[3] Naman Agarwal, Zeyuan Allen-Zhu, Brian Bullins, Elad Hazan,\nand Tengyu Ma. Finding approximate local minima faster than\ngradient descent. InSTOC, 2017."
+    },
+    {
+      "bid": "b091",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[4] Zeyuan Allen-Zhu. Katyusha: The first direct acceleration of\nstochastic gradient methods.Journal of Machine Learning Research,\n2018."
+    },
+    {
+      "bid": "b092",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[5] Zeyuan Allen-Zhu. Katyusha X: Simple momentum method for\nstochastic sum-of-nonconvex optimization. InICML, 2018."
+    },
+    {
+      "bid": "b093",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[6] Zeyuan Allen-Zhu and Elad Hazan. Optimal black-box reductions\nbetween optimization objectives. In NeurIPS, 2016."
+    },
+    {
+      "bid": "b094",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[7] Zeyuan Allen-Zhu and Elad Hazan. Variance reduction for faster\nnon-convex optimization. InICML, 2016."
+    },
+    {
+      "bid": "b095",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[8] Zeyuan Allen-Zhu and Yang Yuan. Improved SVRG for\nnon-strongly-convex or sum-of-non-convex objectives. InICML, 2016."
+    },
+    {
+      "bid": "b096",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[9] Yossi Arjevani and Ohad Shamir. Oracle complexity of\nsecond-order methods for finite-sum problems. InICML, 2017."
+    },
+    {
+      "bid": "b097",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[10] Yossi Arjevani, Ohad Shamir, and Ron Shiff. Oracle complexity\nof second-order methods for smooth convex\noptimization.Mathematical Programming, 2019."
+    },
+    {
+      "bid": "b098",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[11] Yossi Arjevani, Yair Carmon, John C Duchi, Dylan J. Foster,\nNathan Srebro, and Blake Woodworth. Lower bounds for non-convex\nstochastic optimization: Y. arjevani et al.Mathematical\nProgramming, 199 (1):165–214, 2023."
+    },
+    {
+      "bid": "b099",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[12] Brian Bullins. Highly smooth minimization of non-smooth\nproblems. InCOLT, 2020."
+    },
+    {
+      "bid": "b100",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[13] Yair Carmon, John C. Duchi, Oliver Hinder, and Aaron Sidford.\nLower bounds for finding stationary points I.Mathematical\nProgramming, 2020."
+    },
+    {
+      "bid": "b101",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[14] Yair Carmon, Danielle Hausler, Arun Jambulapati, Yujia Jin,\nand Aaron Sidford. Optimal and adaptive Monteiro-Svaiter\nacceleration. InNeurIPS, 2022."
+    },
+    {
+      "bid": "b102",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[15] Yair Carmon, Arun Jambulapati, Yujia Jin, and Aaron Sidford.\nRECAPP: Crafting a more efficient catalyst for convex\noptimization. InICML, 2022."
+    },
+    {
+      "bid": "b103",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[16] El Mahdi Chayti, Nikita Doikov, and Martin Jaggi. Unified\nconvergence theory of stochastic and variance-reduced cubic newton\nmethods.TMLR, 2024."
+    },
+    {
+      "bid": "b104",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[17] Lesi Chen, Chengchang Liu, and Jingzhao Zhang. Second-order\nmin-max optimization with lazy Hessians. InICLR, 2025."
+    },
+    {
+      "bid": "b105",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[18] Lesi Chen, Chengchang Liu, Luo Luo, and Jingzhao Zhang.\nFaster newton methods for convex and nonconvex optimization in\ngradient complexity. InCOLT, 2026."
+    },
+    {
+      "bid": "b106",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[19] Aaron Defazio and Justin Domke. Finito: A faster, permutable\nincremental gradient method for big data problems. InICML, 2014."
+    },
+    {
+      "bid": "b107",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[20] Aaron Defazio, Francis Bach, and Simon Lacoste-Julien. SAGA:\nA fast incremental gradient method with support for non-strongly\nconvex composite objectives. InNeurIPS, 2014."
+    },
+    {
+      "bid": "b108",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[21] Nikita Doikov, Martin Jaggi, et al. Second-order optimization\nwith lazy hessians. InICML, 2023."
+    },
+    {
+      "bid": "b109",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[22] Nicolas Emmenegger, Rasmus Kyng, and Ahad N. Zehmakan. On the\noracle complexity of higher-order smooth non-convex finite-sum\noptimization. InAISTATS, 2022."
+    },
+    {
+      "bid": "b110",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[23] Cong Fang, Chris Junchi Li, Zhouchen Lin, and Tong Zhang.\nSPIDER: Near-optimal non-convex optimization via stochastic\npath-integrated differential estimator. InNeurIPS, 2018."
+    },
+    {
+      "bid": "b111",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[24] Roy Frostig, Rong Ge, Sham Kakade, and Aaron Sidford.\nUn-regularizing: approximate proximal point and faster stochastic\nalgorithms for empirical risk minimization. InICML, 2015."
+    },
+    {
+      "bid": "b112",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[25] Ankit Garg, Robin Kothari, Praneeth Netrapalli, and Suhail\nSherif. Near-optimal lower bounds for convex optimization for all\norders of smoothness. InNeurIPS, 2021."
+    },
+    {
+      "bid": "b113",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[26] Rie Johnson and Tong Zhang. Accelerating stochastic gradient\ndescent using predictive variance reduction. InNeurIPS, 2013."
+    },
+    {
+      "bid": "b114",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[27] Dmitry Kovalev and Alexander Gasnikov. The first optimal\nacceleration of high-order methods in smooth convex optimization.\nInNeurIPS, 2022."
+    },
+    {
+      "bid": "b115",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[28] Guanghui Lan, Zhize Li, and Yi Zhou. A unified\nvariance-reduced accelerated gradient method for convex\noptimization. InNeurIPS, 2019."
+    },
+    {
+      "bid": "b116",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[29] Lihua Lei, Cheng Ju, Jianbo Chen, and Michael I. Jordan.\nNon-convex finite-sum optimization via SCSG methods. InNeurIPS,\n2017."
+    },
+    {
+      "bid": "b117",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[30] Hongzhou Lin, Julien Mairal, and Zaid Harchaoui. Catalyst\nacceleration for first-order convex optimiza- tion: from theory to\npractice.Journal of Machine Learning Research, 2018."
+    },
+    {
+      "bid": "b118",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[31] Luo Luo, Yunyan Bai, Lesi Chen, Yuxing Liu, and Haishan Ye.\nOn the complexity of decentralized smooth nonconvex finite-sum\noptimization.arXiv preprint arXiv:2210.13931, 2022."
+    },
+    {
+      "bid": "b119",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[32] Julien Mairal. Incremental majorization-minimization\noptimization with application to large-scale machine learning.SIAM\nJournal on Optimization, 2015."
+    },
+    {
+      "bid": "b120",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[33] Renato D.C. Monteiro and B. F. Svaiter. Iteration-complexity\nof a Newton proximal extragradient method for monotone variational\ninequalities and inclusion problems.SIAM Journal on Optimization,\n22(3):914–935, 2012."
+    },
+    {
+      "bid": "b121",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[34] Renato DC Monteiro and Benar Fux Svaiter. An accelerated\nhybrid proximal extragradient method for convex optimization and\nits implications to second-order methods.SIAM Journal on\nOptimization, 2013."
+    },
+    {
+      "bid": "b122",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[35] Yu Nesterov. Smooth minimization of non-smooth\nfunctions.Mathematical programming, 103(1):127–152, 2005."
+    },
+    {
+      "bid": "b123",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[36] Yurii Nesterov. Accelerating the cubic regularization of\nnewton’s method on convex problems.Math. Program., 112(1):159–181,\n2008."
+    },
+    {
+      "bid": "b124",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[37] Yurii Nesterov. Lectures on convex optimization. 137, 2018."
+    },
+    {
+      "bid": "b125",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[38] Yurii Nesterov and Boris T. Polyak. Cubic regularization of\nnewton method and its global performance. Mathematical\nprogramming, 2006."
+    },
+    {
+      "bid": "b126",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[39] Lam M. Nguyen, Jie Liu, Katya Scheinberg, and Martin Takáč.\nSARAH: A novel method for machine learning problems using\nstochastic recursive gradient. InICML, 2017."
+    },
+    {
+      "bid": "b127",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[40] Yuxing Peng, Zhiqing Tang, and Weijia Jia. Dense weak hiding:\nClosing complexity gaps in nonconvex and pl finite-sum\noptimization under individual smoothness.arXiv preprint\narXiv:2609.00045, 2026."
+    },
+    {
+      "bid": "b128",
+      "kind": "text",
+      "section": "References",
+      "page": 12,
+      "text": "[41] Sashank J. Reddi, Ahmed Hefny, Suvrit Sra, Barnabas Poczos,\nand Alex Smola. Stochastic variance reduction for nonconvex\noptimization. InICML, 2016."
+    },
+    {
+      "bid": "b129",
+      "kind": "text",
+      "section": "References",
+      "page": 13,
+      "text": "[42] Nicolas Roux, Mark Schmidt, and Francis Bach. A stochastic\ngradient method with an exponential convergence rate for finite\ntraining sets. InNeurIPS, 2012."
+    },
+    {
+      "bid": "b130",
+      "kind": "text",
+      "section": "References",
+      "page": 13,
+      "text": "[43] Yousef Saad.Numerical methods for large eigenvalue problems:\nrevised edition. SIAM, 2011."
+    },
+    {
+      "bid": "b131",
+      "kind": "text",
+      "section": "References",
+      "page": 13,
+      "text": "[44] Shai Shalev-Shwartz. SDCA without duality, regularization,\nand individual convexity. InICML, 2016."
+    },
+    {
+      "bid": "b132",
+      "kind": "text",
+      "section": "References",
+      "page": 13,
+      "text": "[45] Shai Shalev-Shwartz and Tong Zhang. Accelerated proximal\nstochastic dual coordinate ascent for regularized loss\nminimization. InICML, 2014."
+    },
+    {
+      "bid": "b133",
+      "kind": "text",
+      "section": "References",
+      "page": 13,
+      "text": "[46] Zebang Shen, Pan Zhou, Cong Fang, and Alejandro Ribeiro. A\nstochastic trust region method for non-convex minimization.arXiv\npreprint arXiv:1903.01540, 2019."
+    },
+    {
+      "bid": "b134",
+      "kind": "text",
+      "section": "References",
+      "page": 13,
+      "text": "[47] Chaobing Song, Yong Jiang, and Yi Ma. Variance reduction via\naccelerated dual averaging for finite-sum optimization. InNeurIPS,\n2020."
+    },
+    {
+      "bid": "b135",
+      "kind": "text",
+      "section": "References",
+      "page": 13,
+      "text": "[48] Sergios Theodoridis and Konstantinos Koutroumbas.Pattern\nrecognition. Elsevier, 2006."
+    },
+    {
+      "bid": "b136",
+      "kind": "text",
+      "section": "References",
+      "page": 13,
+      "text": "[49] Artem Tsedenov and Dmitry Kovalev. An optimal second-order\nalgorithm for finite-sum optimization under average smoothness and\nconvexity.arXiv preprint arXiv:2610.10495, 2026."
+    },
+    {
+      "bid": "b137",
+      "kind": "text",
+      "section": "References",
+      "page": 13,
+      "text": "[50] Zhe Wang, Yi Zhou, Yingbin Liang, and Guanghui Lan.\nStochastic variance-reduced cubic regularization for nonconvex\noptimization. InAISTATS, 2019."
+    },
+    {
+      "bid": "b138",
+      "kind": "text",
+      "section": "References",
+      "page": 13,
+      "text": "[51] Blake E. Woodworth and Nati Srebro. Tight complexity bounds\nfor optimizing composite objectives. In NeurIPS, 2016."
+    },
+    {
+      "bid": "b139",
+      "kind": "text",
+      "section": "References",
+      "page": 13,
+      "text": "[52] Wendao Wu, Haihan Zhang, Chenheng Zhang, Yanyi Li, Chunyuan\nZheng, Cong Fang, Haoxuan Li, and Zhouchen Lin. Gradient-hessian\nquery tradeoffs: Matching lower bounds in logarithmic dimension.\narXiv preprint arXiv:2610.22208, 2026."
+    },
+    {
+      "bid": "b140",
+      "kind": "text",
+      "section": "References",
+      "page": 13,
+      "text": "[53] Wendao Wu, Haihan Zhang, Chenheng Zhang, Yanyi Li, Chunyuan\nZheng, Cong Fang, Haoxuan Li, and Zhouchen Lin. Matching upper and\nlower bounds for higher-order nonconvex finite-sum optimization.\narXiv preprint arXiv:2609.28202, 2026."
+    },
+    {
+      "bid": "b141",
+      "kind": "text",
+      "section": "References",
+      "page": 13,
+      "text": "[54] Lin Xiao and Tong Zhang. A proximal stochastic gradient\nmethod with progressive variance reduction. SIAM Journal on\nOptimization, 2014."
+    },
+    {
+      "bid": "b142",
+      "kind": "text",
+      "section": "References",
+      "page": 13,
+      "text": "[55] Xinliang Zhang, Lesi Chen, Chengchang Liu, and Jingzhao\nZhang. Near-optimal convex optimization with lazy second-order\noracles.arXiv preprint arXiv:2610.03222, 2026."
+    },
+    {
+      "bid": "b143",
+      "kind": "text",
+      "section": "References",
+      "page": 13,
+      "text": "[56] Dongruo Zhou and Quanquan Gu. Lower bounds for smooth\nnonconvex finite-sum optimization. In ICML, 2019."
+    },
+    {
+      "bid": "b144",
+      "kind": "text",
+      "section": "References",
+      "page": 13,
+      "text": "[57] Dongruo Zhou and Quanquan Gu. Dimension-free complexity\nbounds for high-order nonconvex finite-sum optimization. InICML,\n2022."
+    },
+    {
+      "bid": "b145",
+      "kind": "text",
+      "section": "References",
+      "page": 13,
+      "text": "[58] Dongruo Zhou, Pan Xu, and Quanquan Gu. Stochastic\nvariance-reduced cubic regularization methods. Journal of Machine\nLearning Research, 2019."
+    },
+    {
+      "bid": "b146",
+      "kind": "text",
+      "section": "References",
+      "page": 13,
+      "text": "[59] Dongruo Zhou, Pan Xu, and Quanquan Gu. Stochastic nested\nvariance reduction for nonconvex optimization.Journal of Machine\nLearning Research, 2020."
+    },
+    {
+      "bid": "b147",
+      "kind": "heading",
+      "section": "A Missing Proofs of the Lower Bound",
+      "page": 14,
+      "text": "A Missing Proofs of the Lower Bound"
+    },
+    {
+      "bid": "b148",
+      "kind": "heading",
+      "section": "A.1 Proof of Lemma 4.1",
+      "page": 14,
+      "text": "A.1 Proof of Lemma 4.1"
+    },
+    {
+      "bid": "b149",
+      "kind": "text",
+      "section": "A.1 Proof of Lemma 4.1",
+      "page": 14,
+      "text": "Proof.Fork= 0, . . . ,2K, define the truncated chain f (k)(x) = λn\n |a−x [1]|3 + kX j=2 |x[j−1] −x [j]|3 +|x [k]|3   , with f\n(0)(x) = λa3/n, and letf (k)i denote the corresponding component\ntruncations. Define the number of revealed coordinatesN t\nrecursively asN 0 = 0and, fort≥1: Nt =    Nt−1, N t−1 = 2K;\nNt−1 + 1, N t−1 ̸= 2Kand(t−1) modn= 0; Nt−1 +1{I t =c(N t−1 + 1)},\nN t−1 ̸= 2Kand(t−1) modn̸= 0."
+    },
+    {
+      "bid": "b150",
+      "kind": "text",
+      "section": "A.1 Proof of Lemma 4.1",
+      "page": 14,
+      "text": "By Definition 3.3, any zero-respecting algorithm\nsatisfiessupp(xt−1) ⊆ St−1s=1 supp(Os). Because only the first Nt\ncoordinates have been activated and revealed by the oracle up to\ntimet, all thej-th coordinates of xt−1 are strictly zero forj >\nNt−1. Thus, the second-order oracle response offi at xt−1\ncoincides with the one given by the truncated functionf(Nt)i ,\nwhich means that thej-th coordinate ofxt is zero whenj > Nt."
+    },
+    {
+      "bid": "b151",
+      "kind": "text",
+      "section": "A.1 Proof of Lemma 4.1",
+      "page": 14,
+      "text": "Finally, each snapshot increasesNt by at most 1, while\nnon-snapshot steps increaseNt by 1 with probability at most1/n.\nTaking expectations yieldsEN T ≤3T /n. By Markov’s inequality\nwithK=⌈8T /n⌉, P(NT ≥2K)≤ ENT2K ≤ 316 ."
+    },
+    {
+      "bid": "b152",
+      "kind": "text",
+      "section": "A.1 Proof of Lemma 4.1",
+      "page": 14,
+      "text": "On the complementary event (NT < 2K), the last coordinate ofxT\nremains zero, completing the proof."
+    },
+    {
+      "bid": "b153",
+      "kind": "heading",
+      "section": "A.2 Proof of Lemma 4.2",
+      "page": 14,
+      "text": "A.2 Proof of Lemma 4.2"
+    },
+    {
+      "bid": "b154",
+      "kind": "text",
+      "section": "A.2 Proof of Lemma 4.2",
+      "page": 14,
+      "text": "Proof.For any vectorx∈R 2K that satisfiesx [2K] = 0, we havef(x)\n=f (2K−1) (x), which means f(x) = λn  |a−x [1]|3 + 2K−1X j=2\n|x[j−1] −x [j]|3 +|x [2K−1] |3   ≥ λa3 4nK 2 ,\nwherethelaststepusesJensen’sinequalityandtheobservationthatthe2 K\nterms a−x[1], x[1]−x[2], . . . , x[2K−1] sum to a. Finally, from\nthe form of functionf in equation 5, we havef ∗ = 0, obtained atx⋆\n= a P2Kj=1 ej, wheree j denote thej-th standard canonical basis\nvector inR2K."
+    },
+    {
+      "bid": "b155",
+      "kind": "heading",
+      "section": "A.3 Proof of Theorem 4.1",
+      "page": 14,
+      "text": "A.3 Proof of Theorem 4.1"
+    },
+    {
+      "bid": "b156",
+      "kind": "text",
+      "section": "A.3 Proof of Theorem 4.1",
+      "page": 14,
+      "text": "Proof.LetB∈R 2K×2K andD(x)∈R 2K×2K be the matrix defined by B= \n −1 0 0· · ·0 0 1−1 0· · ·0 0 0 1−1· · ·0 0 ... ... ... ...\n... ... 0 0 0· · ·1−1   ,D(x) =   |a−x [1]|0· · ·0 0|x\n[1] −x [2]| · · ·0 ... ... ... ... 0 0· · · |x [2K−1] −x [2K] | \n ."
+    },
+    {
+      "bid": "b157",
+      "kind": "text",
+      "section": "A.3 Proof of Theorem 4.1",
+      "page": 14,
+      "text": "Then the Hessian of the function f in equation 5 satisfies ∇2f (x)\n= 6λn B⊤D(x)B. Moreover, denote Ji = {j∈ [2K] : c(j) = i} as the\nindex set assigned to componentfi and let Bi be the submatrix\nconsist of the rows ofB indexed by Ji and Di(x)be its principal\nsubmatrix indexed byJi, respectively. The Hessian"
+    },
+    {
+      "bid": "b158",
+      "kind": "text",
+      "section": "A.3 Proof of Theorem 4.1",
+      "page": 15,
+      "text": "of each component functionfi satisfies ∇2fi(x) = 6λB⊤i Di(x)Bi.\nSince ∥Bi∥ ≤ ∥B∥ ≤2and every row ofB i has norm at most √ 2,\nsettingλ=L/48gives ∇2fi(x)− ∇2fi(y) ≤6λ∥B i∥2 ∥Di(x)−D i(y)∥\n≤24√2λ∥x−y∥ ≤L∥x−y∥, which means that each component functionfi\nhas L-Lipschitz continuous Hessians. Since f achieves its minimum\nat x∗ = a P2Kj=1 ej, we havef ∗ = 0and ∥x∗∥ = R when a = R/√2K.\nTherefore, the hard instance satisfies Assumption 3.1 under our\nparameter setting. By Lemma 4.1, we have(xT )[2K] holds with\nprobability at least13/16. On this event, Lemma 4.2 yields the\nclaimed lower bound: f(x T )−f ∗ ≥ λa34nK 2 = LR348n(2K) 7/2 ."
+    },
+    {
+      "bid": "b159",
+      "kind": "heading",
+      "section": "B Missing Proofs of the Upper Bound",
+      "page": 15,
+      "text": "B Missing Proofs of the Upper Bound"
+    },
+    {
+      "bid": "b160",
+      "kind": "text",
+      "section": "B Missing Proofs of the Upper Bound",
+      "page": 15,
+      "text": "Before formally proving the lemmas in the main text, we first\nrecall several useful lemmas. The first one summarizes several\nimportant properties of the cubic proximal functions from [18, 37,\n55]."
+    },
+    {
+      "bid": "b161",
+      "kind": "text",
+      "section": "B Missing Proofs of the Upper Bound",
+      "page": 15,
+      "text": "Lemma B.1(Zhang et al.[55, Lemma 4.2]).Under Assumptions 3.1, the\nfunction fx,γ(y)defined in Eq. (8) satisfies: 1.f x,γ(y)has(L+\n2γ)-Lipschitz continuous Hessians. 2. For anyy∈R d andy ∗x,γ = arg\nminy∈Rd fx,γ(y), we have ∥∇fx,γ(y)∥3/2 ≥ 32 r γ2 (fx,γ(y)−f ∗x,γ)≥\n12 γ2 ∥y−y ∗x,γ∥2 3/2 .(19) Next, we present a lemma that\nestimates the difference of two Bregman divergences after\nexchanging the order of two variables."
+    },
+    {
+      "bid": "b162",
+      "kind": "text",
+      "section": "B Missing Proofs of the Upper Bound",
+      "page": 15,
+      "text": "Lemma B.2.Ifg:R d →Ris convex and hasH-Lipschitz continuous\nHessians, then, for allv,w∈R d, |Dg(v,w)−D g(w,v)| ≤H6 ∥v−w∥ 3."
+    },
+    {
+      "bid": "b163",
+      "kind": "text",
+      "section": "B Missing Proofs of the Upper Bound",
+      "page": 15,
+      "text": "Proof. For convenience, we sets = v−w and define the quadratic\nformq(t) = s⊤∇2g(w + ts)s. The definition of Bregman divergenceDg\nand Taylor’s integral formula indicate that Dg(v,w) = Z 1 0\n(1−t)q(t) dt, D g(w,v) = Z 1 0 t q(t) dt."
+    },
+    {
+      "bid": "b164",
+      "kind": "text",
+      "section": "B Missing Proofs of the Upper Bound",
+      "page": 15,
+      "text": "Since R 1 0 (1 − 2t) dt = 0and |q(t) −q (1/2)| ≤H∥s∥3|t− 1/2|\nunder the Hessian Lipschitz condition, we have |Dg(v,w)−D g(w,v)|=\nZ 1 0 (1−2t) q(t)−q(1/2) dt ≤H∥s∥ 3 Z 1 0 |1−2t| |t−1/2|dt= H6\n∥s∥3."
+    },
+    {
+      "bid": "b165",
+      "kind": "heading",
+      "section": "B.1 Proof of Lemma 5.1",
+      "page": 15,
+      "text": "B.1 Proof of Lemma 5.1"
+    },
+    {
+      "bid": "b166",
+      "kind": "text",
+      "section": "B.1 Proof of Lemma 5.1",
+      "page": 15,
+      "text": "Proof.Lets=v−w, and forτ∈(0,1), we introduce the following Jensen\ngap as an auxiliary objective: Jτ (w) :=τ f(w+s) +\n(1−τ)f(w)−f(w+τs)."
+    },
+    {
+      "bid": "b167",
+      "kind": "text",
+      "section": "B.1 Proof of Lemma 5.1",
+      "page": 16,
+      "text": "Convexity of the functionfgivesJ τ (w)≥0for everyw∈R d. Moreover,\nits Hessian is ∇2Jτ (w) =τ ∇2f(w+s)− ∇2f(w+τs) + (1−τ) ∇2f(w)−\n∇2f(w+τs) . Then, sincefhasL-Lipschitz continuous Hessians, we\nhave ∥∇2Jτ (w)∥ ≤2τ(1−τ)L∥s∥=:ℓ τ , which means thatJτ has\nℓτ-Lipschitz gradients. Applying the descent inequality and its\nnonnegativity yields 0≤J τ w− ∇Jτ (w)ℓτ ≤J τ (w)− ∥∇Jτ (w)∥22ℓτ ."
+    },
+    {
+      "bid": "b168",
+      "kind": "text",
+      "section": "B.1 Proof of Lemma 5.1",
+      "page": 16,
+      "text": "Dividing the above inequality byτ2 and rearranging gives ∇Jτ (w)τ\n2 ≤2ℓ τ Jτ (w)τ 2 = 4(1−τ)L∥s∥ Jτ (w)τ . Passing the limit tot↓0,\nwe know that∇J τ (w)/τandJ τ (w)/τin the above converges as\nfollows lim τ↓0 ∇Jτ (w) τ =∇f(v)− ∇f(w)− ∇2f(w)s, lim τ↓0 Jτ (w) τ\n=f(v)−f(w)− ⟨∇f(w),s⟩=D f (v,w), which then proves the desired\ninequality."
+    },
+    {
+      "bid": "b169",
+      "kind": "heading",
+      "section": "B.2 Proof of Lemma 5.3",
+      "page": 16,
+      "text": "B.2 Proof of Lemma 5.3"
+    },
+    {
+      "bid": "b170",
+      "kind": "text",
+      "section": "B.2 Proof of Lemma 5.3",
+      "page": 16,
+      "text": "Proof. By the definition of the surrogate functiongi in equation\n12, it is easy to see that eachgi is µ-strongly convex and\nhasH-Lipschitz continuous Hessians forH = L + 2γ. Lemma B.1\ngives∥y∗x,γ −y 0∥3 ≤ 6∆/γ for y∗x,γ = arg miny∈Rd fx,γ(y), hence,\ny∗x,γ ∈ B:= {y∈R d : ∥y−y 0∥ ≤(6∆/γ)1/3}. Consequently, since g(y)\n=f x,γ(y) +µ∥y−y 0∥2/2, we have g∗ ≤g(y ∗x,γ) =f ∗x,γ + µ2 ∥y∗x,γ\n−y 0∥2."
+    },
+    {
+      "bid": "b171",
+      "kind": "text",
+      "section": "B.2 Proof of Lemma 5.3",
+      "page": 16,
+      "text": "Then, we can further obtain that fx,γ(y)−f ∗x,γ ≤g(y)−g ∗ + ∆32\n,∀y∈ B."
+    },
+    {
+      "bid": "b172",
+      "kind": "heading",
+      "section": "B.3 Proof of Lemma 5.4",
+      "page": 16,
+      "text": "B.3 Proof of Lemma 5.4"
+    },
+    {
+      "bid": "b173",
+      "kind": "text",
+      "section": "B.3 Proof of Lemma 5.4",
+      "page": 16,
+      "text": "Proof. Fix an epochs and let k∈ {sn, . . . ,(s + 1)n− 1} be an\narbitrary iteration in the epoch. Note that the snapshot ws\nremains fixed throughout the whole epoch. The optimality condition\nofvk in the Newton step and ˜y∈ Bgive ⟨zk −v k,v k − ˜y⟩ ≥η⟨∇g(ws)\n+ 2∇2g(ws)(vk −w s),v k − ˜y⟩."
+    },
+    {
+      "bid": "b174",
+      "kind": "text",
+      "section": "B.3 Proof of Lemma 5.4",
+      "page": 16,
+      "text": "Sincei k is sampled uniformly, we have Ekrk =∇g(v k)− ∇g(ws)−\n∇2g(ws)(vk −w s). Now, expanding∥z k+1 − ˜y∥2 and using these two\nrelations yields 1 2 ∥zk − ˜y∥2 − 12 Ek∥zk+1 − ˜y∥2 =⟨zk −v k,v k\n− ˜y⟩+ 12 ∥zk −v k∥2 + 2η⟨Ekrk,v k − ˜y⟩ −2η2Ek∥rk∥2 ≥η⟨2∇g(v k)−\n∇g(ws),v k − ˜y⟩+ 12 ∥zk −v k∥2 −2η 2Ek∥rk∥2."
+    },
+    {
+      "bid": "b175",
+      "kind": "text",
+      "section": "B.3 Proof of Lemma 5.4",
+      "page": 17,
+      "text": "By Lemma B.1, each component functiongi has H := (L +\n2γ)-Lipschitz continuous Hessians. Averaging"
+    },
+    {
+      "bid": "b176",
+      "kind": "text",
+      "section": "B.3 Proof of Lemma 5.4",
+      "page": 17,
+      "text": "Lemma 5.1 over all then component functions gi and using ∥vk −w s∥\n≤2ρ gives Ek∥rk∥2 ≤ 8HρD g(vk,w s). The definition of the Bregman\ndivergence gives the following identity: ⟨2∇g(vk)− ∇g(ws),v k −\n˜y⟩=g(v k)−g( ˜y) + 2Dg( ˜y,v k)−D g( ˜y,w s) +D g(vk,w s)."
+    },
+    {
+      "bid": "b177",
+      "kind": "text",
+      "section": "B.3 Proof of Lemma 5.4",
+      "page": 17,
+      "text": "Then, the choice of stepsize ofη= (32Hρ)−1 therefore imply 1 2 ∥zk\n− ˜y∥2 − 12 Ek∥zk+1 − ˜y∥2 ≥η g(vk)−g( ˜y) + 2Dg( ˜y,v k)−D g(\n˜y,w s) + 12 ∥zk −v k∥2 + η2 Dg(vk,w s)."
+    },
+    {
+      "bid": "b178",
+      "kind": "text",
+      "section": "B.3 Proof of Lemma 5.4",
+      "page": 17,
+      "text": "Taking full expectation over the whole epoch, telescoping overk =\nsn,· · ·,(s + 1)n− 1, and discarding the last two nonnegative\nterms in the above gives 1 2 ∥zsn − ˜y∥2 − 12 E∥z(s+1)n − ˜y∥2 ≥η\n(s+1)n−1X k=sn E g(vk)−g( ˜y) + 2Dg( ˜y,v k) −ηnD g( ˜y,w s)."
+    },
+    {
+      "bid": "b179",
+      "kind": "text",
+      "section": "B.3 Proof of Lemma 5.4",
+      "page": 17,
+      "text": "Attheendoftheepoch, w(s+1)n issampleduniformlyfrom {vsn, . . .\n,v(s+1)n−1}, indicatingthat EDg( ˜y,w (s+1)n) = 1/n· P(s+1)n−1k=sn\nEDg( ˜y,v k). Substituting this identity and the definition\nofΦproves E Φ(zsn,w sn)−Φ(z (s+1)n,w (s+1)n) ≥η (s+1)n−1X k=sn E\ng(vk)−g( ˜y) +D g( ˜y,v k) ,(20) which is exactly as desired by\nthe lemma."
+    },
+    {
+      "bid": "b180",
+      "kind": "heading",
+      "section": "B.4 Proof of Corollary 5.1",
+      "page": 17,
+      "text": "B.4 Proof of Corollary 5.1"
+    },
+    {
+      "bid": "b181",
+      "kind": "text",
+      "section": "B.4 Proof of Corollary 5.1",
+      "page": 17,
+      "text": "Proof. For thejth round, taking expectations and summing over\nequation 20 overk = 0, . . . , N/n−1gives η K−1X k=0 E g(vk)−g(\n˜y) +D g( ˜y,v k) ≤Φ(z 0,w 0)−Φ(z K,w K)≤Φ(z 0,w 0), where the\nlast step uses the non-negativity of the Lyapunov function.\nSinceyj+1 is sampled uniformly from {v0,v 1,· · ·,vK−1 }andz 0 =w\n0 =y j in thejth round, the above inequality implies that E\ng(yj+1)−g( ˜y) +D g( ˜y,y j+1) ≤ Φ(yj,y j)ηK .(21) Next, we use\nthe strong convexity ofg to obtain µ∥yj+1 − ˜y∥2/2 ≤D g( ˜y,y\nj+1)and substitute this bound intoΦ(y j+1,y j+1)to get EΦ(yj+1,y\nj+1)≤ 1 µ +nη EDg( ˜y,y j+1)≤ 1 µ +nη Φ(yj,y j) ηK .(22)"
+    },
+    {
+      "bid": "b182",
+      "kind": "heading",
+      "section": "B.5 Proof of Lemma 5.5",
+      "page": 17,
+      "text": "B.5 Proof of Lemma 5.5"
+    },
+    {
+      "bid": "b183",
+      "kind": "text",
+      "section": "B.5 Proof of Lemma 5.5",
+      "page": 17,
+      "text": "Proof. In light of Lemma B.1, we defineκ := H/γ = 2 + L/γ be the\nsecond-order condition number of both the functions fx,γ and g.\nThe constrained optimality of ˜y = arg miny∈B g(y)yields ⟨∇g(\n˜y),y 0 − ˜y⟩ ≥0."
+    },
+    {
+      "bid": "b184",
+      "kind": "text",
+      "section": "B.5 Proof of Lemma 5.5",
+      "page": 17,
+      "text": "Sinceg(y 0) =f x,γ(y0)andg( ˜y)≥f ⋆x,γ, we have Dg(y0, ˜y)≤g(y\n0)−g( ˜y)≤∆."
+    },
+    {
+      "bid": "b185",
+      "kind": "text",
+      "section": "B.5 Proof of Lemma 5.5",
+      "page": 18,
+      "text": "Together with Lemma B.2 and˜y∈ B:={y∈R d :∥y−y 0∥ ≤ρ}, this\nimplies Dg( ˜y,y 0)≤∆ + H6 ρ3 = (1 +κ)∆,(23) where the last step\nis due toρ3 = 6∆/γ. Recalling the definition ofΦin equation 15, we\nknow that Φ(y0,y 0) = 12 ∥y0 − ˜y∥2 +ηnD g( ˜y,y 0)≤ 12 ρ2 +ηn(1\n+κ)∆ = 12 + n(1 +κ)192κ ρ2 ≤nρ 2, where the second last step usesη\n= (32Hρ)−1 and∆ = ρ3γ/6and last inequality is due ton≥ 1and κ≥ 2."
+    },
+    {
+      "bid": "b186",
+      "kind": "text",
+      "section": "B.5 Proof of Lemma 5.5",
+      "page": 18,
+      "text": "Since1 /(ηµ) = 3072 κ, choosing K = O(n + κ)can ensure K≥ 2(n +\n1/(ηµ))and Lemma 5.4 therefore reduces the expected value ofΦ(yj,y\nj)by a factor of two in each restart. After allJ−1times of\nrestarts, EΦ(yJ−1 ,y J−1 )≤2 −(J−1) Φ(y0,y 0)."
+    },
+    {
+      "bid": "b187",
+      "kind": "text",
+      "section": "B.5 Proof of Lemma 5.5",
+      "page": 18,
+      "text": "Applying equation 22 to the last round withj=J−1and\nusing1/(ηK)≤µ/2, we have E[g(yJ )−g( ˜y)]≤ 2−(J−1)ηK Φ(y0,y 0)≤2\n−J µΦ(y0,y 0)≤2 −J µnρ2 = n∆16·2 J ≤ δ∆32 , where the second last\nstep uses the parameter setting ofµ = ∆/(16ρ2)and the last\ninequality holds when J=O(log(n/δ)). By Lemma 5.3 and Markov’s\ninequality, P fx,γ(yJ )−f ∗x,γ >∆/2 ≤P g(yJ )−g ∗ >15∆/32 ≤ δ15 ."
+    },
+    {
+      "bid": "b188",
+      "kind": "text",
+      "section": "B.5 Proof of Lemma 5.5",
+      "page": 18,
+      "text": "Therefore, the output of theTLN subroutine satisfies Condition 5.1\nwith probability at least1−δ/ 15, which is sufficient for Line 10\nto break by item (1) in Lemma 5.2. Using a union bound for all\ntheS epochs in the restart scheme, each trial from Line 4 to Line\n10 breaks with probability at least1−Sδ≥ 3/4. Then, the\nprobability of requiring more thank repetitions until successfully\nreturns an output satisfying the condition in 10 is at most4−k. By\nthe expectation of Geometric distribution, the expected total\nnumber of trials is at most4 /3. Combining the parameter setting\nofS = log(κ), δ = 1/(4S), J = O(log(n/δ)), and K = O(n + κ) means\nthat the total SSO calls to return∥∇fx,γ( ˆy)∥ ≤(γ/32)∥ˆy−x∥ 2 in\nexpectation is bounded by 4 3 SJ(n+K) =O((n+κ) logκlog(nlogκ))."
+    },
+    {
+      "bid": "b189",
+      "kind": "heading",
+      "section": "B.6 Proof of Theorem 5.1",
+      "page": 18,
+      "text": "B.6 Proof of Theorem 5.1"
+    },
+    {
+      "bid": "b190",
+      "kind": "text",
+      "section": "B.6 Proof of Theorem 5.1",
+      "page": 18,
+      "text": "Proof. Setting the cubic regularization parameterγ = L/n, then the\nparameters in equation 17 satisfies T = O(1 + n−2/7ϵ−2/7), S =\nlogn, J = log(nlogn ), and K = O(n). Therefore, by Lemma 5.2 and\n5.5, the total SSO complexity of Algorithm 1 isO(T SJ(K+n))\n=O((n+n 5/7ϵ−2/7) log2 n)in expectation."
+    }
+  ],
+  "source": {
+    "url": "https://arxiv.org/abs/2610.42040v1",
+    "authors": [
+      "Xinliang Zhang",
+      "Lesi Chen",
+      "Zonghan Li",
+      "Jingzhao Zhang"
+    ],
+    "year": 2026
+  }
+}

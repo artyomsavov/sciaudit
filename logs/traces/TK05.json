@@ -1,0 +1,84 @@
+{
+  "instance_id": "TK05",
+  "retrieval": {
+    "method": "BM25",
+    "k": 12,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "total_blocks": 129,
+  "candidates": [
+    {
+      "bid": "b055",
+      "score": 36.07099168965127
+    },
+    {
+      "bid": "b011",
+      "score": 12.04951899803148
+    },
+    {
+      "bid": "b117",
+      "score": 11.876925872348329
+    },
+    {
+      "bid": "b009",
+      "score": 9.9534220986106
+    },
+    {
+      "bid": "b012",
+      "score": 8.404138303804618
+    },
+    {
+      "bid": "b045",
+      "score": 8.213427411395493
+    },
+    {
+      "bid": "b056",
+      "score": 7.390013864139369
+    },
+    {
+      "bid": "b118",
+      "score": 6.963407271369966
+    },
+    {
+      "bid": "b034",
+      "score": 6.780629720303256
+    },
+    {
+      "bid": "b017",
+      "score": 6.198710452393479
+    },
+    {
+      "bid": "b003",
+      "score": 5.470260444156178
+    },
+    {
+      "bid": "b124",
+      "score": 4.9399520140116735
+    }
+  ],
+  "draft": {
+    "instance_id": "TK05",
+    "verdict": "warranted",
+    "confidence": 0.999,
+    "predicted_eids": [
+      "b055"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Collecting every uniformly drawn index permits exact aggregation of component derivatives, with expected collection time O(n log(n+1))."
+  },
+  "checked": {
+    "instance_id": "TK05",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b055"
+    ],
+    "issue_tags": [],
+    "rationale_short": "After every index has appeared the full derivatives can be averaged exactly. The expected collection time is O(n log(n+1))."
+  },
+  "changed_fields": [
+    "confidence",
+    "rationale_short"
+  ]
+}

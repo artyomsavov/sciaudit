@@ -1,0 +1,13 @@
+{
+  "prediction": {
+    "instance_id": "TK04",
+    "predicted_eids": [
+      "b005"
+    ],
+    "confidence": 0.99,
+    "rationale_short": "The problem statement assumes the average f is convex, and A1 bounds the mean squared Hessian variation by L squared times the squared displacement.",
+    "verdict": "warranted",
+    "issue_tags": []
+  },
+  "request_sha256": "b036e5859e0d35a2dd98d2483bd19188acf7368cc3d80dc2b941af9f57c24f77"
+}

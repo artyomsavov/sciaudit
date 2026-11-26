@@ -1,0 +1,14 @@
+{
+  "request_sha256": "29cbe0576d46c6fc74d07446b2c9d3656e70f58daed62dfe31546046a28cb5b1",
+  "prediction": {
+    "instance_id": "ZC01_format",
+    "verdict": "warranted",
+    "confidence": 0.99,
+    "predicted_eids": [
+      "b016",
+      "b014"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The individual second-order row reports precisely this soft upper bound. The method description attributes it to accelerated Taylor-corrected lazy Newton."
+  }
+}
