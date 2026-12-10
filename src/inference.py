@@ -28,7 +28,7 @@ INSTRUCTIONS = {
 }
 
 
-def model_step(stage, item, paper, blocks, logs, draft=None):
+def model_step(stage, item, paper, blocks, logs, draft=None, backend=None):
     iid = item["instance_id"]
     if not re.fullmatch(r"[a-zA-Z0-9_-][a-zA-Z0-9._-]*", iid):
         raise ValueError(f"Instance ID cannot be used as a log filename: {iid!r}")
@@ -43,18 +43,23 @@ def model_step(stage, item, paper, blocks, logs, draft=None):
     }
     if draft is not None:
         payload["draft"] = draft
+    if backend is not None:
+        payload["inference"] = backend.settings
     canonical = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
     payload["request_sha256"] = digest
     request_path = Path(logs) / "requests" / stage / f"{iid}.json"
-    write_json(request_path, payload)
-
     response_path = Path(logs) / "responses" / stage / f"{iid}.json"
-    if not response_path.exists():
-        return None
-    response = json.loads(response_path.read_text(encoding="utf-8-sig"))
-    if response.get("request_sha256") != digest:
-        raise ValueError(f"Stale response: {response_path}. Generate a response to {request_path}.")
+    cached = response_path.exists()
+    if cached:
+        response = json.loads(response_path.read_text(encoding="utf-8-sig"))
+        if response.get("request_sha256") != digest:
+            raise ValueError(f"Stale response: {response_path}. Use a fresh log directory for a new run.")
+    write_json(request_path, payload)
+    if not cached:
+        if backend is None:
+            return None
+        response = {"request_sha256": digest, **backend.generate(payload)}
     prediction = response.get("prediction")
     validate_record("prediction", prediction, paper)
     if prediction["instance_id"] != iid:
@@ -62,4 +67,6 @@ def model_step(stage, item, paper, blocks, logs, draft=None):
     allowed = {block["bid"] for block in blocks}
     if not set(prediction["predicted_eids"]).issubset(allowed):
         raise ValueError(f"Evidence outside the model's context: {response_path}")
+    if not cached:
+        write_json(response_path, response)
     return prediction

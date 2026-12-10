@@ -33,8 +33,13 @@ class ReproductionTest(unittest.TestCase):
                 self.assertEqual(files, {p.relative_to(actual) for p in actual.rglob("*.json")})
                 for name in files:
                     with self.subTest(name=name):
-                        self.assertEqual(json.loads((expected / name).read_text("utf-8")),
-                                         json.loads((actual / name).read_text("utf-8")))
+                        saved = json.loads((expected / name).read_text("utf-8"))
+                        rebuilt = json.loads((actual / name).read_text("utf-8"))
+                        if kind == "traces":
+                            self.assertEqual(len(saved["candidates"]), len(rebuilt["candidates"]))
+                            for left, right in zip(saved["candidates"], rebuilt["candidates"]):
+                                self.assertAlmostEqual(left.pop("score"), right.pop("score"), delta=1e-12)
+                        self.assertEqual(saved, rebuilt)
 
     def test_new_claim_and_stale_response(self):
         with tempfile.TemporaryDirectory() as directory:

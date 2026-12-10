@@ -4,11 +4,12 @@ import sys
 from pathlib import Path
 
 from src import agent, baseline
+from src.ollama import Ollama
 from src.paper_loader import load_paper, read_jsonl, write_jsonl
 from src.validation import ROOT, validate_record
 
 
-def run(method, input_path, output_path, logs):
+def run(method, input_path, output_path, logs, backend=None):
     items = read_jsonl(input_path)
     if not items:
         raise ValueError(f"Empty input: {input_path}")
@@ -27,7 +28,7 @@ def run(method, input_path, output_path, logs):
             papers[path] = load_paper(item)
         paper = papers[path]
         validate_record("input", item, paper)
-        result = method.predict(item, paper, logs)
+        result = method.predict(item, paper, logs, backend=backend)
         if result is None:
             pending.append(iid)
         else:
@@ -46,10 +47,13 @@ def main():
     parser.add_argument("--method", choices=["baseline", "agent"], required=True)
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--logs", type=Path, default=ROOT / "logs")
+    parser.add_argument("--logs", type=Path, help="directory for model requests, responses and traces")
+    parser.add_argument("--ollama-model", help="generate new answers using this locally installed Ollama model")
     args = parser.parse_args()
     try:
-        return run(baseline if args.method == "baseline" else agent, args.input, args.output, args.logs)
+        backend = Ollama(args.ollama_model) if args.ollama_model else None
+        logs = args.logs or (ROOT / "outputs/ollama-logs" if backend else ROOT / "logs")
+        return run(baseline if args.method == "baseline" else agent, args.input, args.output, logs, backend)
     except (OSError, ValueError) as exc:
         print(exc, file=sys.stderr)
         return 1

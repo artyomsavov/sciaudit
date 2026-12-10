@@ -1,0 +1,28 @@
+[
+  {
+    "paper_id": "TK",
+    "project_section_author": "artyom",
+    "assigned_peer_reviewer": "danil",
+    "instance_ids": [
+      "TK01",
+      "TK02",
+      "TK03",
+      "TK04",
+      "TK05",
+      "TK06"
+    ]
+  },
+  {
+    "paper_id": "ZC",
+    "project_section_author": "danil",
+    "assigned_peer_reviewer": "artyom",
+    "instance_ids": [
+      "ZC01",
+      "ZC02",
+      "ZC03",
+      "ZC04",
+      "ZC05",
+      "ZC06"
+    ]
+  }
+]
